@@ -25,15 +25,30 @@ After this little smattering we begin to make our first video following these st
    4. DURATION - How long will be the Video ? Specify here the Video duration. Leave it 00:00:00 for full length. (Note this is NOT the End time)
    5. MP3 Quality -  Put it to 320
    6. Denoise -  Usually is better Off.
-5. Click EXTRACT and wait. Once extraction process terminates the Folder containing the extracted frames will be opened. It's location is in VideoExtractEncode\EXTRACTED\"First chars on video name"
+5. Click EXTRACT and wait. Once extraction process terminates the Folder containing the extracted frames will be opened. It's location is in VideoExtractEncode\EXTRACTED\"First chars of video name"
 
 Ok, now we will run PhotoModularFX to perform elaboration on extracted frames.
 
-6. Run PhotoModularFX  (and elaborate extracted frames)
-   1. Select the resize dimension (usually by Shortest side: 360,480,520,720)
-   1. 1. Optionally make test with some single frames.
-   2. Choose your project, check "ALL in last folder" to process all folders
-   3. load a frame from Extracted ones and click Run to elaboarate all frames. Usually this process takes very long. (you can stop it by unchecking "All in last folder" while running)
+6. Run PhotoModularFX  
+7. Select the resize dimension (usually by Shortest side: 360,480,520,720)
+8. Choose your project.
+  1. Optionally make test with some single frames.
+9.  check "ALL in last folder" to process all folders
+10. load a frame from Extracted ones and click Run to elaboarate all frames. Usually this process takes very long. (you can stop it by unchecking "All in last folder" while running)
+
+well, the more it is done, now all that remains is to encode the elaborated frames. (placed in OUT folder)
+
+11. Open VideoExtractEncode 
+12. Click "Select Source Folder (Frame)..." , go to PhotoModularFX\OUT folder and select an eleborated frame.
+13. Setup your encoding preferences.
+  1. FPS - Use the same used during extraction. (if you don't remeber it, in the extracted folder there is a file called info.txt )
+  2. RESIZE: Here you can choose the size in pixel of your output video (Usually 720p)
+  3. AUDIO FROM: Select the MP3 audio file to use. (it is in the \VideoExtractEncode\EXTRACTED\"First chars of video name" folder, the same of the extraced frames) 
+  4. codec to use, this is a bit tricky param. Use DivX -b 5120k (more Slow and higher crf means more quality)
+  5. Output Filename: Specify the Avi Video filename.
+14. Click ENCODE and wait.
+
+
 
 
 
