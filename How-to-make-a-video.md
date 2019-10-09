@@ -36,7 +36,7 @@ Ok, now we will run PhotoModularFX to perform elaboration on extracted frames.
 9.  check "ALL in last folder" to process all folders
 10. load a frame from Extracted ones and click Run to elaboarate all frames. Usually this process takes very long. (you can stop it by unchecking "All in last folder" while running)
 
-well, the more it is done, now all that remains is to encode the elaborated frames. (placed in OUT folder)
+well, most it is done, now all that remains is to encode the elaborated frames. (placed in OUT folder)
 
 11. Open VideoExtractEncode 
 12. Click "Select Source Folder (Frame)..." , go to PhotoModularFX\OUT folder and select an eleborated frame.
