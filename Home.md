@@ -1,4 +1,4 @@
-Welcome to the MiorSoft wiki!
+Welcome to the MiorSoft wiki page !
 
-PhotoModularFX wiki
+[[PhotoModularFX|PhotoModularFX]]
 
