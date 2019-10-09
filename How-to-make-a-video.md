@@ -20,5 +20,22 @@ After this little smattering we begin to make our first video following these st
 3. Click up left button "Click to Select Video" and Select your source Video.
 4. Setup your extraction preferences.
    1. RESIZE - Usually leave it empty. You can specify the size of extracted frames so eg "852x480"
-   2. FPS - Frames per second, the number of frames you want to extract per second. (First times try it at 12, un can increase it if you want more eye-fluent
-5. dfrdfrd
+   2. FPS - Frames per second, the number of frames you want to extract per second. (First times try it at 12, You can increase it if you want more fluidic frames transition)
+   3. START TIME -  Specify the hours:minutes:seconds of the starting time of extraction. To start from th (HH:MM:SS)
+   4. DURATION - How long will be the Video ? Specify here the Video duration. Leave it 00:00:00 for full length. (Note this is NOT the End time)
+   5. MP3 Quality -  Put it to 320
+   6. Denoise -  Usually is better Off.
+5. Click EXTRACT and wait. Once extraction process terminates the Folder containing the extracted frames will be opened. It's location is in VideoExtractEncode\EXTRACTED\"First chars on video name"
+
+Ok, now we will run PhotoModularFX to perform elaboration on extracted frames.
+
+6. Run PhotoModularFX  (and elaborate extracted frames)
+   1. Select the resize dimension (usually by Shortest side: 360,480,520,720)
+   1. 1. Optionally make test with some single frames.
+   2. Choose your project, check "ALL in last folder" to process all folders
+   3. load a frame from Extracted ones and click Run to elaboarate all frames. Usually this process takes very long. (you can stop it by unchecking "All in last folder" while running)
+
+
+
+
+
