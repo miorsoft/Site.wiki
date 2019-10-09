@@ -41,12 +41,15 @@ well, the more it is done, now all that remains is to encode the elaborated fram
 11. Open VideoExtractEncode 
 12. Click "Select Source Folder (Frame)..." , go to PhotoModularFX\OUT folder and select an eleborated frame.
 13. Setup your encoding preferences.
-  1. FPS - Use the same used during extraction. (if you don't remeber it, in the extracted folder there is a file called info.txt )
-  2. RESIZE: Here you can choose the size in pixel of your output video (Usually 720p)
-  3. AUDIO FROM: Select the MP3 audio file to use. (it is in the \VideoExtractEncode\EXTRACTED\"First chars of video name" folder, the same of the extraced frames) 
-  4. codec to use, this is a bit tricky param. Use DivX -b 5120k (more Slow and higher crf means more quality)
-  5. Output Filename: Specify the Avi Video filename.
+    1. FPS - Use the same used during extraction. (if you don't remeber it, in the extracted folder there is a file called info.txt )
+    2. RESIZE: Here you can choose the size in pixel of your output video (Usually 720p)
+    3. AUDIO FROM: Select the MP3 audio file to use. (it is in the \VideoExtractEncode\EXTRACTED\"First chars of video name" folder, the same of the extraced frames) 
+    4. codec to use, this is a bit tricky param. Use DivX -b 5120k (more Slow and higher crf means more quality)
+    5. Output Filename: Specify the Avi Video filename.
 14. Click ENCODE and wait.
+15. DONE!!! Your video is now saved in VideoExtractEncode Folder !!!
+
+If you encounter some problem or need more help contact the Author: reexre at gmail dot com
 
 
 
