@@ -1,6 +1,6 @@
 # List of Nodes
 Ver. 0.3.2578  
-06/11/2019 16:14:35  
+06/11/2019 16:19:35  
 
 
 ## IO
@@ -151,7 +151,7 @@ Ver. 0.3.2578
 
 
 ## Histogram
-[HISTOEQU.](#HISTOEQU.)&nbsp;&nbsp;&nbsp;- HISTOGRAM Equalization. (CLHE - Contrast Limited Histogram Equalization).  
+[HISTOEQU](#HISTOEQU)&nbsp;&nbsp;&nbsp;- HISTOGRAM Equalization. (CLHE - Contrast Limited Histogram Equalization).  
 [HISTOMATCH](#HISTOMATCH)&nbsp;&nbsp;&nbsp;- Histogram Matching - Change Input1 to match Input2 Histogram.  
 [LOCALHE](#LOCALHE)&nbsp;&nbsp;&nbsp;- Local Histogram Equalization   (CLAHE - Contrast Limited Adaptive Histogram Equalization).  
 [LOCALHE3](#LOCALHE3)&nbsp;&nbsp;&nbsp;- 3 channels Local Histogram Equalization   (CLAHE - Contrast Limited Adaptive Histogram Equalization).  
@@ -164,7 +164,7 @@ Ver. 0.3.2578
 
 ## Contrast
 [ACE](#ACE)&nbsp;&nbsp;&nbsp;- Adaptive Contrast Enhancement.  
-[ADV.LC](#ADV.LC)&nbsp;&nbsp;&nbsp;- Advanced Local Contrast (Still developing.. ).  
+[ADVLC](#ADVLC)&nbsp;&nbsp;&nbsp;- Advanced Local Contrast (Still developing.. ).  
 [COLORCONTRAST](#COLORCONTRAST)&nbsp;&nbsp;&nbsp;- Color Contrast:   Make Lighter choosen hue and darker complementary hue (inspired by Luminar).  
 [LCN](#LCN)&nbsp;&nbsp;&nbsp;- (Local) Contrast Normalization  - Set Radius to 0 to do a Global Contrast Normalization.  
 [LCONTRAST](#LCONTRAST)&nbsp;&nbsp;&nbsp;- Set Radius.  
@@ -187,10 +187,10 @@ Ver. 0.3.2578
 [MAP3](#MAP3)&nbsp;&nbsp;&nbsp;- Map range using Input Min and Max range values mapped to New Min and New Max Values.    [0 - 100] = NORMALIZE    (Output not Clamped).  
 [NORMALIZE](#NORMALIZE)&nbsp;&nbsp;&nbsp;- Image Normalization: Change global mean and variance to defined values.  
 [NORMALIZE3](#NORMALIZE3)&nbsp;&nbsp;&nbsp;- Image Normalization: Change 3Channels global mean and variance to defined values.  
-[NRMLZD.VEC](#NRMLZD.VEC)&nbsp;&nbsp;&nbsp;- 'Vector' Normalization.  
+[NRMLZDVEC](#NRMLZDVEC)&nbsp;&nbsp;&nbsp;- 'Vector' Normalization.  
 [TONEMAP](#TONEMAP)&nbsp;&nbsp;&nbsp;- Tone Mapping Single channel (Use ToneMap3 for all RGB channels).  
 [TONEMAP3](#TONEMAP3)&nbsp;&nbsp;&nbsp;- Tone Mapping (3 channels).  
-[WHITEBAL.](#WHITEBAL.)&nbsp;&nbsp;&nbsp;- WhiteBalance using Gray-World assumption.  
+[WHITEBAL](#WHITEBAL)&nbsp;&nbsp;&nbsp;- WhiteBalance using Gray-World assumption.  
 
 
 
@@ -282,7 +282,7 @@ Ver. 0.3.2578
 [HAZE](#HAZE)&nbsp;&nbsp;&nbsp;- Create Haze.  
 [HEATMAP](#HEATMAP)&nbsp;&nbsp;&nbsp;- Garyscale to HeatMap.  
 [HMAPD](#HMAPD)&nbsp;&nbsp;&nbsp;- Height Map Deform. Deform by Heightmap (4th input as heightmap).  
-[LCD-DISP.](#LCD-DISP.)&nbsp;&nbsp;&nbsp;- LCD Display Effect.  
+[LCD-DISP](#LCD-DISP)&nbsp;&nbsp;&nbsp;- LCD Display Effect.  
 [MORPHO](#MORPHO)&nbsp;&nbsp;&nbsp;- Morphology.  
 [NOISE](#NOISE)&nbsp;&nbsp;&nbsp;- NOISE - Fractional Brownian Motion.  
 [NOISE2](#NOISE2)&nbsp;&nbsp;&nbsp;- Noise 2nd -  Generate Noise tweaking 3 layers parameter.  
@@ -312,7 +312,7 @@ Ver. 0.3.2578
 [SPLIT3](#SPLIT3)&nbsp;&nbsp;&nbsp;- Vertical/Horizontal Half Split (Useful for Stereo Images).  
 [STEREO](#STEREO)&nbsp;&nbsp;&nbsp;- Stereo Anaglyph.  
 [STIPPLE](#STIPPLE)&nbsp;&nbsp;&nbsp;- Stipple effect. Most for Videos. For static Stippling use 'Stippling' module.  
-[TEMPER.](#TEMPER.)&nbsp;&nbsp;&nbsp;- Temperature and tint.  
+[TEMPER](#TEMPER)&nbsp;&nbsp;&nbsp;- Temperature and tint.  
 [THINNING](#THINNING)&nbsp;&nbsp;&nbsp;- Zhang Suen Thinning (Usually it't better to apply Otsu thresholding before) [Similar to Skeleton-Module].  
 [TILEFY](#TILEFY)&nbsp;&nbsp;&nbsp;- Create a texture repetition  DO NOT USE !!! (WRONG).  
 [TRACE](#TRACE)&nbsp;&nbsp;&nbsp;- Trace WIP - Still developing!.  
@@ -1809,7 +1809,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;R&nbsp;&nbsp;&nbsp;G&nbsp;&nbsp;&nbsp;B
 Inputs: **3**&nbsp;&nbsp;&nbsp;R&nbsp;&nbsp;&nbsp;G&nbsp;&nbsp;&nbsp;B  
 Outputs: **3**&nbsp;&nbsp;&nbsp;R&nbsp;&nbsp;&nbsp;G&nbsp;&nbsp;&nbsp;B  
 &nbsp;
-### ![Image](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/015.jpg)&nbsp;&nbsp;&nbsp;HISTOEQU.
+### ![Image](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/015.jpg)&nbsp;&nbsp;&nbsp;HISTOEQU
 *HISTOGRAM Equalization. (CLHE - Contrast Limited Histogram Equalization).*  
 Perform a Contrast Limited Histogram Equalization. Parameter Extremes Cut means how much (in 1/1000) of histogram low and high values to ignore.  
 &nbsp;&nbsp;&nbsp;__Parameters (2):__
@@ -1904,7 +1904,7 @@ Adaptive Contrast Enhancement (Advanced Version of LCN: Local Contrast Normaliza
 Inputs: **1**&nbsp;&nbsp;&nbsp;In  
 Outputs: **1**&nbsp;&nbsp;&nbsp;Out  
 &nbsp;
-### ![Image](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/021.jpg)&nbsp;&nbsp;&nbsp;ADV.LC
+### ![Image](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/021.jpg)&nbsp;&nbsp;&nbsp;ADVLC
 *Advanced Local Contrast (Still developing.. ).*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (3):__
@@ -2147,7 +2147,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;out
 Inputs: **3**&nbsp;&nbsp;&nbsp;in1&nbsp;&nbsp;&nbsp;in2&nbsp;&nbsp;&nbsp;in3  
 Outputs: **3**&nbsp;&nbsp;&nbsp;out1&nbsp;&nbsp;&nbsp;out2&nbsp;&nbsp;&nbsp;out3  
 &nbsp;
-### ![Image](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/250.jpg)&nbsp;&nbsp;&nbsp;NRMLZD.VEC
+### ![Image](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/250.jpg)&nbsp;&nbsp;&nbsp;NRMLZDVEC
 *'Vector' Normalization.*  
 Make input vector to have a length of 1 (with same direction).  .  
 &nbsp;&nbsp;&nbsp;__Parameters (1):__
@@ -2192,7 +2192,7 @@ This reduces the global contrast and increases the local contrast    .
 Inputs: **3**&nbsp;&nbsp;&nbsp;R&nbsp;&nbsp;&nbsp;G&nbsp;&nbsp;&nbsp;B  
 Outputs: **3**&nbsp;&nbsp;&nbsp;R&nbsp;&nbsp;&nbsp;G&nbsp;&nbsp;&nbsp;B  
 &nbsp;
-### ![Image](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/246.jpg)&nbsp;&nbsp;&nbsp;WHITEBAL.
+### ![Image](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/246.jpg)&nbsp;&nbsp;&nbsp;WHITEBAL
 *WhiteBalance using Gray-World assumption.*  
 The Gray World Assumption is a white balance method that assumes that your scene, on average, is a neutral gray. 
 So it Moves a and b of CieLab colorspace so that their averages stay at middle values (Gray).  
@@ -3310,7 +3310,7 @@ Look at HMD07Self.txt, HMD07Self2.txt Flow-projects.
 Inputs: **4**&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;3&nbsp;&nbsp;&nbsp;HeightMap  
 Outputs: **3**&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;3  
 &nbsp;
-### ![Image](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/049.jpg)&nbsp;&nbsp;&nbsp;LCD-DISP.
+### ![Image](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/049.jpg)&nbsp;&nbsp;&nbsp;LCD-DISP
 *LCD Display Effect.*  
 Old calculator LCD display effect...  
 &nbsp;&nbsp;&nbsp;__Parameters (2):__
@@ -3746,7 +3746,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;Red&nbsp;&nbsp;&nbsp;Green&nbsp;&nbsp;&nbsp;Blue
 Inputs: **1**&nbsp;&nbsp;&nbsp;In  
 Outputs: **1**&nbsp;&nbsp;&nbsp;Out  
 &nbsp;
-### ![Image](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/118.jpg)&nbsp;&nbsp;&nbsp;TEMPER.
+### ![Image](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/118.jpg)&nbsp;&nbsp;&nbsp;TEMPER
 *Temperature and tint.*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (2):__
