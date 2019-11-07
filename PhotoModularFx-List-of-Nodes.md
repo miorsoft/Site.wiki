@@ -1,6 +1,6 @@
 # List of Nodes
 Ver. 0.3.2582  
-07/11/2019 23:09:45  
+07/11/2019 23:36:55  
 
 
 ## Categories
@@ -21,322 +21,350 @@ Ver. 0.3.2582
 
 
 ## IO
-[INPUT](#INPUT)&nbsp;&nbsp;&nbsp;- The Loaded Picture.  
-[INPUT2](#INPUT2)&nbsp;&nbsp;&nbsp;- Secondary support Input picture.  
-[INPUTA](#INPUTA)&nbsp;&nbsp;&nbsp;- The Loaded Picture with Alpha Channel.  
-[OUTPUT](#OUTPUT)&nbsp;&nbsp;&nbsp;- The Output (saved as Jpg Picture). If you need Alpha channel use PNGout Module.  
-[PNGOUT](#PNGOUT)&nbsp;&nbsp;&nbsp;- Save as PNG.  
+| Module | Description |
+| --- | --- |
+| [INPUT](#INPUT) | The Loaded Picture. |
+| [INPUT2](#INPUT2) | Secondary support Input picture. |
+| [INPUTA](#INPUTA) | The Loaded Picture with Alpha Channel. |
+| [OUTPUT](#OUTPUT) | The Output (saved as Jpg Picture). If you need Alpha channel use PNGout Module. |
+| [PNGOUT](#PNGOUT) | Save as PNG. |
 
 
 
 
 ## ColorSpace
-[CHROMA](#CHROMA)&nbsp;&nbsp;&nbsp;- Chromaticity Space, No Intensity information. (Also called Normalized RGBs).  
-[CMYK2RGB](#CMYK2RGB)&nbsp;&nbsp;&nbsp;- Convert CMYK (Cyan, Magenta, Yellow, Black) colorspace to RGB.  
-[HCY2RGB](#HCY2RGB)&nbsp;&nbsp;&nbsp;- Convert HCY (hue-chroma-Luma) colorspace to RGB Color space.  
-[HSL2RGB](#HSL2RGB)&nbsp;&nbsp;&nbsp;- Convert HSL (Hue, Saturation, Luminance) to RGB colorspace with Standard HSL, quasimondo.com ,  'Darel Rex Finley HSP' algorithm HSV or HCL.  
-[LAB2RGB](#LAB2RGB)&nbsp;&nbsp;&nbsp;- Convert Lab colorspace to RGB Color space.  
-[LCH2RGB](#LCH2RGB)&nbsp;&nbsp;&nbsp;- Convert Cie Lch colorspace to RGB Color space.  
-[RGB2CMYK](#RGB2CMYK)&nbsp;&nbsp;&nbsp;- Convert RGB colorspace to CMYK (Cyan, Magenta, Yellow, Black).  
-[RGB2HCY](#RGB2HCY)&nbsp;&nbsp;&nbsp;- Convert RGB colorspace to HCY (hue-Chroma-Luma) Color space - For simplicity consider it as  HSL.  
-[RGB2HSL](#RGB2HSL)&nbsp;&nbsp;&nbsp;- Convert RGB colorspace to HSL (Hue, Saturation, Luminance) with Standard HSL, quasimondo.com , 'Darel Rex Finley HSP' algorithm HSV, or HCL.  
-[RGB2LAB](#RGB2LAB)&nbsp;&nbsp;&nbsp;- Convert RGB colorspace to Lab Color space.  
-[RGB2LCH](#RGB2LCH)&nbsp;&nbsp;&nbsp;- Convert RGB colorspace to Cie Lch Color space.  
-[RGB2XYZ](#RGB2XYZ)&nbsp;&nbsp;&nbsp;- Convert RGB colorspace to XYZ.  
-[RGB2YUV](#RGB2YUV)&nbsp;&nbsp;&nbsp;- Convert RGB colorspace to Y'UV  Y(Luma)UV (PAL), YCbCr or YIQ (NTSC).  
-[RGB2YXY](#RGB2YXY)&nbsp;&nbsp;&nbsp;- Convert RGB colorspace to Yxy.  
-[TECHNICOLOR](#TECHNICOLOR)&nbsp;&nbsp;&nbsp;- Simulate old 2-strip and 3-strip technicolor films.  
-[XYZ2RGB](#XYZ2RGB)&nbsp;&nbsp;&nbsp;- Convert XYZ colorspace to RGB.  
-[YUV2RGB](#YUV2RGB)&nbsp;&nbsp;&nbsp;- Convert Y'UV (PAL) , YCbCr or YIQ (NTSC) Colorspace to RGB.  
-[YXY2RGB](#YXY2RGB)&nbsp;&nbsp;&nbsp;- Convert Yxy colorspace to RGB.  
+| Module | Description |
+| --- | --- |
+| [CHROMA](#CHROMA) | Chromaticity Space, No Intensity information. (Also called Normalized RGBs). |
+| [CMYK2RGB](#CMYK2RGB) | Convert CMYK (Cyan, Magenta, Yellow, Black) colorspace to RGB. |
+| [HCY2RGB](#HCY2RGB) | Convert HCY (hue-chroma-Luma) colorspace to RGB Color space. |
+| [HSL2RGB](#HSL2RGB) | Convert HSL (Hue, Saturation, Luminance) to RGB colorspace with Standard HSL, quasimondo.com ,  'Darel Rex Finley HSP' algorithm HSV or HCL. |
+| [LAB2RGB](#LAB2RGB) | Convert Lab colorspace to RGB Color space. |
+| [LCH2RGB](#LCH2RGB) | Convert Cie Lch colorspace to RGB Color space. |
+| [RGB2CMYK](#RGB2CMYK) | Convert RGB colorspace to CMYK (Cyan, Magenta, Yellow, Black). |
+| [RGB2HCY](#RGB2HCY) | Convert RGB colorspace to HCY (hue-Chroma-Luma) Color space - For simplicity consider it as  HSL. |
+| [RGB2HSL](#RGB2HSL) | Convert RGB colorspace to HSL (Hue, Saturation, Luminance) with Standard HSL, quasimondo.com , 'Darel Rex Finley HSP' algorithm HSV, or HCL. |
+| [RGB2LAB](#RGB2LAB) | Convert RGB colorspace to Lab Color space. |
+| [RGB2LCH](#RGB2LCH) | Convert RGB colorspace to Cie Lch Color space. |
+| [RGB2XYZ](#RGB2XYZ) | Convert RGB colorspace to XYZ. |
+| [RGB2YUV](#RGB2YUV) | Convert RGB colorspace to Y'UV  Y(Luma)UV (PAL), YCbCr or YIQ (NTSC). |
+| [RGB2YXY](#RGB2YXY) | Convert RGB colorspace to Yxy. |
+| [TECHNICOLOR](#TECHNICOLOR) | Simulate old 2-strip and 3-strip technicolor films. |
+| [XYZ2RGB](#XYZ2RGB) | Convert XYZ colorspace to RGB. |
+| [YUV2RGB](#YUV2RGB) | Convert Y'UV (PAL) , YCbCr or YIQ (NTSC) Colorspace to RGB. |
+| [YXY2RGB](#YXY2RGB) | Convert Yxy colorspace to RGB. |
 
 
 
 
 ## Blend
-[BLEND](#BLEND)&nbsp;&nbsp;&nbsp;- Blend - Mix the first-channel with the 2nd-channel by an amount given by 3th Input.  
-[BLEND3](#BLEND3)&nbsp;&nbsp;&nbsp;- Blend 3 - Mix the 3-first-channels with the 2nd-3-channels by an amount given by 7th Input.  
-[MIX2](#MIX2)&nbsp;&nbsp;&nbsp;- Mix 2 channels.  
-[MIX2W](#MIX2W)&nbsp;&nbsp;&nbsp;- Mix 2 inputs (1-2) by 2 weights (3-4).  
-[MIX2X3](#MIX2X3)&nbsp;&nbsp;&nbsp;- Mix 6 channels 2 by 2 same way as MIX2 (First 3 Inputs as RGB-1 and 2nd 3 Inputs as RGB-2).  
-[MIX3](#MIX3)&nbsp;&nbsp;&nbsp;- Mix 3 channels.  
-[MIX3W](#MIX3W)&nbsp;&nbsp;&nbsp;- Mix 3 inputs (1-2-3) by 3 weights (4-5-6).  
+| Module | Description |
+| --- | --- |
+| [BLEND](#BLEND) | Blend - Mix the first-channel with the 2nd-channel by an amount given by 3th Input. |
+| [BLEND3](#BLEND3) | Blend 3 - Mix the 3-first-channels with the 2nd-3-channels by an amount given by 7th Input. |
+| [MIX2](#MIX2) | Mix 2 channels. |
+| [MIX2W](#MIX2W) | Mix 2 inputs (1-2) by 2 weights (3-4). |
+| [MIX2X3](#MIX2X3) | Mix 6 channels 2 by 2 same way as MIX2 (First 3 Inputs as RGB-1 and 2nd 3 Inputs as RGB-2). |
+| [MIX3](#MIX3) | Mix 3 channels. |
+| [MIX3W](#MIX3W) | Mix 3 inputs (1-2-3) by 3 weights (4-5-6). |
 
 
 
 
 ## Resize
-[CAIR](#CAIR)&nbsp;&nbsp;&nbsp;- Content Aware Image Resize.  Seam Carving algorithm (Experimental).  
-[CROP](#CROP)&nbsp;&nbsp;&nbsp;- Crop Image (Use Carefully, watch out 2D connections sizes).  
-[EXTENT](#EXTENT)&nbsp;&nbsp;&nbsp;- Extent Canvas.  
-[EXTENT3](#EXTENT3)&nbsp;&nbsp;&nbsp;- Enlarge Canvas.  
-[EXTENT4](#EXTENT4)&nbsp;&nbsp;&nbsp;- Enlarge Canvas.  
-[SIZE2X](#SIZE2X)&nbsp;&nbsp;&nbsp;- Resize Width and Height by 2X.  
-[SIZEHALF](#SIZEHALF)&nbsp;&nbsp;&nbsp;- Resize Width and Height by Half.  
+| Module | Description |
+| --- | --- |
+| [CAIR](#CAIR) | Content Aware Image Resize.  Seam Carving algorithm (Experimental). |
+| [CROP](#CROP) | Crop Image (Use Carefully, watch out 2D connections sizes). |
+| [EXTENT](#EXTENT) | Extent Canvas. |
+| [EXTENT3](#EXTENT3) | Enlarge Canvas. |
+| [EXTENT4](#EXTENT4) | Enlarge Canvas. |
+| [SIZE2X](#SIZE2X) | Resize Width and Height by 2X. |
+| [SIZEHALF](#SIZEHALF) | Resize Width and Height by Half. |
 
 
 
 
 ## Threshold
-[LOCALOTSU](#LOCALOTSU)&nbsp;&nbsp;&nbsp;- Experimental Local Nobuyuki Otsu Multi-level Thresholding (Faster with Bigger Radius since Thresholds are interpolated).  
-[LOCALTHR](#LOCALTHR)&nbsp;&nbsp;&nbsp;- Local Threshold (Imocha Singh).  
-[OTSU](#OTSU)&nbsp;&nbsp;&nbsp;- Nobuyuki Otsu Multi-level Thresholding.  
-[SAUVOLA](#SAUVOLA)&nbsp;&nbsp;&nbsp;- Sauvola Thresholding (Global or Local).  
-[SOFTTHRSH](#SOFTTHRSH)&nbsp;&nbsp;&nbsp;- 'Cut' values between thresholds  ( Soft Thresholding ).  
-[SOFTTHRSH3](#SOFTTHRSH3)&nbsp;&nbsp;&nbsp;- 'Cut' values between thresholds  ( Soft Thresholding ) (3 Channels).  
+| Module | Description |
+| --- | --- |
+| [LOCALOTSU](#LOCALOTSU) | Experimental Local Nobuyuki Otsu Multi-level Thresholding (Faster with Bigger Radius since Thresholds are interpolated). |
+| [LOCALTHR](#LOCALTHR) | Local Threshold (Imocha Singh). |
+| [OTSU](#OTSU) | Nobuyuki Otsu Multi-level Thresholding. |
+| [SAUVOLA](#SAUVOLA) | Sauvola Thresholding (Global or Local). |
+| [SOFTTHRSH](#SOFTTHRSH) | 'Cut' values between thresholds  ( Soft Thresholding ). |
+| [SOFTTHRSH3](#SOFTTHRSH3) | 'Cut' values between thresholds  ( Soft Thresholding ) (3 Channels). |
 
 
 
 
 ## Blur
-[BILAOA](#BILAOA)&nbsp;&nbsp;&nbsp;- Orientation-Aligned Bilateral Filter  (WIP).  
-[BILAOAEX](#BILAOAEX)&nbsp;&nbsp;&nbsp;- Extended Orientation-Aligned Bilateral Filter  (WIP).  
-[BILATERAL](#BILATERAL)&nbsp;&nbsp;&nbsp;- Edge preserving smoothing filter.  
-[BLUR](#BLUR)&nbsp;&nbsp;&nbsp;- Gaussian/Box Blur.  
-[BLUR3](#BLUR3)&nbsp;&nbsp;&nbsp;- 3 Channels Gaussian/Box Blur.  
-[FASTEPS](#FASTEPS)&nbsp;&nbsp;&nbsp;- Fast Edge preserving Smoothing. IIR (Recursive).  
-[FASTEPS3](#FASTEPS3)&nbsp;&nbsp;&nbsp;- Fast Edge preserving Smoothing. IIR (Recursive).  
-[KUWAHARA](#KUWAHARA)&nbsp;&nbsp;&nbsp;- Non-linear smoothing filter that preserves edges.  
-[KUWANISO](#KUWANISO)&nbsp;&nbsp;&nbsp;- Anisotropic Kuwahara.  
-[MARCHINGS](#MARCHINGS)&nbsp;&nbsp;&nbsp;- Experimental Marching Squares.  
-[MEDIAN](#MEDIAN)&nbsp;&nbsp;&nbsp;- Median Filter.  
-[MEDIAN3](#MEDIAN3)&nbsp;&nbsp;&nbsp;- Median Filter on 3 channels.  
-[MTBLUR](#MTBLUR)&nbsp;&nbsp;&nbsp;- Motion BLUR (1 channel).  
-[MTBLUR3](#MTBLUR3)&nbsp;&nbsp;&nbsp;- Motion BLUR 3 channels.  
-[PAINT](#PAINT)&nbsp;&nbsp;&nbsp;- Set first 2  Input as Outputs of FLOW, and 3th as Source to 'paint' to.  
-[SHAPEBLUR](#SHAPEBLUR)&nbsp;&nbsp;&nbsp;- Blur using shapes like Circle Square Hexagon ecc.  
-[SHAPEBLUR3](#SHAPEBLUR3)&nbsp;&nbsp;&nbsp;- Blur using shapes like Circle Square Hexagon ecc on 3 channels.  
-[SNN](#SNN)&nbsp;&nbsp;&nbsp;- Symmetric Nearest Neighbour (Edge Preserving Smoothing).  
-[SNN3](#SNN3)&nbsp;&nbsp;&nbsp;- RGB Symmetric Nearest Neighbour (Edge Preserving Smoothing).  
-[SPINBLUR](#SPINBLUR)&nbsp;&nbsp;&nbsp;- Spin Blur.  
-[SPINBLUR3](#SPINBLUR3)&nbsp;&nbsp;&nbsp;- Spin Blur (3 channels).  
-[THRBLUR](#THRBLUR)&nbsp;&nbsp;&nbsp;- Threshold Gaussian Blur.  
-[THRBLUR3](#THRBLUR3)&nbsp;&nbsp;&nbsp;- Threshold Gaussian Blur, 3 channels.  
-[TILTSHIFT](#TILTSHIFT)&nbsp;&nbsp;&nbsp;- Fake Miniature - ToyEffect - Good with 'Panoramas' Pictures.  
-[VMOTIONBLUR](#VMOTIONBLUR)&nbsp;&nbsp;&nbsp;- Video Motion blur. Use only with videos frames.  
-[ZMBLUR](#ZMBLUR)&nbsp;&nbsp;&nbsp;- ZOOM BLUR (1 channel).  
-[ZMBLUR3](#ZMBLUR3)&nbsp;&nbsp;&nbsp;- ZOOM BLUR 3 channels.  
+| Module | Description |
+| --- | --- |
+| [BILAOA](#BILAOA) | Orientation-Aligned Bilateral Filter  (WIP). |
+| [BILAOAEX](#BILAOAEX) | Extended Orientation-Aligned Bilateral Filter  (WIP). |
+| [BILATERAL](#BILATERAL) | Edge preserving smoothing filter. |
+| [BLUR](#BLUR) | Gaussian/Box Blur. |
+| [BLUR3](#BLUR3) | 3 Channels Gaussian/Box Blur. |
+| [FASTEPS](#FASTEPS) | Fast Edge preserving Smoothing. IIR (Recursive). |
+| [FASTEPS3](#FASTEPS3) | Fast Edge preserving Smoothing. IIR (Recursive). |
+| [KUWAHARA](#KUWAHARA) | Non-linear smoothing filter that preserves edges. |
+| [KUWANISO](#KUWANISO) | Anisotropic Kuwahara. |
+| [MARCHINGS](#MARCHINGS) | Experimental Marching Squares. |
+| [MEDIAN](#MEDIAN) | Median Filter. |
+| [MEDIAN3](#MEDIAN3) | Median Filter on 3 channels. |
+| [MTBLUR](#MTBLUR) | Motion BLUR (1 channel). |
+| [MTBLUR3](#MTBLUR3) | Motion BLUR 3 channels. |
+| [PAINT](#PAINT) | Set first 2  Input as Outputs of FLOW, and 3th as Source to 'paint' to. |
+| [SHAPEBLUR](#SHAPEBLUR) | Blur using shapes like Circle Square Hexagon ecc. |
+| [SHAPEBLUR3](#SHAPEBLUR3) | Blur using shapes like Circle Square Hexagon ecc on 3 channels. |
+| [SNN](#SNN) | Symmetric Nearest Neighbour (Edge Preserving Smoothing). |
+| [SNN3](#SNN3) | RGB Symmetric Nearest Neighbour (Edge Preserving Smoothing). |
+| [SPINBLUR](#SPINBLUR) | Spin Blur. |
+| [SPINBLUR3](#SPINBLUR3) | Spin Blur (3 channels). |
+| [THRBLUR](#THRBLUR) | Threshold Gaussian Blur. |
+| [THRBLUR3](#THRBLUR3) | Threshold Gaussian Blur, 3 channels. |
+| [TILTSHIFT](#TILTSHIFT) | Fake Miniature - ToyEffect - Good with 'Panoramas' Pictures. |
+| [VMOTIONBLUR](#VMOTIONBLUR) | Video Motion blur. Use only with videos frames. |
+| [ZMBLUR](#ZMBLUR) | ZOOM BLUR (1 channel). |
+| [ZMBLUR3](#ZMBLUR3) | ZOOM BLUR 3 channels. |
 
 
 
 
 ## Misc
-[DRAWTEXT](#DRAWTEXT)&nbsp;&nbsp;&nbsp;- Basic Text Drawer.  
-[FLOW](#FLOW)&nbsp;&nbsp;&nbsp;- Calc Gradient Flow - Outputs 1-Magnitude, 2-Angle (Range 0-1).  
-[HUE-HARM](#HUE-HARM)&nbsp;&nbsp;&nbsp;- HUE Harmonizer (Input 1 = HUE, Input 2 = Saturation).  
-[LENS](#LENS)&nbsp;&nbsp;&nbsp;- Camera Distorsion.  
-[MAGNIFIER](#MAGNIFIER)&nbsp;&nbsp;&nbsp;- Magnifier Glass.  
-[PLASTICWRAP](#PLASTICWRAP)&nbsp;&nbsp;&nbsp;- Plastic Wrap Effect.  
-[SKIN](#SKIN)&nbsp;&nbsp;&nbsp;- Skin tone adjust  (WIP).  
-[SPHERE](#SPHERE)&nbsp;&nbsp;&nbsp;- From flat picture to sphere (WIP).  
-[STRAIGHTEN](#STRAIGHTEN)&nbsp;&nbsp;&nbsp;- Auto Straighten ( Rotate along horizon ) WIP...  
-[VSPLIT](#VSPLIT)&nbsp;&nbsp;&nbsp;- Split Before and after (Useful for Videos).  
+| Module | Description |
+| --- | --- |
+| [DRAWTEXT](#DRAWTEXT) | Basic Text Drawer. |
+| [FLOW](#FLOW) | Calc Gradient Flow - Outputs 1-Magnitude, 2-Angle (Range 0-1). |
+| [HUE-HARM](#HUE-HARM) | HUE Harmonizer (Input 1 = HUE, Input 2 = Saturation). |
+| [LENS](#LENS) | Camera Distorsion. |
+| [MAGNIFIER](#MAGNIFIER) | Magnifier Glass. |
+| [PLASTICWRAP](#PLASTICWRAP) | Plastic Wrap Effect. |
+| [SKIN](#SKIN) | Skin tone adjust  (WIP). |
+| [SPHERE](#SPHERE) | From flat picture to sphere (WIP). |
+| [STRAIGHTEN](#STRAIGHTEN) | Auto Straighten ( Rotate along horizon ) WIP... |
+| [VSPLIT](#VSPLIT) | Split Before and after (Useful for Videos). |
 
 
 
 
 ## Art
-[FRACTALIZE](#FRACTALIZE)&nbsp;&nbsp;&nbsp;- Experimental picture to fractal.  
-[MOSAIC](#MOSAIC)&nbsp;&nbsp;&nbsp;- WIP.  
-[NNART](#NNART)&nbsp;&nbsp;&nbsp;- Experimental Neural network reconstruction  (SLOW!).  
-[OILPAINT](#OILPAINT)&nbsp;&nbsp;&nbsp;- Oil Painting classic effect.  
-[OILPAINT3](#OILPAINT3)&nbsp;&nbsp;&nbsp;- Oil Painting classic effect (3Channels).  
-[PENCIL](#PENCIL)&nbsp;&nbsp;&nbsp;- Pencil Drawing    (Still Developing).  
-[PHOTOMOSAIC](#PHOTOMOSAIC)&nbsp;&nbsp;&nbsp;- WIP DO NOT USE !!!! Tile Photo Mosaic Artwork   (WIP).  
-[PIXELATE](#PIXELATE)&nbsp;&nbsp;&nbsp;- Pixelate.  
-[PUZZLE](#PUZZLE)&nbsp;&nbsp;&nbsp;- Jigsaw Puzzle.  
-[Q-BERTIFY](#Q-BERTIFY)&nbsp;&nbsp;&nbsp;- Q-Bert effect.  
-[SKETCH](#SKETCH)&nbsp;&nbsp;&nbsp;- Sketch style Abstraction on RGB channels.  
-[STIPPLE2](#STIPPLE2)&nbsp;&nbsp;&nbsp;- Stipple effect. WIP. To use only with video frames.  
-[STIPPLING](#STIPPLING)&nbsp;&nbsp;&nbsp;- Stippling (static) based on Poisson disc distribution.  
-[STIPPLING2](#STIPPLING2)&nbsp;&nbsp;&nbsp;- Stippling (voronoi based). Very good !.  
-[VORONOI](#VORONOI)&nbsp;&nbsp;&nbsp;- Experimental Voronoi Tassellation.  
-[XCHORD](#XCHORD)&nbsp;&nbsp;&nbsp;- 'Chord Effect'.  
-[XFRACT](#XFRACT)&nbsp;&nbsp;&nbsp;- Do NOT Use WIP!!!.  
-[XMESH](#XMESH)&nbsp;&nbsp;&nbsp;- Creates a Mesh by selecting the most relevant points and drawing them according to proximity.  
-[XPAINTER](#XPAINTER)&nbsp;&nbsp;&nbsp;- Painter Effect.  
-[XPAINTER2](#XPAINTER2)&nbsp;&nbsp;&nbsp;- Painter Effect (2nd).  
-[XPENCIL](#XPENCIL)&nbsp;&nbsp;&nbsp;- Experimental Pencil.  
-[XPENCIL2](#XPENCIL2)&nbsp;&nbsp;&nbsp;- Artistic Pencil effect.  
-[XPOIS](#XPOIS)&nbsp;&nbsp;&nbsp;- Experimental Pois Art.  
-[XSCRIBBLE](#XSCRIBBLE)&nbsp;&nbsp;&nbsp;- 'Messy curves draw effect'.  
-[XSTROKES](#XSTROKES)&nbsp;&nbsp;&nbsp;- Experimental Art-Draw Strokes.  
-[ZDEFORM](#ZDEFORM)&nbsp;&nbsp;&nbsp;- Experimental deformation.  
-[ZMOTION](#ZMOTION)&nbsp;&nbsp;&nbsp;- Experimental Motion.  
+| Module | Description |
+| --- | --- |
+| [FRACTALIZE](#FRACTALIZE) | Experimental picture to fractal. |
+| [MOSAIC](#MOSAIC) | WIP. |
+| [NNART](#NNART) | Experimental Neural network reconstruction  (SLOW!). |
+| [OILPAINT](#OILPAINT) | Oil Painting classic effect. |
+| [OILPAINT3](#OILPAINT3) | Oil Painting classic effect (3Channels). |
+| [PENCIL](#PENCIL) | Pencil Drawing    (Still Developing). |
+| [PHOTOMOSAIC](#PHOTOMOSAIC) | WIP DO NOT USE !!!! Tile Photo Mosaic Artwork   (WIP). |
+| [PIXELATE](#PIXELATE) | Pixelate. |
+| [PUZZLE](#PUZZLE) | Jigsaw Puzzle. |
+| [Q-BERTIFY](#Q-BERTIFY) | Q-Bert effect. |
+| [SKETCH](#SKETCH) | Sketch style Abstraction on RGB channels. |
+| [STIPPLE2](#STIPPLE2) | Stipple effect. WIP. To use only with video frames. |
+| [STIPPLING](#STIPPLING) | Stippling (static) based on Poisson disc distribution. |
+| [STIPPLING2](#STIPPLING2) | Stippling (voronoi based). Very good !. |
+| [VORONOI](#VORONOI) | Experimental Voronoi Tassellation. |
+| [XCHORD](#XCHORD) | 'Chord Effect'. |
+| [XFRACT](#XFRACT) | Do NOT Use WIP!!!. |
+| [XMESH](#XMESH) | Creates a Mesh by selecting the most relevant points and drawing them according to proximity. |
+| [XPAINTER](#XPAINTER) | Painter Effect. |
+| [XPAINTER2](#XPAINTER2) | Painter Effect (2nd). |
+| [XPENCIL](#XPENCIL) | Experimental Pencil. |
+| [XPENCIL2](#XPENCIL2) | Artistic Pencil effect. |
+| [XPOIS](#XPOIS) | Experimental Pois Art. |
+| [XSCRIBBLE](#XSCRIBBLE) | 'Messy curves draw effect'. |
+| [XSTROKES](#XSTROKES) | Experimental Art-Draw Strokes. |
+| [ZDEFORM](#ZDEFORM) | Experimental deformation. |
+| [ZMOTION](#ZMOTION) | Experimental Motion. |
 
 
 
 
 ## Histogram
-[HISTOEQU](#HISTOEQU)&nbsp;&nbsp;&nbsp;- HISTOGRAM Equalization. (CLHE - Contrast Limited Histogram Equalization).  
-[HISTOMATCH](#HISTOMATCH)&nbsp;&nbsp;&nbsp;- Histogram Matching - Change Input1 to match Input2 Histogram.  
-[LOCALHE](#LOCALHE)&nbsp;&nbsp;&nbsp;- Local Histogram Equalization   (CLAHE - Contrast Limited Adaptive Histogram Equalization).  
-[LOCALHE3](#LOCALHE3)&nbsp;&nbsp;&nbsp;- 3 channels Local Histogram Equalization   (CLAHE - Contrast Limited Adaptive Histogram Equalization).  
-[LOCALHEII](#LOCALHEII)&nbsp;&nbsp;&nbsp;- Local Histogram Equalization[2]   (CLAHE - Contrast Limited Adaptive Histogram Equalization) for each pixel.  
-[STRETCH](#STRETCH)&nbsp;&nbsp;&nbsp;- Histogram Contrast Stretch.  
-[STRETCH3](#STRETCH3)&nbsp;&nbsp;&nbsp;- Histogram Contrast Stretch (3 channels).  
+| Module | Description |
+| --- | --- |
+| [HISTOEQU](#HISTOEQU) | HISTOGRAM Equalization. (CLHE - Contrast Limited Histogram Equalization). |
+| [HISTOMATCH](#HISTOMATCH) | Histogram Matching - Change Input1 to match Input2 Histogram. |
+| [LOCALHE](#LOCALHE) | Local Histogram Equalization   (CLAHE - Contrast Limited Adaptive Histogram Equalization). |
+| [LOCALHE3](#LOCALHE3) | 3 channels Local Histogram Equalization   (CLAHE - Contrast Limited Adaptive Histogram Equalization). |
+| [LOCALHEII](#LOCALHEII) | Local Histogram Equalization[2]   (CLAHE - Contrast Limited Adaptive Histogram Equalization) for each pixel. |
+| [STRETCH](#STRETCH) | Histogram Contrast Stretch. |
+| [STRETCH3](#STRETCH3) | Histogram Contrast Stretch (3 channels). |
 
 
 
 
 ## Contrast
-[ACE](#ACE)&nbsp;&nbsp;&nbsp;- Adaptive Contrast Enhancement.  
-[ADVLC](#ADVLC)&nbsp;&nbsp;&nbsp;- Advanced Local Contrast (Still developing.. ).  
-[COLORCONTRAST](#COLORCONTRAST)&nbsp;&nbsp;&nbsp;- Color Contrast:   Make Lighter choosen hue and darker complementary hue (inspired by Luminar).  
-[LCN](#LCN)&nbsp;&nbsp;&nbsp;- (Local) Contrast Normalization  - Set Radius to 0 to do a Global Contrast Normalization.  
-[LCONTRAST](#LCONTRAST)&nbsp;&nbsp;&nbsp;- Set Radius.  
-[VRACE](#VRACE)&nbsp;&nbsp;&nbsp;- Variable Radius Adaptive Contrast Enhancement.  
-[VRCLAHE](#VRCLAHE)&nbsp;&nbsp;&nbsp;- Variable Radius CLAHE (a sort of Fake HDR) - Very slow, since for each pixel is done a Contrast Limited Histogram Equalization using its pixel neighbour window.  
-[VRLCN](#VRLCN)&nbsp;&nbsp;&nbsp;- Variable Radius Local Contrast Normalization (WIP).  
+| Module | Description |
+| --- | --- |
+| [ACE](#ACE) | Adaptive Contrast Enhancement. |
+| [ADVLC](#ADVLC) | Advanced Local Contrast (Still developing.. ). |
+| [COLORCONTRAST](#COLORCONTRAST) | Color Contrast:   Make Lighter choosen hue and darker complementary hue (inspired by Luminar). |
+| [LCN](#LCN) | (Local) Contrast Normalization  - Set Radius to 0 to do a Global Contrast Normalization. |
+| [LCONTRAST](#LCONTRAST) | Set Radius. |
+| [VRACE](#VRACE) | Variable Radius Adaptive Contrast Enhancement. |
+| [VRCLAHE](#VRCLAHE) | Variable Radius CLAHE (a sort of Fake HDR) - Very slow, since for each pixel is done a Contrast Limited Histogram Equalization using its pixel neighbour window. |
+| [VRLCN](#VRLCN) | Variable Radius Local Contrast Normalization (WIP). |
 
 
 
 
 ## Mapping
-[CUBICBEZIER](#CUBICBEZIER)&nbsp;&nbsp;&nbsp;- CubicBezier through 2 given points.  
-[CURVE](#CURVE)&nbsp;&nbsp;&nbsp;- Simple 5Points Spline Curve transformation (X at every 1/4).  
-[CURVE9](#CURVE9)&nbsp;&nbsp;&nbsp;- Simple 9Points Spline Curve transformation (X at every 1/8).  
-[GAMMA](#GAMMA)&nbsp;&nbsp;&nbsp;- Forward / Inverse Gamma Correction.  
-[GAMMA3](#GAMMA3)&nbsp;&nbsp;&nbsp;- RGB Forward / Inverse Gamma Correction.  
-[LOCALMAP](#LOCALMAP)&nbsp;&nbsp;&nbsp;- Local Map range using Input Min and Max range values mapped to New Min and New Max Values.   [0 - 100] = NORMALIZE     (Output not Clamped).  
-[LOCALNORM](#LOCALNORM)&nbsp;&nbsp;&nbsp;- Change Local mean and variance to defined values.  
-[MAP](#MAP)&nbsp;&nbsp;&nbsp;- Map range using Input Min-Max range values mapped to New Min and New Max Values.   [0 - 100] = NORMALIZE   (Output not Clamped).  
-[MAP3](#MAP3)&nbsp;&nbsp;&nbsp;- Map range using Input Min and Max range values mapped to New Min and New Max Values.    [0 - 100] = NORMALIZE    (Output not Clamped).  
-[NORMALIZE](#NORMALIZE)&nbsp;&nbsp;&nbsp;- Image Normalization: Change global mean and variance to defined values.  
-[NORMALIZE3](#NORMALIZE3)&nbsp;&nbsp;&nbsp;- Image Normalization: Change 3Channels global mean and variance to defined values.  
-[NRMLZDVEC](#NRMLZDVEC)&nbsp;&nbsp;&nbsp;- 'Vector' Normalization.  
-[TONEMAP](#TONEMAP)&nbsp;&nbsp;&nbsp;- Tone Mapping Single channel (Use ToneMap3 for all RGB channels).  
-[TONEMAP3](#TONEMAP3)&nbsp;&nbsp;&nbsp;- Tone Mapping (3 channels).  
-[WHITEBAL](#WHITEBAL)&nbsp;&nbsp;&nbsp;- WhiteBalance using Gray-World assumption.  
+| Module | Description |
+| --- | --- |
+| [CUBICBEZIER](#CUBICBEZIER) | CubicBezier through 2 given points. |
+| [CURVE](#CURVE) | Simple 5Points Spline Curve transformation (X at every 1/4). |
+| [CURVE9](#CURVE9) | Simple 9Points Spline Curve transformation (X at every 1/8). |
+| [GAMMA](#GAMMA) | Forward / Inverse Gamma Correction. |
+| [GAMMA3](#GAMMA3) | RGB Forward / Inverse Gamma Correction. |
+| [LOCALMAP](#LOCALMAP) | Local Map range using Input Min and Max range values mapped to New Min and New Max Values.   [0 - 100] = NORMALIZE     (Output not Clamped). |
+| [LOCALNORM](#LOCALNORM) | Change Local mean and variance to defined values. |
+| [MAP](#MAP) | Map range using Input Min-Max range values mapped to New Min and New Max Values.   [0 - 100] = NORMALIZE   (Output not Clamped). |
+| [MAP3](#MAP3) | Map range using Input Min and Max range values mapped to New Min and New Max Values.    [0 - 100] = NORMALIZE    (Output not Clamped). |
+| [NORMALIZE](#NORMALIZE) | Image Normalization: Change global mean and variance to defined values. |
+| [NORMALIZE3](#NORMALIZE3) | Image Normalization: Change 3Channels global mean and variance to defined values. |
+| [NRMLZDVEC](#NRMLZDVEC) | 'Vector' Normalization. |
+| [TONEMAP](#TONEMAP) | Tone Mapping Single channel (Use ToneMap3 for all RGB channels). |
+| [TONEMAP3](#TONEMAP3) | Tone Mapping (3 channels). |
+| [WHITEBAL](#WHITEBAL) | WhiteBalance using Gray-World assumption. |
 
 
 
 
 ## Math
-[ABS](#ABS)&nbsp;&nbsp;&nbsp;- Absoulte Values.  
-[ABS3](#ABS3)&nbsp;&nbsp;&nbsp;- Absoulte Values (3 channels).  
-[ADD](#ADD)&nbsp;&nbsp;&nbsp;- Add a constant Value to Input.  
-[ADD3](#ADD3)&nbsp;&nbsp;&nbsp;- Add/Sub RGB Values  (it can be used even with other channels types).  
-[CLAMP](#CLAMP)&nbsp;&nbsp;&nbsp;- Clamp between 2 values.  
-[CLAMP01](#CLAMP01)&nbsp;&nbsp;&nbsp;- Clamp channel values between 0 and 1 - The Outputs of some modules can be outside of 0-1 range.  
-[CLAMP3](#CLAMP3)&nbsp;&nbsp;&nbsp;- Clamp between 2 values (3 Channels).  
-[COLORMATRIX](#COLORMATRIX)&nbsp;&nbsp;&nbsp;- Color Matrix.  
-[DCT](#DCT)&nbsp;&nbsp;&nbsp;- Pure Discrete Cosine Transform.  
-[EXP-LOG](#EXP-LOG)&nbsp;&nbsp;&nbsp;- Perform Exp() or Log() function. More precisely: EXP=(Exp(X)-1)/(Exp(1)-1), LOG=Log(X*(Exp(1)-1)+1).  
-[FORMULA](#FORMULA)&nbsp;&nbsp;&nbsp;- Formula - Custom Formula ...  
-[FORMULA2](#FORMULA2)&nbsp;&nbsp;&nbsp;- Formula2 - 2 inputs Custom Formula ...  
-[FORMULA3](#FORMULA3)&nbsp;&nbsp;&nbsp;- Formula3 - 3 inputs Custom Formula ...  
-[FORMURGB](#FORMURGB)&nbsp;&nbsp;&nbsp;- FormulaRGB - 3 inputs 3 Outputs Custom Formulas.  
-[GAIN](#GAIN)&nbsp;&nbsp;&nbsp;- Inigo Quilez Gain.  
-[GAIN3](#GAIN3)&nbsp;&nbsp;&nbsp;- Inigo Quilez Gain (3 Channels).  
-[IDCT](#IDCT)&nbsp;&nbsp;&nbsp;- Pure Inverse Discrete Cosine Transform.  
-[INVERT](#INVERT)&nbsp;&nbsp;&nbsp;- Invert a channel: Output = 1 - Input.  
-[INVERT3](#INVERT3)&nbsp;&nbsp;&nbsp;- Invert 3 channels: Output = 1 - Input.  
-[LOCALGAIN](#LOCALGAIN)&nbsp;&nbsp;&nbsp;- Local (Inigo Quilez) Gain.  
-[LOCALGAIN3](#LOCALGAIN3)&nbsp;&nbsp;&nbsp;- Local (Inigo Quilez) Gain   (3 Channels).  
-[MEAN](#MEAN)&nbsp;&nbsp;&nbsp;- Arithmetic Harmonic Contraharmonic and Geometric mean.  
-[MEAN3](#MEAN3)&nbsp;&nbsp;&nbsp;- Arithmetic Harmonic Contraharmonic and Geometric mean.  
-[MUL](#MUL)&nbsp;&nbsp;&nbsp;- multiply by a Value (base 0.5 means an X shift by -0.5).  
-[MUL3](#MUL3)&nbsp;&nbsp;&nbsp;- multiply 3 channels by a Value (base 0.5 means an X shift by -0.5).  
-[POW](#POW)&nbsp;&nbsp;&nbsp;- Standard Power.  
-[POW3](#POW3)&nbsp;&nbsp;&nbsp;- Standard Power on 3 Channels.  
-[POWEX](#POWEX)&nbsp;&nbsp;&nbsp;- high values decrease contrast, Low Values Increase Contrast - Special Kind of Power function (see PDF).  
-[POWEX3](#POWEX3)&nbsp;&nbsp;&nbsp;- high values decrease contrast, Low Values Increase Contrast - Special Kind of Power function (see PDF).  
-[SMOOTHMM](#SMOOTHMM)&nbsp;&nbsp;&nbsp;- Smooth Min/Max.  
-[SMOOTHSTP](#SMOOTHSTP)&nbsp;&nbsp;&nbsp;- Smooth Step (Threshold).  
-[STDDEV](#STDDEV)&nbsp;&nbsp;&nbsp;- Standard Deviation.  
-[STDDEV3](#STDDEV3)&nbsp;&nbsp;&nbsp;- Standard Deviation 3.  
-[VALUE](#VALUE)&nbsp;&nbsp;&nbsp;- A constant Value (No input, only 1 output).  
-[VALUE3](#VALUE3)&nbsp;&nbsp;&nbsp;- 3 constant Values (No input, only 3 outputs).  
+| Module | Description |
+| --- | --- |
+| [ABS](#ABS) | Absoulte Values. |
+| [ABS3](#ABS3) | Absoulte Values (3 channels). |
+| [ADD](#ADD) | Add a constant Value to Input. |
+| [ADD3](#ADD3) | Add/Sub RGB Values  (it can be used even with other channels types). |
+| [CLAMP](#CLAMP) | Clamp between 2 values. |
+| [CLAMP01](#CLAMP01) | Clamp channel values between 0 and 1 - The Outputs of some modules can be outside of 0-1 range. |
+| [CLAMP3](#CLAMP3) | Clamp between 2 values (3 Channels). |
+| [COLORMATRIX](#COLORMATRIX) | Color Matrix. |
+| [DCT](#DCT) | Pure Discrete Cosine Transform. |
+| [EXP-LOG](#EXP-LOG) | Perform Exp() or Log() function. More precisely: EXP=(Exp(X)-1)/(Exp(1)-1), LOG=Log(X*(Exp(1)-1)+1). |
+| [FORMULA](#FORMULA) | Formula - Custom Formula ... |
+| [FORMULA2](#FORMULA2) | Formula2 - 2 inputs Custom Formula ... |
+| [FORMULA3](#FORMULA3) | Formula3 - 3 inputs Custom Formula ... |
+| [FORMURGB](#FORMURGB) | FormulaRGB - 3 inputs 3 Outputs Custom Formulas. |
+| [GAIN](#GAIN) | Inigo Quilez Gain. |
+| [GAIN3](#GAIN3) | Inigo Quilez Gain (3 Channels). |
+| [IDCT](#IDCT) | Pure Inverse Discrete Cosine Transform. |
+| [INVERT](#INVERT) | Invert a channel: Output = 1 - Input. |
+| [INVERT3](#INVERT3) | Invert 3 channels: Output = 1 - Input. |
+| [LOCALGAIN](#LOCALGAIN) | Local (Inigo Quilez) Gain. |
+| [LOCALGAIN3](#LOCALGAIN3) | Local (Inigo Quilez) Gain   (3 Channels). |
+| [MEAN](#MEAN) | Arithmetic Harmonic Contraharmonic and Geometric mean. |
+| [MEAN3](#MEAN3) | Arithmetic Harmonic Contraharmonic and Geometric mean. |
+| [MUL](#MUL) | multiply by a Value (base 0.5 means an X shift by -0.5). |
+| [MUL3](#MUL3) | multiply 3 channels by a Value (base 0.5 means an X shift by -0.5). |
+| [POW](#POW) | Standard Power. |
+| [POW3](#POW3) | Standard Power on 3 Channels. |
+| [POWEX](#POWEX) | high values decrease contrast, Low Values Increase Contrast - Special Kind of Power function (see PDF). |
+| [POWEX3](#POWEX3) | high values decrease contrast, Low Values Increase Contrast - Special Kind of Power function (see PDF). |
+| [SMOOTHMM](#SMOOTHMM) | Smooth Min/Max. |
+| [SMOOTHSTP](#SMOOTHSTP) | Smooth Step (Threshold). |
+| [STDDEV](#STDDEV) | Standard Deviation. |
+| [STDDEV3](#STDDEV3) | Standard Deviation 3. |
+| [VALUE](#VALUE) | A constant Value (No input, only 1 output). |
+| [VALUE3](#VALUE3) | 3 constant Values (No input, only 3 outputs). |
 
 
 
 
 ## Quantization
-[K-MEAN1D](#K-MEAN1D)&nbsp;&nbsp;&nbsp;- Set N of Clusters.  
-[K-MEAN2D](#K-MEAN2D)&nbsp;&nbsp;&nbsp;- Set N of Clusters.  
-[K-MEAN3D](#K-MEAN3D)&nbsp;&nbsp;&nbsp;- Set N of Clusters.  
-[QUANTGNG3](#QUANTGNG3)&nbsp;&nbsp;&nbsp;- Growning Neural Gas Quantization.  
-[QUANTIZE](#QUANTIZE)&nbsp;&nbsp;&nbsp;- Simple quantization.  
+| Module | Description |
+| --- | --- |
+| [K-MEAN1D](#K-MEAN1D) | Set N of Clusters. |
+| [K-MEAN2D](#K-MEAN2D) | Set N of Clusters. |
+| [K-MEAN3D](#K-MEAN3D) | Set N of Clusters. |
+| [QUANTGNG3](#QUANTGNG3) | Growning Neural Gas Quantization. |
+| [QUANTIZE](#QUANTIZE) | Simple quantization. |
 
 
 
 
 ## Uncategorized
-[8COLORS](#8COLORS)&nbsp;&nbsp;&nbsp;- Retro 8Colors style.  
-[AUS](#AUS)&nbsp;&nbsp;&nbsp;- developing/testing pourpose  WIP! DO NOT USE!.  
-[BCS](#BCS)&nbsp;&nbsp;&nbsp;- Brightness Contrast Saturation  (RGB).  
-[BORDERS](#BORDERS)&nbsp;&nbsp;&nbsp;- Darker Borders /  Vignetting.  
-[CANNYEDGE](#CANNYEDGE)&nbsp;&nbsp;&nbsp;- Canny Edge Detector (WIP).  
-[CARTMEV2](#CARTMEV2)&nbsp;&nbsp;&nbsp;- perform an Effect similar to LC (but separable) taken from an old program.  
-[CHROMAK](#CHROMAK)&nbsp;&nbsp;&nbsp;- Chromakey Blend (1st 3 inputs: Main Image, Last 3 Input: BackGround Image)  (The replacement is based on RGB-replace Hue).  
-[CORNERS](#CORNERS)&nbsp;&nbsp;&nbsp;- SUSAN corners detection.  
-[DCT-BP](#DCT-BP)&nbsp;&nbsp;&nbsp;- EXPERIMENTAL Discrete Cosine Transform Band Pass.  
-[DCTEQU](#DCTEQU)&nbsp;&nbsp;&nbsp;- Discrete Cosine Transform Equalizer.  
-[DCTFX](#DCTFX)&nbsp;&nbsp;&nbsp;- EXPERIMENTAL Discrete Cosine Transform FX.  
-[DIFFUSION](#DIFFUSION)&nbsp;&nbsp;&nbsp;- Iso/Anisotropic Diffusion.  
-[DISPARITY](#DISPARITY)&nbsp;&nbsp;&nbsp;- Disparity Map WIP.  
-[DISTORTION](#DISTORTION)&nbsp;&nbsp;&nbsp;- DISTORT, a set of spatial Deform algorithm (Rotate Too).  
-[DITHERING](#DITHERING)&nbsp;&nbsp;&nbsp;- Error Diffusion Dithering.  
-[DOG](#DOG)&nbsp;&nbsp;&nbsp;- Difference of Gaussians  (R2=R*2).  
-[DOGBYF](#DOGBYF)&nbsp;&nbsp;&nbsp;- Flow based DoG (Difference of Gaussians).  
-[DROSTE](#DROSTE)&nbsp;&nbsp;&nbsp;- WIP! Effect of a picture recursively appearing within itself, in a place where a similar picture would realistically be expected to appear.  
-[EDGES](#EDGES)&nbsp;&nbsp;&nbsp;- Edges detector (Sobel Magnitude).  
-[EXPER1](#EXPER1)&nbsp;&nbsp;&nbsp;- DO NOT USE!!! WIP.  
-[FAKEHDR](#FAKEHDR)&nbsp;&nbsp;&nbsp;- HDR tone Mapping. VERY SLOW. Deprecated. Instead use 'tonemap' module.  
-[FAKEHDR2](#FAKEHDR2)&nbsp;&nbsp;&nbsp;- Fake HDR2 Experimental  DEPRECATED:  use 'tonemap' module instread.  
-[FAKEHDR3](#FAKEHDR3)&nbsp;&nbsp;&nbsp;- Fake Hdr Durand (Known as ToneMap Durand)  DEPRECATED:  use 'tonemap' module instread.  
-[FFTTEST](#FFTTEST)&nbsp;&nbsp;&nbsp;- EXPERIMENTAL fft Not Ready!.  
-[FLIP](#FLIP)&nbsp;&nbsp;&nbsp;- Horizontal Vertical & Both Flip/Mirror.  
-[FLIP3](#FLIP3)&nbsp;&nbsp;&nbsp;- Horizontal Vertical & Both Flip/Mirror.  
-[FLOW2](#FLOW2)&nbsp;&nbsp;&nbsp;- Calc Gradient Flow - Outputs 1-Magnitude, 2-Angle (Range 0-1).  
-[FLOWEX](#FLOWEX)&nbsp;&nbsp;&nbsp;- EXPERIMENTAL DO NOT USE ! Extended FLOW.  
-[GLASS](#GLASS)&nbsp;&nbsp;&nbsp;- Glass effect (1 Channel).  
-[GLASS3](#GLASS3)&nbsp;&nbsp;&nbsp;- Glass effect (3 Channels).  
-[GLOW](#GLOW)&nbsp;&nbsp;&nbsp;- Glow Effect [Look projects 'Glow Constructed...' ] (also colled specular Bloom).  
-[HALFTONE](#HALFTONE)&nbsp;&nbsp;&nbsp;- Halftone.  
-[HATCHING](#HATCHING)&nbsp;&nbsp;&nbsp;- Hatching-Stipple  - Still developing.  
-[HAZE](#HAZE)&nbsp;&nbsp;&nbsp;- Create Haze.  
-[HEATMAP](#HEATMAP)&nbsp;&nbsp;&nbsp;- Garyscale to HeatMap.  
-[HMAPD](#HMAPD)&nbsp;&nbsp;&nbsp;- Height Map Deform. Deform by Heightmap (4th input as heightmap).  
-[LCD-DISP](#LCD-DISP)&nbsp;&nbsp;&nbsp;- LCD Display Effect.  
-[MORPHO](#MORPHO)&nbsp;&nbsp;&nbsp;- Morphology.  
-[NOISE](#NOISE)&nbsp;&nbsp;&nbsp;- NOISE - Fractional Brownian Motion.  
-[NOISE2](#NOISE2)&nbsp;&nbsp;&nbsp;- Noise 2nd -  Generate Noise tweaking 3 layers parameter.  
-[NOISER](#NOISER)&nbsp;&nbsp;&nbsp;- Spatial Deform by Noise (Fractional Brownian Motion).  
-[OFFSET](#OFFSET)&nbsp;&nbsp;&nbsp;- Horizontal Vertical Offset.  
-[OFFSET3](#OFFSET3)&nbsp;&nbsp;&nbsp;- Horizontal vertical Offset.  
-[PALETTIZE](#PALETTIZE)&nbsp;&nbsp;&nbsp;- Single channel to RGB Palette using Cos functions.  
-[PYRAMIDD](#PYRAMIDD)&nbsp;&nbsp;&nbsp;- Pyramid Based Level-Details Enhancement / Reduction.  
-[PYRAMRGB](#PYRAMRGB)&nbsp;&nbsp;&nbsp;- Pyramid Based Level-Details Enhancement / Reduction.  
-[RAMP](#RAMP)&nbsp;&nbsp;&nbsp;- Gradient Ramp.  
-[RENDER](#RENDER)&nbsp;&nbsp;&nbsp;- Draw 2nd channel (Foreground) to the 1st Input (Background) at a given position and size.  
-[RENDER3](#RENDER3)&nbsp;&nbsp;&nbsp;- Draw 2nd triplet of inputs (Foreground) to the 1st triplet (Background) at a given position and size.  
-[RENDER3EX](#RENDER3EX)&nbsp;&nbsp;&nbsp;- Draw 2nd triplet of inputs (Foreground) to the 1st triplet (Background) at given 4 CORNERS position.  
-[RENDEREX](#RENDEREX)&nbsp;&nbsp;&nbsp;- Draw 2nd channel (Foreground) to the 1st Input (Background) at given 4 CORNERS position.  
-[RGBSCREEN](#RGBSCREEN)&nbsp;&nbsp;&nbsp;- RGB screen effect NOT Ready|.  
-[SATURATION](#SATURATION)&nbsp;&nbsp;&nbsp;- Adjust a color saturation separately in each color (R G B).  
-[SCRATCHES](#SCRATCHES)&nbsp;&nbsp;&nbsp;- Scratches. to Simulate old film.  
-[SEPIA](#SEPIA)&nbsp;&nbsp;&nbsp;- Sepia - Vintage.  
-[SEPIAGRAY](#SEPIAGRAY)&nbsp;&nbsp;&nbsp;- Sepia - Vintage Starting from GrayScale Image.  
-[SHIFT](#SHIFT)&nbsp;&nbsp;&nbsp;- 'Shift' left/right - Very useful to HUE shift.  
-[SHOCK](#SHOCK)&nbsp;&nbsp;&nbsp;- Shock filter ...  Still Developing.  
-[SKELETON](#SKELETON)&nbsp;&nbsp;&nbsp;- 'Skeletonize'.  
-[SOLARIZE](#SOLARIZE)&nbsp;&nbsp;&nbsp;- Classic Solarize effect (1 channel).  
-[SOLARIZE3](#SOLARIZE3)&nbsp;&nbsp;&nbsp;- Classic Solarize effect (3 channels).  
-[SORTING](#SORTING)&nbsp;&nbsp;&nbsp;- Pixel Sorting.  
-[SPLIT](#SPLIT)&nbsp;&nbsp;&nbsp;- Vertical/Horizontal Half Split (Useful for Stereo Images).  
-[SPLIT3](#SPLIT3)&nbsp;&nbsp;&nbsp;- Vertical/Horizontal Half Split (Useful for Stereo Images).  
-[STEREO](#STEREO)&nbsp;&nbsp;&nbsp;- Stereo Anaglyph.  
-[STIPPLE](#STIPPLE)&nbsp;&nbsp;&nbsp;- Stipple effect. Most for Videos. For static Stippling use 'Stippling' module.  
-[TEMPER](#TEMPER)&nbsp;&nbsp;&nbsp;- Temperature and tint.  
-[THINNING](#THINNING)&nbsp;&nbsp;&nbsp;- Zhang Suen Thinning (Usually it't better to apply Otsu thresholding before) [Similar to Skeleton-Module].  
-[TILEFY](#TILEFY)&nbsp;&nbsp;&nbsp;- Create a texture repetition  DO NOT USE !!! (WRONG).  
-[TRACE](#TRACE)&nbsp;&nbsp;&nbsp;- Trace WIP - Still developing!.  
-[USM](#USM)&nbsp;&nbsp;&nbsp;- Unsharp Mask.  
-[VIBRANCE](#VIBRANCE)&nbsp;&nbsp;&nbsp;- Vibrance.  
-[VOPTICALFLOW](#VOPTICALFLOW)&nbsp;&nbsp;&nbsp;- Experimental Video frames optical flow (WIP).  
-[WATERMAP](#WATERMAP)&nbsp;&nbsp;&nbsp;- Water Height Map , to use as input for HMD (HeightMap Deformer).  
+| Module | Description |
+| --- | --- |
+| [8COLORS](#8COLORS) | Retro 8Colors style. |
+| [AUS](#AUS) | developing/testing pourpose  WIP! DO NOT USE!. |
+| [BCS](#BCS) | Brightness Contrast Saturation  (RGB). |
+| [BORDERS](#BORDERS) | Darker Borders /  Vignetting. |
+| [CANNYEDGE](#CANNYEDGE) | Canny Edge Detector (WIP). |
+| [CARTMEV2](#CARTMEV2) | perform an Effect similar to LC (but separable) taken from an old program. |
+| [CHROMAK](#CHROMAK) | Chromakey Blend (1st 3 inputs: Main Image, Last 3 Input: BackGround Image)  (The replacement is based on RGB-replace Hue). |
+| [CORNERS](#CORNERS) | SUSAN corners detection. |
+| [DCT-BP](#DCT-BP) | EXPERIMENTAL Discrete Cosine Transform Band Pass. |
+| [DCTEQU](#DCTEQU) | Discrete Cosine Transform Equalizer. |
+| [DCTFX](#DCTFX) | EXPERIMENTAL Discrete Cosine Transform FX. |
+| [DIFFUSION](#DIFFUSION) | Iso/Anisotropic Diffusion. |
+| [DISPARITY](#DISPARITY) | Disparity Map WIP. |
+| [DISTORTION](#DISTORTION) | DISTORT, a set of spatial Deform algorithm (Rotate Too). |
+| [DITHERING](#DITHERING) | Error Diffusion Dithering. |
+| [DOG](#DOG) | Difference of Gaussians  (R2=R*2). |
+| [DOGBYF](#DOGBYF) | Flow based DoG (Difference of Gaussians). |
+| [DROSTE](#DROSTE) | WIP! Effect of a picture recursively appearing within itself, in a place where a similar picture would realistically be expected to appear. |
+| [EDGES](#EDGES) | Edges detector (Sobel Magnitude). |
+| [EXPER1](#EXPER1) | DO NOT USE!!! WIP. |
+| [FAKEHDR](#FAKEHDR) | HDR tone Mapping. VERY SLOW. Deprecated. Instead use 'tonemap' module. |
+| [FAKEHDR2](#FAKEHDR2) | Fake HDR2 Experimental  DEPRECATED:  use 'tonemap' module instread. |
+| [FAKEHDR3](#FAKEHDR3) | Fake Hdr Durand (Known as ToneMap Durand)  DEPRECATED:  use 'tonemap' module instread. |
+| [FFTTEST](#FFTTEST) | EXPERIMENTAL fft Not Ready!. |
+| [FLIP](#FLIP) | Horizontal Vertical & Both Flip/Mirror. |
+| [FLIP3](#FLIP3) | Horizontal Vertical & Both Flip/Mirror. |
+| [FLOW2](#FLOW2) | Calc Gradient Flow - Outputs 1-Magnitude, 2-Angle (Range 0-1). |
+| [FLOWEX](#FLOWEX) | EXPERIMENTAL DO NOT USE ! Extended FLOW. |
+| [GLASS](#GLASS) | Glass effect (1 Channel). |
+| [GLASS3](#GLASS3) | Glass effect (3 Channels). |
+| [GLOW](#GLOW) | Glow Effect [Look projects 'Glow Constructed...' ] (also colled specular Bloom). |
+| [HALFTONE](#HALFTONE) | Halftone. |
+| [HATCHING](#HATCHING) | Hatching-Stipple  - Still developing. |
+| [HAZE](#HAZE) | Create Haze. |
+| [HEATMAP](#HEATMAP) | Garyscale to HeatMap. |
+| [HMAPD](#HMAPD) | Height Map Deform. Deform by Heightmap (4th input as heightmap). |
+| [LCD-DISP](#LCD-DISP) | LCD Display Effect. |
+| [MORPHO](#MORPHO) | Morphology. |
+| [NOISE](#NOISE) | NOISE - Fractional Brownian Motion. |
+| [NOISE2](#NOISE2) | Noise 2nd -  Generate Noise tweaking 3 layers parameter. |
+| [NOISER](#NOISER) | Spatial Deform by Noise (Fractional Brownian Motion). |
+| [OFFSET](#OFFSET) | Horizontal Vertical Offset. |
+| [OFFSET3](#OFFSET3) | Horizontal vertical Offset. |
+| [PALETTIZE](#PALETTIZE) | Single channel to RGB Palette using Cos functions. |
+| [PYRAMIDD](#PYRAMIDD) | Pyramid Based Level-Details Enhancement / Reduction. |
+| [PYRAMRGB](#PYRAMRGB) | Pyramid Based Level-Details Enhancement / Reduction. |
+| [RAMP](#RAMP) | Gradient Ramp. |
+| [RENDER](#RENDER) | Draw 2nd channel (Foreground) to the 1st Input (Background) at a given position and size. |
+| [RENDER3](#RENDER3) | Draw 2nd triplet of inputs (Foreground) to the 1st triplet (Background) at a given position and size. |
+| [RENDER3EX](#RENDER3EX) | Draw 2nd triplet of inputs (Foreground) to the 1st triplet (Background) at given 4 CORNERS position. |
+| [RENDEREX](#RENDEREX) | Draw 2nd channel (Foreground) to the 1st Input (Background) at given 4 CORNERS position. |
+| [RGBSCREEN](#RGBSCREEN) | RGB screen effect NOT Ready|. |
+| [SATURATION](#SATURATION) | Adjust a color saturation separately in each color (R G B). |
+| [SCRATCHES](#SCRATCHES) | Scratches. to Simulate old film. |
+| [SEPIA](#SEPIA) | Sepia - Vintage. |
+| [SEPIAGRAY](#SEPIAGRAY) | Sepia - Vintage Starting from GrayScale Image. |
+| [SHIFT](#SHIFT) | 'Shift' left/right - Very useful to HUE shift. |
+| [SHOCK](#SHOCK) | Shock filter ...  Still Developing. |
+| [SKELETON](#SKELETON) | 'Skeletonize'. |
+| [SOLARIZE](#SOLARIZE) | Classic Solarize effect (1 channel). |
+| [SOLARIZE3](#SOLARIZE3) | Classic Solarize effect (3 channels). |
+| [SORTING](#SORTING) | Pixel Sorting. |
+| [SPLIT](#SPLIT) | Vertical/Horizontal Half Split (Useful for Stereo Images). |
+| [SPLIT3](#SPLIT3) | Vertical/Horizontal Half Split (Useful for Stereo Images). |
+| [STEREO](#STEREO) | Stereo Anaglyph. |
+| [STIPPLE](#STIPPLE) | Stipple effect. Most for Videos. For static Stippling use 'Stippling' module. |
+| [TEMPER](#TEMPER) | Temperature and tint. |
+| [THINNING](#THINNING) | Zhang Suen Thinning (Usually it't better to apply Otsu thresholding before) [Similar to Skeleton-Module]. |
+| [TILEFY](#TILEFY) | Create a texture repetition  DO NOT USE !!! (WRONG). |
+| [TRACE](#TRACE) | Trace WIP - Still developing!. |
+| [USM](#USM) | Unsharp Mask. |
+| [VIBRANCE](#VIBRANCE) | Vibrance. |
+| [VOPTICALFLOW](#VOPTICALFLOW) | Experimental Video frames optical flow (WIP). |
+| [WATERMAP](#WATERMAP) | Water Height Map , to use as input for HMD (HeightMap Deformer). |
 
 
 ***
