@@ -1,6 +1,6 @@
 # List of Nodes
-Ver. 0.3.2580  
-06/11/2019 21:39:24  
+Ver. 0.3.2582  
+07/11/2019 17:34:41  
 
 
 ## IO
@@ -330,6 +330,15 @@ This is the Input Picture resized by current resize settings.
 
 Inputs: **0**  
 Outputs: **3**&nbsp;&nbsp;&nbsp;[red ]&nbsp;&nbsp;&nbsp;[green ]&nbsp;&nbsp;&nbsp;[blue ]  
+
+
+This is the main image.  
+It is resized according to the "resize by" option.  
+The outputs represent the RGB color values in the range from 0 to 1 in floating point notation (not from 0 to 255)  
+You can think of each connection (and applies to all modules) as a 2D surface. Where the X and Y coordinates identify the pixel coordinates and the height at that position rapresent the quantity of the current channel.  
+If you need to use the Alpha Channel instead of this module you can use [INPUTA](#INPUTA) , that is the sampe plus the Alpha channel.  
+
+  
 &nbsp;
 ### ![Image060](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/060.jpg)&nbsp;&nbsp;&nbsp;INPUT2
 *Secondary support Input picture.*  
@@ -373,6 +382,14 @@ Outputs: **0**
 
 Inputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]  
 Outputs: **3**&nbsp;&nbsp;&nbsp;[cR]&nbsp;&nbsp;&nbsp;[cG]&nbsp;&nbsp;&nbsp;[cB]  
+
+
+
+![](https://latex.codecogs.com/png.latex?length={r+g+b}} )  
+![](https://latex.codecogs.com/png.latex?r'=\frac{r}{length}=\frac{r}{r+g+b} ) 
+
+This is very similar to the [NRMLZDVEC](#NRMLZDVEC) module. That sometimes is better
+  
 &nbsp;
 ### ![Image170](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/170.jpg)&nbsp;&nbsp;&nbsp;CMYK2RGB
 *Convert CMYK (Cyan, Magenta, Yellow, Black) colorspace to RGB.*  
@@ -2158,6 +2175,18 @@ Make input vector to have a length of 1 (with same direction).  .
 
 Inputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]  
 Outputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]  
+
+
+As said this take the 3 inputs value and normalize them like a 3D Vector.
+So each pixel 'vector' will be of length equal to 1.  
+
+![](https://latex.codecogs.com/png.latex?length={\sqrt{r^2+g^2+b^2}} )  
+![](https://latex.codecogs.com/png.latex?r'=\frac{r}{length}=\frac{r}{\sqrt{r^2+g^2+b^2}}  ) 
+
+This is very similar to the [CHROMA](#CHROMA) module.
+
+
+  
 &nbsp;
 ### ![Image188](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/188.jpg)&nbsp;&nbsp;&nbsp;TONEMAP
 *Tone Mapping Single channel (Use ToneMap3 for all RGB channels).*  
