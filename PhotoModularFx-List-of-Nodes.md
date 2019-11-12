@@ -1,5 +1,5 @@
 # List of Nodes&nbsp;&nbsp;&nbsp;v 0.3.2614  
-12/11/2019 18:54:20  
+12/11/2019 19:25:46  
 
 
 ## Categories
@@ -1813,7 +1813,10 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Out ]
 
 
 <details>
-<summary> See more ... (Expand / Collapse) </summary>"
+<summary> (Expand/Collapse)
+
+**See more ...**
+</summary>
 
 Here you can see an example of the Effect.
 
@@ -1916,9 +1919,12 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]
 
 
 <details>
-<summary> See more ... (Expand / Collapse) </summary>"
+<summary> (Expand/Collapse)
 
-Here you can see some example of the Effect crated with __xPAINTER2 00__ project.
+**See more ...**
+</summary>
+
+Here you can see some images created using __xPAINTER2 00__ project.
 
 ![IMAGE](https://lh3.googleusercontent.com/kD5p0lMzcdtIa2AdTtZbXH9T42zl7p9TUV49HE4qyNo0lqImB7DsbnB7ZGQoy_bDJjKBp1zCvD5v7gTO6iRvAwFs51CLlRfZE3qM6jLmZVm3NAM2XJNG9lY7Fn9QuIn9B2u_tAh21xmDtV-ZrLHmv7ypq7GTfkH-xyu29UxKRCxpMnluCNvqJ7-9K-fneV6W-fSxuXQUsSxwKUmqylX551sQjl8L_Dw0HYxTsp0o5fX18YPXrr_eBLATVRdcfJErU_8nJPBIyZMcBrGWzkhe11V6eZ5J1f8dWgvcFeKGjjM1nBOc2-uP5jqzGKI5jjJU2Iq0n70icw0bUjys0OgeH2A65RrAgCnINDArgIS6XEsu3BzwNVFGdNC7nIvAu8ha05DT1MvE3Zz3sIEVeuDs0HTZpW0YUQtFq_se_wHJRrTtenf7ANE0Idmc1CbziOMgj0rb_zrtLjckxuwUuFkqGAarPk0TBgWxVCorVTwPuHeyKqgINPAOY9w2YuHBEvAZmTGriNRjIl8ZhCApkcg7C3s3uXqn9No82xfbMC1cBcAMunPIQr5p8RXnXb5XlSqcFsvOanO2Q9_j9-cvJxVIWhCuZVRf4p5O-toDtLpT_Z7fG4nhObKHh-uoWd_D_HIpj_F3LGBpO9buzD6NnllznTNVe_0vzn_OFQC9giaD4YB4DgT0hVAWwuA-Lsw-WRe5UxIouR4ric7Q7Nd4Q5-RjX_jvz6AZCuZlNi-65WisESd__6r=w1024-h579-no)
 
