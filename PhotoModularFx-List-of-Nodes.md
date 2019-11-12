@@ -1,6 +1,5 @@
-# List of Nodes
-Ver. 0.3.2582  
-07/11/2019 23:36:55  
+# List of Nodes&nbsp;&nbsp;&nbsp;v 0.3.2614  
+12/11/2019 18:54:20  
 
 
 ## Categories
@@ -26,8 +25,9 @@ Ver. 0.3.2582
 | [INPUT](#INPUT) | The Loaded Picture. |
 | [INPUT2](#INPUT2) | Secondary support Input picture. |
 | [INPUTA](#INPUTA) | The Loaded Picture with Alpha Channel. |
-| [OUTPUT](#OUTPUT) | The Output (saved as Jpg Picture). If you need Alpha channel use PNGout Module. |
-| [PNGOUT](#PNGOUT) | Save as PNG. |
+| [OUTPUT](#OUTPUT) | The Output (saved as Jpg Picture). If you need Alpha channel use PNGOutA Module. |
+| [PNGOUT](#PNGOUT) | Save as PNG WITHOUT Alpha Channel. |
+| [PNGOUTA](#PNGOUTA) | Save as PNG with Alpha Channel. |
 
 
 
@@ -62,6 +62,7 @@ Ver. 0.3.2582
 | --- | --- |
 | [BLEND](#BLEND) | Blend - Mix the first-channel with the 2nd-channel by an amount given by 3th Input. |
 | [BLEND3](#BLEND3) | Blend 3 - Mix the 3-first-channels with the 2nd-3-channels by an amount given by 7th Input. |
+| [CHROMAK](#CHROMAK) | Chromakey Blend (1st 3 inputs: Main Image, Last 3 Input: BackGround Image)  (The replacement is based on RGB-replace Hue). |
 | [MIX2](#MIX2) | Mix 2 channels. |
 | [MIX2W](#MIX2W) | Mix 2 inputs (1-2) by 2 weights (3-4). |
 | [MIX2X3](#MIX2X3) | Mix 6 channels 2 by 2 same way as MIX2 (First 3 Inputs as RGB-1 and 2nd 3 Inputs as RGB-2). |
@@ -162,7 +163,6 @@ Ver. 0.3.2582
 | [PIXELATE](#PIXELATE) | Pixelate. |
 | [PUZZLE](#PUZZLE) | Jigsaw Puzzle. |
 | [Q-BERTIFY](#Q-BERTIFY) | Q-Bert effect. |
-| [SKETCH](#SKETCH) | Sketch style Abstraction on RGB channels. |
 | [STIPPLE2](#STIPPLE2) | Stipple effect. WIP. To use only with video frames. |
 | [STIPPLING](#STIPPLING) | Stippling (static) based on Poisson disc distribution. |
 | [STIPPLING2](#STIPPLING2) | Stippling (voronoi based). Very good !. |
@@ -176,6 +176,7 @@ Ver. 0.3.2582
 | [XPENCIL2](#XPENCIL2) | Artistic Pencil effect. |
 | [XPOIS](#XPOIS) | Experimental Pois Art. |
 | [XSCRIBBLE](#XSCRIBBLE) | 'Messy curves draw effect'. |
+| [XSKETCH](#XSKETCH) | Sketch style Abstraction on RGB channels. |
 | [XSTROKES](#XSTROKES) | Experimental Art-Draw Strokes. |
 | [ZDEFORM](#ZDEFORM) | Experimental deformation. |
 | [ZMOTION](#ZMOTION) | Experimental Motion. |
@@ -297,7 +298,6 @@ Ver. 0.3.2582
 | [BORDERS](#BORDERS) | Darker Borders /  Vignetting. |
 | [CANNYEDGE](#CANNYEDGE) | Canny Edge Detector (WIP). |
 | [CARTMEV2](#CARTMEV2) | perform an Effect similar to LC (but separable) taken from an old program. |
-| [CHROMAK](#CHROMAK) | Chromakey Blend (1st 3 inputs: Main Image, Last 3 Input: BackGround Image)  (The replacement is based on RGB-replace Hue). |
 | [CORNERS](#CORNERS) | SUSAN corners detection. |
 | [DCT-BP](#DCT-BP) | EXPERIMENTAL Discrete Cosine Transform Band Pass. |
 | [DCTEQU](#DCTEQU) | Discrete Cosine Transform Equalizer. |
@@ -411,16 +411,25 @@ Outputs: **4**&nbsp;&nbsp;&nbsp;[red ]&nbsp;&nbsp;&nbsp;[green ]&nbsp;&nbsp;&nbs
 &nbsp;
 ### ![Image001](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/001.jpg)&nbsp;&nbsp;&nbsp;OUTPUT
 -001-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-*The Output (saved as Jpg Picture). If you need Alpha channel use PNGout Module.*  
-This is the Output Picture result that will be saved in OUT folder in Jpg format.  If Alpha channel is needed instead of this Module use PNGout Module.  
+*The Output (saved as Jpg Picture). If you need Alpha channel use PNGOutA Module.*  
+This is the Output Picture result that will be saved in OUT folder in Jpg format.  If Alpha channel is needed instead of this Module use PNGOutA Module.  
 
 
 Inputs: **3**&nbsp;&nbsp;&nbsp;[red ]&nbsp;&nbsp;&nbsp;[green ]&nbsp;&nbsp;&nbsp;[blue ]  
 Outputs: **0**  
 &nbsp;
-### ![Image115](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/115.jpg)&nbsp;&nbsp;&nbsp;PNGOUT
+### ![Image251](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/251.jpg)&nbsp;&nbsp;&nbsp;PNGOUT
+-251-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+*Save as PNG WITHOUT Alpha Channel.*  
+This is the Output Picture result that will be saved in OUT folder in PNG format.  
+
+
+Inputs: **3**&nbsp;&nbsp;&nbsp;[red ]&nbsp;&nbsp;&nbsp;[green ]&nbsp;&nbsp;&nbsp;[blue ]  
+Outputs: **0**  
+&nbsp;
+### ![Image115](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/115.jpg)&nbsp;&nbsp;&nbsp;PNGOUTA
 -115-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-*Save as PNG.*  
+*Save as PNG with Alpha Channel.*  
 This is the Output Picture result that will be saved in OUT folder in PNG format.  
 
 
@@ -469,7 +478,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[red]&nbsp;&nbsp;&nbsp;[green]&nbsp;&nbsp;&nbsp;
 *Convert HSL (Hue, Saturation, Luminance) to RGB colorspace with Standard HSL, quasimondo.com ,  'Darel Rex Finley HSP' algorithm HSV or HCL.*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (1):__
-* Algorithm    :&nbsp;&nbsp;&nbsp;Default [Standard(HSL)] (1)
+* Algorithm    :&nbsp;&nbsp;&nbsp;Default [Standard(HSL)]
   * Quasimondo
   * Standard(HSL)
   * HSP
@@ -521,7 +530,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[Hue]&nbsp;&nbsp;&nbsp;[Chroma/Saturation]&nbsp;
 *Convert RGB colorspace to HSL (Hue, Saturation, Luminance) with Standard HSL, quasimondo.com , 'Darel Rex Finley HSP' algorithm HSV, or HCL.*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (1):__
-* Algorithm    :&nbsp;&nbsp;&nbsp;Default [Standard(HSL)] (1)
+* Algorithm    :&nbsp;&nbsp;&nbsp;Default [Standard(HSL)]
   * Quasimondo
   * Standard(HSL)
   * HSP
@@ -567,7 +576,7 @@ YCbCr - Very similar to YUV. See Wikipedia.
 YUV - Is the PAL/European Standard for color television broadcasting. See Wikipedia.
 YIQ - Is the NTSC Standard for color television broadcasting. I -> Blu/Red. Q -> Green/Magenta.  
 &nbsp;&nbsp;&nbsp;__Parameters (1):__
-* ColorSpace     :&nbsp;&nbsp;&nbsp;Default [YUV] (1)
+* ColorSpace     :&nbsp;&nbsp;&nbsp;Default [YUV]
   * YCbCr
   * YUV
   * YIQ
@@ -581,7 +590,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[Y,Y,Y]&nbsp;&nbsp;&nbsp;[Cb,U,I]&nbsp;&nbsp;&nb
 *Convert RGB colorspace to Yxy.*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (1):__
-* ColorSpace     :&nbsp;&nbsp;&nbsp;Default [Yxy] (0)
+* ColorSpace     :&nbsp;&nbsp;&nbsp;Default [Yxy]
   * Yxy
   * Yu'v'
 
@@ -594,7 +603,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[Y]&nbsp;&nbsp;&nbsp;[X,u]&nbsp;&nbsp;&nbsp;[Y,v
 *Simulate old 2-strip and 3-strip technicolor films.*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (1):__
-* Select Strip      :&nbsp;&nbsp;&nbsp;Default [2-Strip] (0)
+* Select Strip      :&nbsp;&nbsp;&nbsp;Default [2-Strip]
   * 2-Strip
   * 3-Strip
 
@@ -619,7 +628,7 @@ YCbCr - Very similar to YUV. See Wikipedia.
 YUV - Is the PAL/European Standard for color television broadcasting. See Wikipedia.
 YIQ - Is the NTSC Standard for color television broadcasting. I -> Blu/Red. Q -> Green/Magenta.  
 &nbsp;&nbsp;&nbsp;__Parameters (1):__
-* ColorSpace     :&nbsp;&nbsp;&nbsp;Default [YUV] (1)
+* ColorSpace     :&nbsp;&nbsp;&nbsp;Default [YUV]
   * YCbCr
   * YUV
   * YIQ
@@ -633,7 +642,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[red]&nbsp;&nbsp;&nbsp;[green]&nbsp;&nbsp;&nbsp;
 *Convert Yxy colorspace to RGB.*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (1):__
-* ColorSpace     :&nbsp;&nbsp;&nbsp;Default [Yxy] (0)
+* ColorSpace     :&nbsp;&nbsp;&nbsp;Default [Yxy]
   * Yxy
   * Yu'v'
 
@@ -665,12 +674,28 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Out]
 Inputs: **7**&nbsp;&nbsp;&nbsp;[R 1]&nbsp;&nbsp;&nbsp;[G 1]&nbsp;&nbsp;&nbsp;[B 1]&nbsp;&nbsp;&nbsp;[R 2]&nbsp;&nbsp;&nbsp;[G 2]&nbsp;&nbsp;&nbsp;[B 2]&nbsp;&nbsp;&nbsp;[BLEND]  
 Outputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]  
 &nbsp;
+### ![Image119](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/119.jpg)&nbsp;&nbsp;&nbsp;CHROMAK
+-119-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+*Chromakey Blend (1st 3 inputs: Main Image, Last 3 Input: BackGround Image)  (The replacement is based on RGB-replace Hue).*  
+The replacement is based on RGB-replace Hue.  
+&nbsp;&nbsp;&nbsp;__Parameters (6):__
+* replace RED  &nbsp;&nbsp;&nbsp;(From 0 to 255)&nbsp;&nbsp;&nbsp;- Default 0
+* replace GREEN  &nbsp;&nbsp;&nbsp;(From 0 to 255)&nbsp;&nbsp;&nbsp;- Default 0
+* replace BLUE  &nbsp;&nbsp;&nbsp;(From 0 to 255)&nbsp;&nbsp;&nbsp;- Default 0
+* Threshold&nbsp;&nbsp;&nbsp;(From 0 to 100)&nbsp;&nbsp;&nbsp;- Default 0
+* Smoothing&nbsp;&nbsp;&nbsp;(From 1 to 100)&nbsp;&nbsp;&nbsp;- Default 1
+* PNG Export&nbsp;&nbsp;&nbsp;(ON/OFF)&nbsp;&nbsp;&nbsp;- Default OFF
+
+
+Inputs: **6**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]&nbsp;&nbsp;&nbsp;[R2]&nbsp;&nbsp;&nbsp;[G2]&nbsp;&nbsp;&nbsp;[B2]  
+Outputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]  
+&nbsp;
 ### ![Image006](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/006.jpg)&nbsp;&nbsp;&nbsp;MIX2
 -006-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 *Mix 2 channels.*  
 A wide mix/Blend function. .  
 &nbsp;&nbsp;&nbsp;__Parameters (4):__
-* Mix Mode:&nbsp;&nbsp;&nbsp;Default [Weighted SUM] (0)
+* Mix Mode:&nbsp;&nbsp;&nbsp;Default [Weighted SUM]
   * Weighted SUM
   * MUL
   * ADD
@@ -694,6 +719,7 @@ A wide mix/Blend function. .
   * SmoothMax
   * Abs Greater
   * Abs Smaller
+  * Vivid Light
 * <<A    -    B>>&nbsp;&nbsp;&nbsp;(From 0 to 100)&nbsp;&nbsp;&nbsp;- Default 50
 * Swap Inputs&nbsp;&nbsp;&nbsp;(ON/OFF)&nbsp;&nbsp;&nbsp;- Default OFF
 * Clamp 0-1&nbsp;&nbsp;&nbsp;(ON/OFF)&nbsp;&nbsp;&nbsp;- Default OFF
@@ -707,7 +733,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[out]
 *Mix 2 inputs (1-2) by 2 weights (3-4).*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (1):__
-* Weights mode      :&nbsp;&nbsp;&nbsp;Default [Standard] (0)
+* Weights mode      :&nbsp;&nbsp;&nbsp;Default [Standard]
   * Standard
   * Exp(Wi)-1
   * Wi^2
@@ -722,7 +748,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Out]
 *Mix 6 channels 2 by 2 same way as MIX2 (First 3 Inputs as RGB-1 and 2nd 3 Inputs as RGB-2).*  
 A wide mix/Blend function. .  
 &nbsp;&nbsp;&nbsp;__Parameters (4):__
-* Mix Mode:&nbsp;&nbsp;&nbsp;Default [Weighted SUM] (0)
+* Mix Mode:&nbsp;&nbsp;&nbsp;Default [Weighted SUM]
   * Weighted SUM
   * MUL
   * ADD
@@ -746,6 +772,7 @@ A wide mix/Blend function. .
   * SmoothMax
   * Abs Greater
   * Abs Smaller
+  * Vivid Light
 * <<A    -    B>>&nbsp;&nbsp;&nbsp;(From 0 to 100)&nbsp;&nbsp;&nbsp;- Default 50
 * Swap Inputs&nbsp;&nbsp;&nbsp;(ON/OFF)&nbsp;&nbsp;&nbsp;- Default OFF
 * Clamp 0-1&nbsp;&nbsp;&nbsp;(ON/OFF)&nbsp;&nbsp;&nbsp;- Default OFF
@@ -759,7 +786,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[out1]&nbsp;&nbsp;&nbsp;[out2]&nbsp;&nbsp;&nbsp;
 *Mix 3 channels.*  
 Mix 3 Channels by Weighted sum and several different ways.  
 &nbsp;&nbsp;&nbsp;__Parameters (4):__
-* Mix Mode:&nbsp;&nbsp;&nbsp;Default [Weighted SUM] (0)
+* Mix Mode:&nbsp;&nbsp;&nbsp;Default [Weighted SUM]
   * Weighted SUM
   * SUM
   * MIN
@@ -785,7 +812,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Out]
 *Mix 3 inputs (1-2-3) by 3 weights (4-5-6).*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (1):__
-* Weights mode      :&nbsp;&nbsp;&nbsp;Default [Standard] (0)
+* Weights mode      :&nbsp;&nbsp;&nbsp;Default [Standard]
   * Standard
   * Exp(Wi)-1
   * Wi^2
@@ -813,7 +840,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]
 *Crop Image (Use Carefully, watch out 2D connections sizes).*  
 Use carefully, remember that the 2D size of connections must the same for Input/Output of Modules.  
 &nbsp;&nbsp;&nbsp;__Parameters (5):__
-* Choose Unit: ThousandthPart or Pixels unit      :&nbsp;&nbsp;&nbsp;Default [ThousandthPart] (0)
+* Choose Unit: ThousandthPart or Pixels unit      :&nbsp;&nbsp;&nbsp;Default [ThousandthPart]
   * ThousandthPart
   * Pixels
 * TOP&nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 0
@@ -830,7 +857,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]
 *Extent Canvas.*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (5):__
-* Choose Unit: ThousandthPart or Pixels unit      :&nbsp;&nbsp;&nbsp;Default [ThousandthPart] (0)
+* Choose Unit: ThousandthPart or Pixels unit      :&nbsp;&nbsp;&nbsp;Default [ThousandthPart]
   * ThousandthPart
   * Pixels
 * TOP   &nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 0
@@ -847,7 +874,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Out]
 *Enlarge Canvas.*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (5):__
-* Choose Unit: ThousandthPart or Pixels unit      :&nbsp;&nbsp;&nbsp;Default [ThousandthPart] (0)
+* Choose Unit: ThousandthPart or Pixels unit      :&nbsp;&nbsp;&nbsp;Default [ThousandthPart]
   * ThousandthPart
   * Pixels
 * TOP   &nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 0
@@ -864,7 +891,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]
 *Enlarge Canvas.*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (5):__
-* Choose Unit: ThousandthPart or Pixels unit      :&nbsp;&nbsp;&nbsp;Default [ThousandthPart] (0)
+* Choose Unit: ThousandthPart or Pixels unit      :&nbsp;&nbsp;&nbsp;Default [ThousandthPart]
   * ThousandthPart
   * Pixels
 * TOP   &nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 0
@@ -881,7 +908,7 @@ Outputs: **4**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]&nb
 *Resize Width and Height by 2X.*  
 Doubles width and height.  
 &nbsp;&nbsp;&nbsp;__Parameters (1):__
-* Kernel Mode    :&nbsp;&nbsp;&nbsp;Default [Light Blur (1) ] (0)
+* Kernel Mode    :&nbsp;&nbsp;&nbsp;Default [Light Blur (1) ]
   * Light Blur (1) 
   * No Blur (0.2) 
   * More Blur (1.5)
@@ -896,7 +923,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Out]
 *Resize Width and Height by Half.*  
 Halfs width and height.  
 &nbsp;&nbsp;&nbsp;__Parameters (1):__
-* Kernel Mode    :&nbsp;&nbsp;&nbsp;Default [Light Blur (1) ] (0)
+* Kernel Mode    :&nbsp;&nbsp;&nbsp;Default [Light Blur (1) ]
   * Light Blur (1) 
   * No Blur (0.2) 
   * More Blur (1.5)
@@ -913,7 +940,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Out]
 *Experimental Local Nobuyuki Otsu Multi-level Thresholding (Faster with Bigger Radius since Thresholds are interpolated).*  
  .  
 &nbsp;&nbsp;&nbsp;__Parameters (2):__
-* N of Levels      :&nbsp;&nbsp;&nbsp;Default [2 Levels] (0)
+* N of Levels      :&nbsp;&nbsp;&nbsp;Default [2 Levels]
   * 2 Levels
   * 3 Levels
   * 4 L. SLOW!
@@ -941,7 +968,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Out]
 *Nobuyuki Otsu Multi-level Thresholding.*  
  .  
 &nbsp;&nbsp;&nbsp;__Parameters (1):__
-* N of Levels      :&nbsp;&nbsp;&nbsp;Default [2 Levels] (0)
+* N of Levels      :&nbsp;&nbsp;&nbsp;Default [2 Levels]
   * 2 Levels
   * 3 Levels
   * 4 Levels
@@ -956,7 +983,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[out]
 *Sauvola Thresholding (Global or Local).*  
     .  
 &nbsp;&nbsp;&nbsp;__Parameters (4):__
-* Mode     :&nbsp;&nbsp;&nbsp;Default [Local] (1)
+* Mode     :&nbsp;&nbsp;&nbsp;Default [Local]
   * Global
   * Local
 * Radius&nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 20
@@ -974,7 +1001,7 @@ Advanced Soft-Thresholding.
 &nbsp;&nbsp;&nbsp;__Parameters (4):__
 * Width Trsh.(lambda)&nbsp;&nbsp;&nbsp;(From 1 to 1000)&nbsp;&nbsp;&nbsp;- Default 100
 * (X)Center &nbsp;&nbsp;&nbsp;(From 0 to 1000)&nbsp;&nbsp;&nbsp;- Default 500
-* Cut    :&nbsp;&nbsp;&nbsp;Default [Inside Thr.(def.)] (0)
+* Cut    :&nbsp;&nbsp;&nbsp;Default [Inside Thr.(def.)]
   * Inside Thr.(def.)
   * Outside Thr.
 * Smooth &nbsp;&nbsp;&nbsp;(From 0 to 100)&nbsp;&nbsp;&nbsp;- Default 0
@@ -990,7 +1017,7 @@ Advanced Soft-Thresholding (3 Channels).
 &nbsp;&nbsp;&nbsp;__Parameters (4):__
 * Width Trsh.(lambda)&nbsp;&nbsp;&nbsp;(From 1 to 1000)&nbsp;&nbsp;&nbsp;- Default 100
 * (X)Center &nbsp;&nbsp;&nbsp;(From 0 to 1000)&nbsp;&nbsp;&nbsp;- Default 500
-* Cut    :&nbsp;&nbsp;&nbsp;Default [Inside Thr.(def.)] (0)
+* Cut    :&nbsp;&nbsp;&nbsp;Default [Inside Thr.(def.)]
   * Inside Thr.(def.)
   * Outside Thr.
 * Smooth &nbsp;&nbsp;&nbsp;(From 0 to 100)&nbsp;&nbsp;&nbsp;- Default 0
@@ -1044,7 +1071,7 @@ A lot of experimental optimizations. Try IIR (Recursize) it's the Faster. (It us
 * Radius&nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 4
 * Range&nbsp;&nbsp;&nbsp;(From 1 to 200)&nbsp;&nbsp;&nbsp;- Default 30
 * Extra Iterations&nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 0
-* Select Approximation (Speed)     :&nbsp;&nbsp;&nbsp;Default [Exact (Slow)] (0)
+* Select Approximation (Speed)     :&nbsp;&nbsp;&nbsp;Default [Exact (Slow)]
   * Exact (Slow)
   * Separable
   * PoissonDisk 6%R
@@ -1068,7 +1095,7 @@ Gaussian Blur. The Main parameter is the Radius. The gaussian shape is choosen i
 &nbsp;&nbsp;&nbsp;__Parameters (3):__
 * Radius&nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 3
 * R Cents&nbsp;&nbsp;&nbsp;(From 0 to 99)&nbsp;&nbsp;&nbsp;- Default 0
-* Algorithm:&nbsp;&nbsp;&nbsp;Default [Fast (IIR)] (2)
+* Algorithm:&nbsp;&nbsp;&nbsp;Default [Fast (IIR)]
   * Gaussian
   * Box
   * Fast (IIR)
@@ -1085,7 +1112,7 @@ Gaussian Blur. The Main parameter is the Radius. The gaussian shape is choosen i
 &nbsp;&nbsp;&nbsp;__Parameters (3):__
 * Radius&nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 4
 * R Cents&nbsp;&nbsp;&nbsp;(From 0 to 99)&nbsp;&nbsp;&nbsp;- Default 0
-* Algorithm:&nbsp;&nbsp;&nbsp;Default [Fast (IIR)] (2)
+* Algorithm:&nbsp;&nbsp;&nbsp;Default [Fast (IIR)]
   * Gaussian
   * Box
   * Fast (IIR)
@@ -1102,10 +1129,10 @@ Works better with some 'Extra iterations'.  Available on (standard) 'Bilateral' 
 &nbsp;&nbsp;&nbsp;__Parameters (4):__
 * Edge Smooth&nbsp;&nbsp;&nbsp;(From 1 to 200)&nbsp;&nbsp;&nbsp;- Default 30
 * Extra Iterations&nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 0
-* Passes      :&nbsp;&nbsp;&nbsp;Default [STD+Diagonals] (1)
+* Passes      :&nbsp;&nbsp;&nbsp;Default [STD+Diagonals]
   * Standard
   * STD+Diagonals
-* Range Diff. Mode   :&nbsp;&nbsp;&nbsp;Default [Linear] (0)
+* Range Diff. Mode   :&nbsp;&nbsp;&nbsp;Default [Linear]
   * Linear
   * Squared
 
@@ -1120,10 +1147,10 @@ Works better with some 'Extra iterations'. .
 &nbsp;&nbsp;&nbsp;__Parameters (4):__
 * Edge Smooth&nbsp;&nbsp;&nbsp;(From 1 to 200)&nbsp;&nbsp;&nbsp;- Default 30
 * Extra Iterations&nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 0
-* Passes      :&nbsp;&nbsp;&nbsp;Default [STD+Diagonals] (1)
+* Passes      :&nbsp;&nbsp;&nbsp;Default [STD+Diagonals]
   * Standard
   * STD+Diagonals
-* Range Diff. Mode   :&nbsp;&nbsp;&nbsp;Default [Linear] (0)
+* Range Diff. Mode   :&nbsp;&nbsp;&nbsp;Default [Linear]
   * Linear
   * Squared
 
@@ -1177,7 +1204,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Out]
 * Circle Shaped&nbsp;&nbsp;&nbsp;(ON/OFF)&nbsp;&nbsp;&nbsp;- Default OFF
 * Extra Iterations&nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 0
 * Threshold&nbsp;&nbsp;&nbsp;(From 2 to 100)&nbsp;&nbsp;&nbsp;- Default 50
-* Precision:&nbsp;&nbsp;&nbsp;Default [Standard (255)] (1)
+* Precision:&nbsp;&nbsp;&nbsp;Default [Standard (255)]
   * Fast (128)
   * Standard (255)
   * Slow (320)
@@ -1196,7 +1223,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Out]
 * Circle Shaped&nbsp;&nbsp;&nbsp;(ON/OFF)&nbsp;&nbsp;&nbsp;- Default OFF
 * Extra Iterations&nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 0
 * Threshold&nbsp;&nbsp;&nbsp;(From 2 to 100)&nbsp;&nbsp;&nbsp;- Default 50
-* Precision:&nbsp;&nbsp;&nbsp;Default [Standard (255)] (1)
+* Precision:&nbsp;&nbsp;&nbsp;Default [Standard (255)]
   * Fast (128)
   * Standard (255)
   * Slow (320)
@@ -1251,7 +1278,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Result]
 &nbsp;&nbsp;&nbsp;__Parameters (3):__
 * Size/Radius&nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 20
 * Angle  &nbsp;&nbsp;&nbsp;(From 0 to 180)&nbsp;&nbsp;&nbsp;- Default 0
-* Shape      :&nbsp;&nbsp;&nbsp;Default [Disk] (0)
+* Shape      :&nbsp;&nbsp;&nbsp;Default [Disk]
   * Disk
   * Triangle
   * Box
@@ -1276,7 +1303,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Out]
 &nbsp;&nbsp;&nbsp;__Parameters (3):__
 * Size/Radius&nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 20
 * Angle  &nbsp;&nbsp;&nbsp;(From 0 to 180)&nbsp;&nbsp;&nbsp;- Default 0
-* Shape      :&nbsp;&nbsp;&nbsp;Default [Disk] (0)
+* Shape      :&nbsp;&nbsp;&nbsp;Default [Disk]
   * Disk
   * Triangle
   * Box
@@ -1355,7 +1382,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]
 * R Cents&nbsp;&nbsp;&nbsp;(From 0 to 99)&nbsp;&nbsp;&nbsp;- Default 0
 * Threshold&nbsp;&nbsp;&nbsp;(From 1 to 999)&nbsp;&nbsp;&nbsp;- Default 1
 * Extra Iterations&nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 0
-* Select Approximation (Speed)     :&nbsp;&nbsp;&nbsp;Default [Exact (Slow)] (0)
+* Select Approximation (Speed)     :&nbsp;&nbsp;&nbsp;Default [Exact (Slow)]
   * Exact (Slow)
   * Separable
   * PoissonDisk 6%R
@@ -1377,7 +1404,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Output]
 * R Cents&nbsp;&nbsp;&nbsp;(From 0 to 99)&nbsp;&nbsp;&nbsp;- Default 0
 * Threshold&nbsp;&nbsp;&nbsp;(From 1 to 999)&nbsp;&nbsp;&nbsp;- Default 1
 * Extra Iterations&nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 0
-* Select Approximation (Speed)     :&nbsp;&nbsp;&nbsp;Default [Exact (Slow)] (0)
+* Select Approximation (Speed)     :&nbsp;&nbsp;&nbsp;Default [Exact (Slow)]
   * Exact (Slow)
   * Separable
   * PoissonDisk 6%R
@@ -1398,7 +1425,7 @@ Classic Fake Miniature - ToyEffect .
 * Horizon&nbsp;&nbsp;&nbsp;(From 1 to 99)&nbsp;&nbsp;&nbsp;- Default 50
 * Amount&nbsp;&nbsp;&nbsp;(From 1 to 200)&nbsp;&nbsp;&nbsp;- Default 100
 * Saturation&nbsp;&nbsp;&nbsp;(From 0 to 100)&nbsp;&nbsp;&nbsp;- Default 25
-* Shape    :&nbsp;&nbsp;&nbsp;Default [Horizontal] (0)
+* Shape    :&nbsp;&nbsp;&nbsp;Default [Horizontal]
   * Horizontal
   * Circle
   * Ellipse
@@ -1426,7 +1453,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]
 * Center X&nbsp;&nbsp;&nbsp;(From -200 to 200)&nbsp;&nbsp;&nbsp;- Default 0
 * Center Y&nbsp;&nbsp;&nbsp;(From -200 to 200)&nbsp;&nbsp;&nbsp;- Default 0
 * Blur Amount&nbsp;&nbsp;&nbsp;(From 1 to 100)&nbsp;&nbsp;&nbsp;- Default 1
-* Progressive = Blur More far from center      :&nbsp;&nbsp;&nbsp;Default [Constant] (0)
+* Progressive = Blur More far from center      :&nbsp;&nbsp;&nbsp;Default [Constant]
   * Constant
   * Progressive
   * Prog. Squared
@@ -1444,7 +1471,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Output]
 * Center X&nbsp;&nbsp;&nbsp;(From -200 to 200)&nbsp;&nbsp;&nbsp;- Default 0
 * Center Y&nbsp;&nbsp;&nbsp;(From -200 to 200)&nbsp;&nbsp;&nbsp;- Default 0
 * Blur Amount&nbsp;&nbsp;&nbsp;(From 1 to 100)&nbsp;&nbsp;&nbsp;- Default 1
-* Progressive = Blur More far from center      :&nbsp;&nbsp;&nbsp;Default [Constant] (0)
+* Progressive = Blur More far from center      :&nbsp;&nbsp;&nbsp;Default [Constant]
   * Constant
   * Progressive
   * Prog. Squared
@@ -1462,7 +1489,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[Output1]&nbsp;&nbsp;&nbsp;[Output2]&nbsp;&nbsp;
  .  
 &nbsp;&nbsp;&nbsp;__Parameters (10):__
 * Text&nbsp;&nbsp;&nbsp;- Default 0
-* Font :&nbsp;&nbsp;&nbsp;Default [Segoe UI] (0)
+* Font :&nbsp;&nbsp;&nbsp;Default [Segoe UI]
   * Segoe UI
   * Segoe UI B
   * Courier New
@@ -1488,7 +1515,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]
 This compute for the given input the Angle and Magnitude of the pixels Flow. .  
 &nbsp;&nbsp;&nbsp;__Parameters (2):__
 * Smooth&nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 0
-* Smooth Mode    :&nbsp;&nbsp;&nbsp;Default [Standard] (0)
+* Smooth Mode    :&nbsp;&nbsp;&nbsp;Default [Standard]
   * Standard
   * Advanced
 
@@ -1507,7 +1534,7 @@ And changes the Hue according to Scheme angles.
 Auto: Auto select best scheme to apply.
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (2):__
-* Scheme      :&nbsp;&nbsp;&nbsp;Default [Auto (Scheme)] (0)
+* Scheme      :&nbsp;&nbsp;&nbsp;Default [Auto (Scheme)]
   * Auto (Scheme)
   * [1]X 90 90 90 90
   * [2]X 120 60 120 60
@@ -1532,7 +1559,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[HUE]
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (2):__
 * Stength  &nbsp;&nbsp;&nbsp;(From -250 to 3000)&nbsp;&nbsp;&nbsp;- Default 150
-* Quality mode      :&nbsp;&nbsp;&nbsp;Default [raw] (0)
+* Quality mode      :&nbsp;&nbsp;&nbsp;Default [raw]
   * raw
   * bilinear
 
@@ -1592,7 +1619,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]
 * Rot X&nbsp;&nbsp;&nbsp;(From -180 to 180)&nbsp;&nbsp;&nbsp;- Default 0
 * Rot Z&nbsp;&nbsp;&nbsp;(From -180 to 180)&nbsp;&nbsp;&nbsp;- Default 0
 * Amplitude (X)&nbsp;&nbsp;&nbsp;(From 180 to 360)&nbsp;&nbsp;&nbsp;- Default 180
-* BackGround:&nbsp;&nbsp;&nbsp;Default [Black] (0)
+* BackGround:&nbsp;&nbsp;&nbsp;Default [Black]
   * Black
   * Blurred
 * Hi Quality  &nbsp;&nbsp;&nbsp;(ON/OFF)&nbsp;&nbsp;&nbsp;- Default OFF
@@ -1698,11 +1725,11 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Out]
 &nbsp;&nbsp;&nbsp;__Parameters (5):__
 * Folder Path&nbsp;&nbsp;&nbsp;- Default 0
 * Tile Size&nbsp;&nbsp;&nbsp;(From 8 to 40)&nbsp;&nbsp;&nbsp;- Default 8
-*    :&nbsp;&nbsp;&nbsp;Default [As Source] (0)
+*    :&nbsp;&nbsp;&nbsp;Default [As Source]
   * As Source
   * 4:3
   * 3:4
-* Tile Placement mode   :&nbsp;&nbsp;&nbsp;Default [Standard] (0)
+* Tile Placement mode   :&nbsp;&nbsp;&nbsp;Default [Standard]
   * Standard
   * Brick
   * Circle
@@ -1747,25 +1774,6 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]
 Inputs: **3**&nbsp;&nbsp;&nbsp;[R ]&nbsp;&nbsp;&nbsp;[G ]&nbsp;&nbsp;&nbsp;[B ]  
 Outputs: **3**&nbsp;&nbsp;&nbsp;[red ]&nbsp;&nbsp;&nbsp;[green ]&nbsp;&nbsp;&nbsp;[blue ]  
 &nbsp;
-### ![Image077](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/077.jpg)&nbsp;&nbsp;&nbsp;SKETCH
--077-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-*Sketch style Abstraction on RGB channels.*  
-.  
-&nbsp;&nbsp;&nbsp;__Parameters (5):__
-* Edge Darkness&nbsp;&nbsp;&nbsp;(From -100 to 100)&nbsp;&nbsp;&nbsp;- Default 0
-* bkgrnd Darkness&nbsp;&nbsp;&nbsp;(From -100 to 100)&nbsp;&nbsp;&nbsp;- Default 0
-* BackGround&nbsp;&nbsp;&nbsp;(ON/OFF)&nbsp;&nbsp;&nbsp;- Default OFF
-* bkgrnd Angle&nbsp;&nbsp;&nbsp;(From 0 to 100)&nbsp;&nbsp;&nbsp;- Default 0
-* BackGround Density     :&nbsp;&nbsp;&nbsp;Default [3-Sparse1] (1)
-  * 2-Normal
-  * 3-Sparse1
-  * 4-Sparse2
-  * 1-Dense
-
-
-Inputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]  
-Outputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]  
-&nbsp;
 ### ![Image213](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/213.jpg)&nbsp;&nbsp;&nbsp;STIPPLE2
 -213-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 *Stipple effect. WIP. To use only with video frames.*  
@@ -1802,6 +1810,20 @@ Basically this algorithm adds and removes points according to their density (Dar
 
 Inputs: **1**&nbsp;&nbsp;&nbsp;[In ]  
 Outputs: **1**&nbsp;&nbsp;&nbsp;[Out ]  
+
+
+<details>
+<summary> See more ... (Expand / Collapse) </summary>"
+
+Here you can see an example of the Effect.
+
+![IMAGE](https://lh3.googleusercontent.com/zRxtHyNL17Px9D_OHVnyvwf_-ngDqCwPOKCv31QSEhbY02wj4EsEtOfHefi04d626ExoCR7lFQz1SwiQ4_XoulKjSs3r7AhFROVbJnzfGBp2K2OVz4ZItatHsEFQ-jKoCSD9SlL85dxAZr5AIlTxs66f2oknYfCfJvChGRUZlgY1v8y3d8HcFyJiOZxG8gOMhlg8g8oiH_W-KYh3elzX3Qn74jf7xX3yth1qNMKplJuqYMvnJBENNjxedCNlxMGjciH1xnxJznLgggr0MV3ozd2e5kzagRd7FU7z11xZ_-vtCX7_QC9t8lJoLk9cSgcPJEYeGcRJ-Rbu_tw4uZN62adXsbu_oHQmgvahACAvZbiheh0DZxLo25sTV8gzNO9Hbzu3H9luo4ionkibscJEX2yPYNoXm4GSd8qSOinJWjWL44EY_P_PgFgs87lQAAckuHWvEiVoEpkfu440mTAszqn1Vnly9peoaFZ4OM__bCGhVFjITf1Z4eDQlkeqtY3CiAspaG6uqiLaECmSOCERjn6H6frA0tQdMixXpLsxWiU86f_35LLDuEpFzWHIpYQEyco7QWIrvcV-MvZlm7t5gRv1nuAXkAq-7e-o6PG8PfARl39cqEg_g0BN1VrOi46KnCoYz36ctpjuY7OVzUeHmfJknI2ELowKKfb6KCH3PMj1UBbO3x-7LWo=w991-h656-no)
+
+![IMAGE](https://lh3.googleusercontent.com/rECa8KyrEcNUAc04D1rsz9vzsqN5kojwM5kS3zbvr_CrbtLB_KKzZrbxQg2yxNH7O5unuWz3hHM4vDFzUUfrYaESe3v1xuNNLp_mN0d5FxW_4Ss4ANJ969azfaarQS5aUat51R-ndo2iV5kW_-wInvSbYfhkQorAk2wJQ-mrTa2tBVTPF6K812k6xfzYgyRjY7YA4nQN8z_mHStE1kH7xwiPZWibFOZ4lH58eD43583h7USwj4r07zv7WAvVIIBO0-a1xUD2ZHcAV3Mt5CgHdNIb0CHaN9hVxd8WpNP1FTgUviSTT-epn7rDvnheRCqHDDEV2GD_9dw_yITzILIr2GO_IoVQk57pOmK3MQH5IKmGecWohPb6kugNpIgysaLUf3ONfFkCx7CBFtAiS87qWT716KLTntB_2fZWaaJNKyUg17MpJbt9i34HSYx1-Y56rJspUSUh37Od8uBXOPRhmTncpZ9ht7YyTMYuVyxsLXN-98I4WgfXwgeekb8_3cNvU6zPAF86aC9P-wNd5JCvI2M4tmZBGPWCvf5f04r9z87C_2ZKSbIpsVkWc4JO4G8H_xBOwDvPS69QC-CHtROY76cWQDTuLh2o48MikZg7DEKgoVlI_0gWLEC7-NALFaZ9VMoPr4vcSn-wg_6ICwW8mb9U3ZxdKmzsZnVmUhoUnQDZ7L3Wh_3SQQs=w726-h656-no)
+
+</details>
+
+  
 &nbsp;
 ### ![Image175](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/175.jpg)&nbsp;&nbsp;&nbsp;VORONOI
 -175-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -1821,11 +1843,11 @@ Petros Vrellis Chord Effect   .
 &nbsp;&nbsp;&nbsp;__Parameters (7):__
 * Passes Density&nbsp;&nbsp;&nbsp;(From 50 to 150)&nbsp;&nbsp;&nbsp;- Default 120
 * N of Nails&nbsp;&nbsp;&nbsp;(From 180 to 540)&nbsp;&nbsp;&nbsp;- Default 360
-* Precision     :&nbsp;&nbsp;&nbsp;Default [Medium] (1)
+* Precision     :&nbsp;&nbsp;&nbsp;Default [Medium]
   * Fast
   * Medium
   * Exact (Slow)
-* Shape     :&nbsp;&nbsp;&nbsp;Default [Circle] (0)
+* Shape     :&nbsp;&nbsp;&nbsp;Default [Circle]
   * Circle
   * Ellipse
   * Rect
@@ -1871,7 +1893,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[out]
 *Painter Effect.*  
  .  
 &nbsp;&nbsp;&nbsp;__Parameters (2):__
-* Tool     :&nbsp;&nbsp;&nbsp;Default [Brush] (0)
+* Tool     :&nbsp;&nbsp;&nbsp;Default [Brush]
   * Brush
   * Felt-tip pen
 * Opacity&nbsp;&nbsp;&nbsp;(From 10 to 100)&nbsp;&nbsp;&nbsp;- Default 55
@@ -1891,6 +1913,20 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]
 
 Inputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]  
 Outputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]  
+
+
+<details>
+<summary> See more ... (Expand / Collapse) </summary>"
+
+Here you can see some example of the Effect crated with __xPAINTER2 00__ project.
+
+![IMAGE](https://lh3.googleusercontent.com/kD5p0lMzcdtIa2AdTtZbXH9T42zl7p9TUV49HE4qyNo0lqImB7DsbnB7ZGQoy_bDJjKBp1zCvD5v7gTO6iRvAwFs51CLlRfZE3qM6jLmZVm3NAM2XJNG9lY7Fn9QuIn9B2u_tAh21xmDtV-ZrLHmv7ypq7GTfkH-xyu29UxKRCxpMnluCNvqJ7-9K-fneV6W-fSxuXQUsSxwKUmqylX551sQjl8L_Dw0HYxTsp0o5fX18YPXrr_eBLATVRdcfJErU_8nJPBIyZMcBrGWzkhe11V6eZ5J1f8dWgvcFeKGjjM1nBOc2-uP5jqzGKI5jjJU2Iq0n70icw0bUjys0OgeH2A65RrAgCnINDArgIS6XEsu3BzwNVFGdNC7nIvAu8ha05DT1MvE3Zz3sIEVeuDs0HTZpW0YUQtFq_se_wHJRrTtenf7ANE0Idmc1CbziOMgj0rb_zrtLjckxuwUuFkqGAarPk0TBgWxVCorVTwPuHeyKqgINPAOY9w2YuHBEvAZmTGriNRjIl8ZhCApkcg7C3s3uXqn9No82xfbMC1cBcAMunPIQr5p8RXnXb5XlSqcFsvOanO2Q9_j9-cvJxVIWhCuZVRf4p5O-toDtLpT_Z7fG4nhObKHh-uoWd_D_HIpj_F3LGBpO9buzD6NnllznTNVe_0vzn_OFQC9giaD4YB4DgT0hVAWwuA-Lsw-WRe5UxIouR4ric7Q7Nd4Q5-RjX_jvz6AZCuZlNi-65WisESd__6r=w1024-h579-no)
+
+![IMAGE](https://lh3.googleusercontent.com/dpYYAxMACH9Zz6OvWwWJHMSWi5uwX3U6fdcCDU-KrcQ2ZNPcbOMt33G-WzIIz3gsLLbWkVQyG89Lg9lwQm2hEkhmnSnWtybvyRTm3ja4Qr1JnAM2Fz5wjpjlco8g24RlCMpAostrFZpYHWNR2BsPwG4pbo5whuwDVr0qv8l_EAYKYJ7cvpW9461tnhf2XUmk-vIe80ddDcKjDDIcatB46RHxxICWTqELbpuhGT-MRZ699oc3mJn_CIu3r2abmHB4u4mDLLD1hcnesOG-d9dBm9Y5jFkexW6710yk8Xrp8_Clut77Q5P9h0RkLvLDm-5PhMvQ833jFDAV_uX_F__Suw9WbeS5D6lKIPGICEjaTVDmiu_ZCdwIlSMoFLsh-bIWFeskQB1Rt0dW9kgMaPYcts0Mm0HmAbvSi3_fCMQFncDlc2wAshLYvorIEhZliAUqUnFTSTqZtYRoZhGIV7hMr2HLgOCxqmoSJsqjPDaczn03cvbslciUHaENZheSnOxscXajAU3ICi-NYD5HqlZcCIaGQC9OC-4Lgblj1xsDMBxw69iAf8015jpi1Ux1sKfiqdtqd5hTKJGdoBGLJPIw7YAogPnexRTjPsJjv9asHySXilJhFo9mtYocfJcGyaMk3ZvBi5QCLP-FimfQp9_lTemTix2XRmw0VUuoT_wL0YR_MLFrWgflozA=w549-h656-no)
+
+</details>
+
+  
 &nbsp;
 ### ![Image104](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/104.jpg)&nbsp;&nbsp;&nbsp;XPENCIL
 -104-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -1919,12 +1955,12 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (3):__
 * Max Radius   &nbsp;&nbsp;&nbsp;(From 20 to 99)&nbsp;&nbsp;&nbsp;- Default 20
-* BackGround:&nbsp;&nbsp;&nbsp;Default [Gray] (0)
+* BackGround:&nbsp;&nbsp;&nbsp;Default [Gray]
   * Gray
   * White
   * Black
   * Source
-* Fill Gaps:&nbsp;&nbsp;&nbsp;Default [Low x1] (0)
+* Fill Gaps:&nbsp;&nbsp;&nbsp;Default [Low x1]
   * Low x1
   * Medium x2
   * High x4
@@ -1945,13 +1981,32 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[red]&nbsp;&nbsp;&nbsp;[green]&nbsp;&nbsp;&nbsp;
 * Noise&nbsp;&nbsp;&nbsp;(From 0 to 100)&nbsp;&nbsp;&nbsp;- Default 0
 * Pressure&nbsp;&nbsp;&nbsp;(From 10 to 100)&nbsp;&nbsp;&nbsp;- Default 35
 * Random seed&nbsp;&nbsp;&nbsp;(ON/OFF)&nbsp;&nbsp;&nbsp;- Default OFF
-* Background     :&nbsp;&nbsp;&nbsp;Default [white] (0)
+* Background     :&nbsp;&nbsp;&nbsp;Default [white]
   * white
   * black
 
 
 Inputs: **1**&nbsp;&nbsp;&nbsp;[in]  
 Outputs: **1**&nbsp;&nbsp;&nbsp;[out]  
+&nbsp;
+### ![Image077](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/077.jpg)&nbsp;&nbsp;&nbsp;XSKETCH
+-077-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+*Sketch style Abstraction on RGB channels.*  
+.  
+&nbsp;&nbsp;&nbsp;__Parameters (5):__
+* Edge Darkness&nbsp;&nbsp;&nbsp;(From -100 to 100)&nbsp;&nbsp;&nbsp;- Default 0
+* bkgrnd Darkness&nbsp;&nbsp;&nbsp;(From -100 to 100)&nbsp;&nbsp;&nbsp;- Default 0
+* BackGround&nbsp;&nbsp;&nbsp;(ON/OFF)&nbsp;&nbsp;&nbsp;- Default OFF
+* bkgrnd Angle&nbsp;&nbsp;&nbsp;(From 0 to 100)&nbsp;&nbsp;&nbsp;- Default 0
+* BackGround Density     :&nbsp;&nbsp;&nbsp;Default [3-Sparse1]
+  * 2-Normal
+  * 3-Sparse1
+  * 4-Sparse2
+  * 1-Dense
+
+
+Inputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]  
+Outputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]  
 &nbsp;
 ### ![Image101](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/101.jpg)&nbsp;&nbsp;&nbsp;XSTROKES
 -101-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -1961,7 +2016,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[out]
 * Density   &nbsp;&nbsp;&nbsp;(From 20 to 1000)&nbsp;&nbsp;&nbsp;- Default 20
 * 'Curvature'&nbsp;&nbsp;&nbsp;(From 20 to 500)&nbsp;&nbsp;&nbsp;- Default 20
 * Pressure (Alpha)&nbsp;&nbsp;&nbsp;(From 10 to 100)&nbsp;&nbsp;&nbsp;- Default 10
-* BackGround:&nbsp;&nbsp;&nbsp;Default [White] (0)
+* BackGround:&nbsp;&nbsp;&nbsp;Default [White]
   * White
   * Black
 * PenSize&nbsp;&nbsp;&nbsp;(From 1 to 100)&nbsp;&nbsp;&nbsp;- Default 1
@@ -1977,7 +2032,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[red]&nbsp;&nbsp;&nbsp;[green]&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;__Parameters (3):__
 * pre-Blur&nbsp;&nbsp;&nbsp;(From 2 to 200)&nbsp;&nbsp;&nbsp;- Default 33
 * Steps&nbsp;&nbsp;&nbsp;(From 1 to 50)&nbsp;&nbsp;&nbsp;- Default 20
-* mode      :&nbsp;&nbsp;&nbsp;Default [+S-C] (0)
+* mode      :&nbsp;&nbsp;&nbsp;Default [+S-C]
   * +S-C
   * -S+C
 
@@ -2137,7 +2192,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[R ]&nbsp;&nbsp;&nbsp;[G ]&nbsp;&nbsp;&nbsp;[B ]
 * 'Source' vs Half&nbsp;&nbsp;&nbsp;(From 0 to 100)&nbsp;&nbsp;&nbsp;- Default 1
 * Norm Strength&nbsp;&nbsp;&nbsp;(From 25 to 300)&nbsp;&nbsp;&nbsp;- Default 100
 * SQR: Attenuate low constrast regions
-Linear: Standard, enphasize low constrast regions         :&nbsp;&nbsp;&nbsp;Default [Linear] (1)
+Linear: Standard, enphasize low constrast regions         :&nbsp;&nbsp;&nbsp;Default [Linear]
   * Square Root
   * Linear
 
@@ -2193,7 +2248,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Out]
 * 'Source' vs Half&nbsp;&nbsp;&nbsp;(From 0 to 100)&nbsp;&nbsp;&nbsp;- Default 1
 * Norm Strength&nbsp;&nbsp;&nbsp;(From 50 to 300)&nbsp;&nbsp;&nbsp;- Default 100
 * SQR: Attenuate low constrast regions
-Linear: Standard, enphasize low constrast regions         :&nbsp;&nbsp;&nbsp;Default [Linear] (1)
+Linear: Standard, enphasize low constrast regions         :&nbsp;&nbsp;&nbsp;Default [Linear]
   * Square Root
   * Linear
 * Radius Sensitivity&nbsp;&nbsp;&nbsp;(From -100 to 100)&nbsp;&nbsp;&nbsp;- Default 0
@@ -2257,7 +2312,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Out]
 *Forward / Inverse Gamma Correction.*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (1):__
-* Correction     :&nbsp;&nbsp;&nbsp;Default [Inverse] (1)
+* Correction     :&nbsp;&nbsp;&nbsp;Default [Inverse]
   * Forward
   * Inverse
 
@@ -2270,7 +2325,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Output]
 *RGB Forward / Inverse Gamma Correction.*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (1):__
-* Correction     :&nbsp;&nbsp;&nbsp;Default [Inverse] (1)
+* Correction     :&nbsp;&nbsp;&nbsp;Default [Inverse]
   * Forward
   * Inverse
 
@@ -2302,7 +2357,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Out]
 * New Variance &nbsp;&nbsp;&nbsp;(From 1 to 1000)&nbsp;&nbsp;&nbsp;- Default 100
 * Limit &nbsp;&nbsp;&nbsp;(From 0 to 500)&nbsp;&nbsp;&nbsp;- Default 18
 * Source &nbsp;&nbsp;&nbsp;(From 0 to 100)&nbsp;&nbsp;&nbsp;- Default 0
-* Quality    :&nbsp;&nbsp;&nbsp;Default [medium] (0)
+* Quality    :&nbsp;&nbsp;&nbsp;Default [medium]
   * medium
   * high
   * higher
@@ -2369,7 +2424,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[out1]&nbsp;&nbsp;&nbsp;[out2]&nbsp;&nbsp;&nbsp;
 *'Vector' Normalization.*  
 Make input vector to have a length of 1 (with same direction).  .  
 &nbsp;&nbsp;&nbsp;__Parameters (1):__
-* Origin :&nbsp;&nbsp;&nbsp;Default [Origin 0] (0)
+* Origin :&nbsp;&nbsp;&nbsp;Default [Origin 0]
   * Origin 0
   * Origin 0.5
 
@@ -2396,7 +2451,7 @@ This reduces the global contrast and increases the local contrast    .
 &nbsp;&nbsp;&nbsp;__Parameters (4):__
 * Blur&nbsp;&nbsp;&nbsp;(From 1 to 100)&nbsp;&nbsp;&nbsp;- Default 20
 * Power&nbsp;&nbsp;&nbsp;(From 1 to 100)&nbsp;&nbsp;&nbsp;- Default 30
-* Blur Mode     :&nbsp;&nbsp;&nbsp;Default [NoHalo(FastEPS)] (2)
+* Blur Mode     :&nbsp;&nbsp;&nbsp;Default [NoHalo(FastEPS)]
   * Standard
   * Threshold(0.5)
   * NoHalo(FastEPS)
@@ -2413,7 +2468,7 @@ This reduces the global contrast and increases the local contrast    .
 &nbsp;&nbsp;&nbsp;__Parameters (5):__
 * Blur&nbsp;&nbsp;&nbsp;(From 1 to 100)&nbsp;&nbsp;&nbsp;- Default 20
 * Power&nbsp;&nbsp;&nbsp;(From 1 to 100)&nbsp;&nbsp;&nbsp;- Default 30
-* Blur Mode     :&nbsp;&nbsp;&nbsp;Default [NoHalo(FastEPS)] (2)
+* Blur Mode     :&nbsp;&nbsp;&nbsp;Default [NoHalo(FastEPS)]
   * Standard
   * Threshold(0.5)
   * NoHalo(FastEPS)
@@ -2529,7 +2584,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[O1]&nbsp;&nbsp;&nbsp;[O2]&nbsp;&nbsp;&nbsp;[O3]
 * Blu > Red &nbsp;&nbsp;&nbsp;(From 0 to 1000)&nbsp;&nbsp;&nbsp;- Default 0
 * Blu > Green &nbsp;&nbsp;&nbsp;(From 0 to 1000)&nbsp;&nbsp;&nbsp;- Default 0
 * Blu > Blu &nbsp;&nbsp;&nbsp;(From 0 to 1000)&nbsp;&nbsp;&nbsp;- Default 1000
-* Normalize :&nbsp;&nbsp;&nbsp;Default [None] (0)
+* Normalize :&nbsp;&nbsp;&nbsp;Default [None]
   * None
   * Input
   * Output
@@ -2553,7 +2608,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Out]
 *Perform Exp() or Log() function. More precisely: EXP=(Exp(X)-1)/(Exp(1)-1), LOG=Log(X*(Exp(1)-1)+1).*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (1):__
-* Exp or Log   :&nbsp;&nbsp;&nbsp;Default [Exp] (0)
+* Exp or Log   :&nbsp;&nbsp;&nbsp;Default [Exp]
   * Exp
   * Log
 
@@ -2722,7 +2777,7 @@ Works the same as [GAIN](#GAIN) but 'locally' on 3 channels.
     .  
 &nbsp;&nbsp;&nbsp;__Parameters (4):__
 * Radius&nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 5
-* Select mode      :&nbsp;&nbsp;&nbsp;Default [Arithmetic] (0)
+* Select mode      :&nbsp;&nbsp;&nbsp;Default [Arithmetic]
   * Arithmetic
   * Harmonic
   * Geometric
@@ -2741,7 +2796,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Out]
     .  
 &nbsp;&nbsp;&nbsp;__Parameters (3):__
 * Radius&nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 5
-* Select mode      :&nbsp;&nbsp;&nbsp;Default [Arithmetic] (0)
+* Select mode      :&nbsp;&nbsp;&nbsp;Default [Arithmetic]
   * Arithmetic
   * Harmonic
   * Geometric
@@ -2828,7 +2883,7 @@ Then each part is consider as in a range 0-1 and the Power applied to Lower Part
 It is very useful to Increase values above 0.5/mean and decrease the values below this value.
 Look PDF for a graph of this function.  
 &nbsp;&nbsp;&nbsp;__Parameters (2):__
-* Mean point:&nbsp;&nbsp;&nbsp;Default [Per channel means] (2)
+* Mean point:&nbsp;&nbsp;&nbsp;Default [Per channel means]
   * 0.5
   * Global Mean
   * Per channel means
@@ -2911,7 +2966,7 @@ Just 3 constant values (3 flat surfaces).
 * Constant Value /100 &nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 100
 * Constant Value /100 &nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 100
 * Use below List&nbsp;&nbsp;&nbsp;(ON/OFF)&nbsp;&nbsp;&nbsp;- Default OFF
-* Color List      :&nbsp;&nbsp;&nbsp;Default [aliceblue] (0)
+* Color List      :&nbsp;&nbsp;&nbsp;Default [aliceblue]
   * aliceblue
   * antiquewhite
   * aqua
@@ -3115,7 +3170,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (2):__
 * N of segments (min=2)&nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 2
-* Method     :&nbsp;&nbsp;&nbsp;Default [Histogram Based] (1)
+* Method     :&nbsp;&nbsp;&nbsp;Default [Histogram Based]
   * Uniform
   * Histogram Based
 
@@ -3143,8 +3198,8 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]
 WIP do not use!!! .  
 
 
-Inputs: **3**&nbsp;&nbsp;&nbsp;[in]&nbsp;&nbsp;&nbsp;[]&nbsp;&nbsp;&nbsp;[]  
-Outputs: **1**&nbsp;&nbsp;&nbsp;[out]  
+Inputs: **1**&nbsp;&nbsp;&nbsp;[in]  
+Outputs: **2**&nbsp;&nbsp;&nbsp;[out]&nbsp;&nbsp;&nbsp;[]  
 &nbsp;
 ### ![Image081](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/081.jpg)&nbsp;&nbsp;&nbsp;BCS
 -081-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -3166,7 +3221,7 @@ A nice kind of Borders/Vignetting. It can be smoothed and Black/White.
 &nbsp;&nbsp;&nbsp;__Parameters (3):__
 * Inner&nbsp;&nbsp;&nbsp;(From 1 to 100)&nbsp;&nbsp;&nbsp;- Default 60
 * Outer&nbsp;&nbsp;&nbsp;(From 1 to 100)&nbsp;&nbsp;&nbsp;- Default 80
-* Choose type  :&nbsp;&nbsp;&nbsp;Default [White] (1)
+* Choose type  :&nbsp;&nbsp;&nbsp;Default [White]
   * Black
   * White
 
@@ -3201,28 +3256,12 @@ An effect ported from CartoonizeMe V2.0 (by MiorSoft). Try to see the results.
 Inputs: **1**&nbsp;&nbsp;&nbsp;[Input]  
 Outputs: **1**&nbsp;&nbsp;&nbsp;[Output]  
 &nbsp;
-### ![Image119](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/119.jpg)&nbsp;&nbsp;&nbsp;CHROMAK
--119-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-*Chromakey Blend (1st 3 inputs: Main Image, Last 3 Input: BackGround Image)  (The replacement is based on RGB-replace Hue).*  
-The replacement is based on RGB-replace Hue.  
-&nbsp;&nbsp;&nbsp;__Parameters (6):__
-* replace RED  &nbsp;&nbsp;&nbsp;(From 0 to 255)&nbsp;&nbsp;&nbsp;- Default 0
-* replace GREEN  &nbsp;&nbsp;&nbsp;(From 0 to 255)&nbsp;&nbsp;&nbsp;- Default 0
-* replace BLUE  &nbsp;&nbsp;&nbsp;(From 0 to 255)&nbsp;&nbsp;&nbsp;- Default 0
-* Threshold&nbsp;&nbsp;&nbsp;(From 0 to 100)&nbsp;&nbsp;&nbsp;- Default 0
-* Smoothing&nbsp;&nbsp;&nbsp;(From 1 to 100)&nbsp;&nbsp;&nbsp;- Default 1
-* PNG Export&nbsp;&nbsp;&nbsp;(ON/OFF)&nbsp;&nbsp;&nbsp;- Default OFF
-
-
-Inputs: **6**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]&nbsp;&nbsp;&nbsp;[R2]&nbsp;&nbsp;&nbsp;[G2]&nbsp;&nbsp;&nbsp;[B2]  
-Outputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]  
-&nbsp;
 ### ![Image173](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/173.jpg)&nbsp;&nbsp;&nbsp;CORNERS
 -173-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 *SUSAN corners detection.*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (2):__
-* Algorithm:&nbsp;&nbsp;&nbsp;Default [SUSAN] (0)
+* Algorithm:&nbsp;&nbsp;&nbsp;Default [SUSAN]
   * SUSAN
 * Diff.Threshold &nbsp;&nbsp;&nbsp;(From 1 to 99)&nbsp;&nbsp;&nbsp;- Default 10
 
@@ -3235,7 +3274,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[out]
 *EXPERIMENTAL Discrete Cosine Transform Band Pass.*  
 This is an interesting experimental  Discrete Cosine Transform Band Pass/cut. It can be used to extract only some ''Frequencies'' from the input.  
 &nbsp;&nbsp;&nbsp;__Parameters (6):__
-* Pass Band or Cut Band:&nbsp;&nbsp;&nbsp;Default [Pass] (0)
+* Pass Band or Cut Band:&nbsp;&nbsp;&nbsp;Default [Pass]
   * Pass
   * Cut
 * Peak&nbsp;&nbsp;&nbsp;(From 0 to 1000)&nbsp;&nbsp;&nbsp;- Default 500
@@ -3246,7 +3285,7 @@ This is an interesting experimental  Discrete Cosine Transform Band Pass/cut. It
 KEEP BASE = No overall luminance change 
 NO BASE = Positve and negative output values 
 HALF = Halftone Overall luminance value 
-:&nbsp;&nbsp;&nbsp;Default [Keep Base] (0)
+:&nbsp;&nbsp;&nbsp;Default [Keep Base]
   * Keep Base
   * No Base
   * 0.5 (Half)
@@ -3295,7 +3334,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[out]
 * Radius &nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 1
 * Resistence&nbsp;&nbsp;&nbsp;(From 1 to 500)&nbsp;&nbsp;&nbsp;- Default 1
 * Extra Iterations&nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 0
-* Anisotropy Mode     :&nbsp;&nbsp;&nbsp;Default [Simplified] (1)
+* Anisotropy Mode     :&nbsp;&nbsp;&nbsp;Default [Simplified]
   * None
   * Simplified
   * Advanced(E)
@@ -3321,7 +3360,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Out]
 *DISTORT, a set of spatial Deform algorithm (Rotate Too).*  
 Wide range of distortion functions. .  
 &nbsp;&nbsp;&nbsp;__Parameters (5):__
-* Deform Mode  (# = N of Parameters used)   :&nbsp;&nbsp;&nbsp;Default [FishEye] (1)
+* Deform Mode  (# = N of Parameters used)   :&nbsp;&nbsp;&nbsp;Default [FishEye]
   * Pinch
   * FishEye
   * Sin Radial
@@ -3351,7 +3390,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Out]
 *Error Diffusion Dithering.*  
 Error Diffusion Dithering.  
 &nbsp;&nbsp;&nbsp;__Parameters (1):__
-* Dither Algorithm:&nbsp;&nbsp;&nbsp;Default [jarvis] (1)
+* Dither Algorithm:&nbsp;&nbsp;&nbsp;Default [jarvis]
   * floyd-steinberg
   * jarvis
   * stucki
@@ -3370,7 +3409,7 @@ Perform the Difference of Gaussians. This is an approximation of the Laplacian o
 &nbsp;&nbsp;&nbsp;__Parameters (6):__
 * Radius&nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 2
 * multiply Output&nbsp;&nbsp;&nbsp;(From 100 to 5000)&nbsp;&nbsp;&nbsp;- Default 100
-* Output Part:&nbsp;&nbsp;&nbsp;Default [Both (+0.5)] (0)
+* Output Part:&nbsp;&nbsp;&nbsp;Default [Both (+0.5)]
   * Both (+0.5)
   * Positive
   * Negative
@@ -3393,7 +3432,7 @@ Flow Based Difference of gaussians. Similar to DoG, but more coherent with pixel
 * R Cents&nbsp;&nbsp;&nbsp;(From 0 to 99)&nbsp;&nbsp;&nbsp;- Default 0
 * Length Mul&nbsp;&nbsp;&nbsp;(From 100 to 999)&nbsp;&nbsp;&nbsp;- Default 100
 * multiply Output&nbsp;&nbsp;&nbsp;(From 100 to 5000)&nbsp;&nbsp;&nbsp;- Default 300
-* Output Part:&nbsp;&nbsp;&nbsp;Default [Both (+0.5)] (0)
+* Output Part:&nbsp;&nbsp;&nbsp;Default [Both (+0.5)]
   * Both (+0.5)
   * Positive
   * Negative
@@ -3451,7 +3490,7 @@ This is a simple fake HDR. I suggest to use ''Incremental Radius'' Setting (Bett
 * Flatness&nbsp;&nbsp;&nbsp;(From 0 to 800)&nbsp;&nbsp;&nbsp;- Default 100
 * Radius Mode
 -Fixed: All params are used
--Incremental: Radius and Iterations are Unused  :&nbsp;&nbsp;&nbsp;Default [Fixed Radius] (0)
+-Incremental: Radius and Iterations are Unused  :&nbsp;&nbsp;&nbsp;Default [Fixed Radius]
   * Fixed Radius
   * Incremental Radius
 
@@ -3500,7 +3539,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[out]
 *Horizontal Vertical & Both Flip/Mirror.*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (1):__
-* Flip Mode    :&nbsp;&nbsp;&nbsp;Default [Vertical] (1)
+* Flip Mode    :&nbsp;&nbsp;&nbsp;Default [Vertical]
   * Horizontal
   * Vertical
   * Both
@@ -3514,7 +3553,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Out]
 *Horizontal Vertical & Both Flip/Mirror.*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (1):__
-* Flip Mode    :&nbsp;&nbsp;&nbsp;Default [Vertical] (1)
+* Flip Mode    :&nbsp;&nbsp;&nbsp;Default [Vertical]
   * Horizontal
   * Vertical
   * Both
@@ -3549,7 +3588,7 @@ Outputs: **4**&nbsp;&nbsp;&nbsp;[Mag]&nbsp;&nbsp;&nbsp;[Ang]&nbsp;&nbsp;&nbsp;[D
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (3):__
 * Size  &nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 1
-* Style     :&nbsp;&nbsp;&nbsp;Default [Diamond] (1)
+* Style     :&nbsp;&nbsp;&nbsp;Default [Diamond]
   * Square
   * Diamond
   * Diamond2
@@ -3566,7 +3605,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Out]
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (3):__
 * Size  &nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 1
-* Style     :&nbsp;&nbsp;&nbsp;Default [Diamond] (1)
+* Style     :&nbsp;&nbsp;&nbsp;Default [Diamond]
   * Square
   * Diamond
   * Diamond2
@@ -3596,7 +3635,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Out]
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (3):__
 * Size&nbsp;&nbsp;&nbsp;(From 30 to 150)&nbsp;&nbsp;&nbsp;- Default 0
-* Dot Mode     :&nbsp;&nbsp;&nbsp;Default [White Rounded] (1)
+* Dot Mode     :&nbsp;&nbsp;&nbsp;Default [White Rounded]
   * Black Rounded
   * White Rounded
   * Black Box
@@ -3674,7 +3713,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[Out]&nbsp;&nbsp;&nbsp;[]&nbsp;&nbsp;&nbsp;[]
 *Morphology.*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (3):__
-* Morphology operation    :&nbsp;&nbsp;&nbsp;Default [Erosion] (0)
+* Morphology operation    :&nbsp;&nbsp;&nbsp;Default [Erosion]
   * Erosion
   * Dilation
   * Opening
@@ -3734,7 +3773,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Out]
 *Horizontal Vertical Offset.*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (3):__
-* Offset Mode     :&nbsp;&nbsp;&nbsp;Default [Pixels] (1)
+* Offset Mode     :&nbsp;&nbsp;&nbsp;Default [Pixels]
   * Percentage
   * Pixels
 * Horizontal&nbsp;&nbsp;&nbsp;(From -50 to 50)&nbsp;&nbsp;&nbsp;- Default 0
@@ -3749,7 +3788,7 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[out]
 *Horizontal vertical Offset.*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (3):__
-* Offset Mode     :&nbsp;&nbsp;&nbsp;Default [Pixels] (1)
+* Offset Mode     :&nbsp;&nbsp;&nbsp;Default [Pixels]
   * Percentage
   * Pixels
 * Horizontal&nbsp;&nbsp;&nbsp;(From -50 to 50)&nbsp;&nbsp;&nbsp;- Default 0
@@ -3773,7 +3812,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[out1]&nbsp;&nbsp;&nbsp;[out2]&nbsp;&nbsp;&nbsp;
 * BLUE Amp. &nbsp;&nbsp;&nbsp;(From 0 to 100)&nbsp;&nbsp;&nbsp;- Default 50
 * BLUE Freq. &nbsp;&nbsp;&nbsp;(From 0 to 400)&nbsp;&nbsp;&nbsp;- Default 100
 * BLUE Phase &nbsp;&nbsp;&nbsp;(From -100 to 100)&nbsp;&nbsp;&nbsp;- Default 0
-* Base Value      :&nbsp;&nbsp;&nbsp;Default [0.5] (0)
+* Base Value      :&nbsp;&nbsp;&nbsp;Default [0.5]
   * 0.5
   * Zero
 
@@ -3817,7 +3856,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]
 *Gradient Ramp.*  
 Wide range of Gradient functions.  
 &nbsp;&nbsp;&nbsp;__Parameters (4):__
-* Ranp Mode    :&nbsp;&nbsp;&nbsp;Default [Right-Left] (1)
+* Ranp Mode    :&nbsp;&nbsp;&nbsp;Default [Right-Left]
   * Left-Right
   * Right-Left
   * Up-Down
@@ -3829,10 +3868,10 @@ Wide range of Gradient functions.
   * Auger Right
   *  Auger Left
 * Repeat&nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 1
-* Repeat Mode    :&nbsp;&nbsp;&nbsp;Default [Countinous] (1)
+* Repeat Mode    :&nbsp;&nbsp;&nbsp;Default [Countinous]
   * Standard
   * Countinous
-* Shape Mode    :&nbsp;&nbsp;&nbsp;Default [Linear] (0)
+* Shape Mode    :&nbsp;&nbsp;&nbsp;Default [Linear]
   * Linear
   * Sin90
   * Sin180
@@ -3849,14 +3888,14 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Out]
 *Draw 2nd channel (Foreground) to the 1st Input (Background) at a given position and size.*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (6):__
-* Choose Unit: ThousandthPart or Pixels unit      :&nbsp;&nbsp;&nbsp;Default [ThousandthPart] (0)
+* Choose Unit: ThousandthPart or Pixels unit      :&nbsp;&nbsp;&nbsp;Default [ThousandthPart]
   * ThousandthPart
   * Pixels
 * Dest. X   &nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 0
 * Dest. Y   &nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 0
 * Dest. Width   &nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 0
 * Dest. Height  &nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 0
-* Where to apply inversion      :&nbsp;&nbsp;&nbsp;Default [No Inversion] (0)
+* Where to apply inversion      :&nbsp;&nbsp;&nbsp;Default [No Inversion]
   * No Inversion
   * Background
   * Foreground
@@ -3870,14 +3909,14 @@ Outputs: **1**&nbsp;&nbsp;&nbsp;[Out]
 *Draw 2nd triplet of inputs (Foreground) to the 1st triplet (Background) at a given position and size.*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (6):__
-* Choose Unit: ThousandthPart or Pixels unit      :&nbsp;&nbsp;&nbsp;Default [ThousandthPart] (0)
+* Choose Unit: ThousandthPart or Pixels unit      :&nbsp;&nbsp;&nbsp;Default [ThousandthPart]
   * ThousandthPart
   * Pixels
 * Dest. X   &nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 0
 * Dest. Y   &nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 0
 * Dest. Width&nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 0
 * Dest. Height&nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 0
-* Where to apply inversion      :&nbsp;&nbsp;&nbsp;Default [No Inversion] (0)
+* Where to apply inversion      :&nbsp;&nbsp;&nbsp;Default [No Inversion]
   * No Inversion
   * Background
   * Foreground
@@ -3891,7 +3930,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[red]&nbsp;&nbsp;&nbsp;[green]&nbsp;&nbsp;&nbsp;
 *Draw 2nd triplet of inputs (Foreground) to the 1st triplet (Background) at given 4 CORNERS position.*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (10):__
-* Choose Unit: ThousandthPart or Pixels unit      :&nbsp;&nbsp;&nbsp;Default [ThousandthPart] (0)
+* Choose Unit: ThousandthPart or Pixels unit      :&nbsp;&nbsp;&nbsp;Default [ThousandthPart]
   * ThousandthPart
   * Pixels
 * Dest. X1   &nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 250
@@ -3902,7 +3941,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[red]&nbsp;&nbsp;&nbsp;[green]&nbsp;&nbsp;&nbsp;
 * Dest. Y3   &nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 700
 * Dest. X4   &nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 250
 * Dest. Y4   &nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 750
-* Where to apply inversion      :&nbsp;&nbsp;&nbsp;Default [No Inversion] (0)
+* Where to apply inversion      :&nbsp;&nbsp;&nbsp;Default [No Inversion]
   * No Inversion
   * Background
   * Foreground
@@ -3916,7 +3955,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[red]&nbsp;&nbsp;&nbsp;[green]&nbsp;&nbsp;&nbsp;
 *Draw 2nd channel (Foreground) to the 1st Input (Background) at given 4 CORNERS position.*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (10):__
-* Choose Unit: ThousandthPart or Pixels unit      :&nbsp;&nbsp;&nbsp;Default [ThousandthPart] (0)
+* Choose Unit: ThousandthPart or Pixels unit      :&nbsp;&nbsp;&nbsp;Default [ThousandthPart]
   * ThousandthPart
   * Pixels
 * Dest. X1   &nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 250
@@ -3927,7 +3966,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[red]&nbsp;&nbsp;&nbsp;[green]&nbsp;&nbsp;&nbsp;
 * Dest. Y3   &nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 700
 * Dest. X4   &nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 250
 * Dest. Y4   &nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 750
-* Where to apply inversion      :&nbsp;&nbsp;&nbsp;Default [No Inversion] (0)
+* Where to apply inversion      :&nbsp;&nbsp;&nbsp;Default [No Inversion]
   * No Inversion
   * Background
   * Foreground
@@ -3984,7 +4023,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[Out]&nbsp;&nbsp;&nbsp;[]&nbsp;&nbsp;&nbsp;[]
 *Sepia - Vintage Starting from GrayScale Image.*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (1):__
-* Blend Mode    :&nbsp;&nbsp;&nbsp;Default [Overlay] (1)
+* Blend Mode    :&nbsp;&nbsp;&nbsp;Default [Overlay]
   * Standard
   * Overlay
   * Screen
@@ -4059,7 +4098,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (3):__
 * Threshold&nbsp;&nbsp;&nbsp;(From 0 to 100)&nbsp;&nbsp;&nbsp;- Default 50
-*      :&nbsp;&nbsp;&nbsp;Default [Up] (0)
+*      :&nbsp;&nbsp;&nbsp;Default [Up]
   * Up
   *  Down
 * Each channel&nbsp;&nbsp;&nbsp;(ON/OFF)&nbsp;&nbsp;&nbsp;- Default OFF
@@ -4073,7 +4112,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]
 *Vertical/Horizontal Half Split (Useful for Stereo Images).*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (1):__
-* Mode  :&nbsp;&nbsp;&nbsp;Default [Verical] (0)
+* Mode  :&nbsp;&nbsp;&nbsp;Default [Verical]
   * Verical
   * Horizontal
 
@@ -4086,7 +4125,7 @@ Outputs: **2**&nbsp;&nbsp;&nbsp;[1st half]&nbsp;&nbsp;&nbsp;[2nd half]
 *Vertical/Horizontal Half Split (Useful for Stereo Images).*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (1):__
-* Mode  :&nbsp;&nbsp;&nbsp;Default [Verical] (0)
+* Mode  :&nbsp;&nbsp;&nbsp;Default [Verical]
   * Verical
   * Horizontal
 
@@ -4099,7 +4138,7 @@ Outputs: **6**&nbsp;&nbsp;&nbsp;[R1]&nbsp;&nbsp;&nbsp;[G1]&nbsp;&nbsp;&nbsp;[B1]
 *Stereo Anaglyph.*  
 Create 3D image visible with glasses with Red filter over Left eye and Cyan filter over Right.  .  
 &nbsp;&nbsp;&nbsp;__Parameters (1):__
-* Stereo Anaglyph Algorithm:      :&nbsp;&nbsp;&nbsp;Default [True] (0)
+* Stereo Anaglyph Algorithm:      :&nbsp;&nbsp;&nbsp;Default [True]
   * True
   * Gray
   * Color
@@ -4204,7 +4243,7 @@ Outputs: **3**&nbsp;&nbsp;&nbsp;[R]&nbsp;&nbsp;&nbsp;[G]&nbsp;&nbsp;&nbsp;[B]
 *Water Height Map , to use as input for HMD (HeightMap Deformer).*  
 .  
 &nbsp;&nbsp;&nbsp;__Parameters (4):__
-* Water Mode    :&nbsp;&nbsp;&nbsp;Default [Pool] (0)
+* Water Mode    :&nbsp;&nbsp;&nbsp;Default [Pool]
   * Pool
 * Pre Iterations  &nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 0
 * Rain Density&nbsp;&nbsp;&nbsp;(Integer)&nbsp;&nbsp;&nbsp;- Default 1
