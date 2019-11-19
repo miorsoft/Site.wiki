@@ -3,29 +3,6 @@
   
 
 [Modules]
-  -  New: Drawtext: Basic text on image.
-  - New: Nrmlzd.vec: Vector Normalization.
-  - DoGbyF and BilaOA: faster.
-  - Mix2; Mix2x3 added Vivid Light.
-  - PNGout: renamed to PNGoutA.
-  - New: PNGOut: Save as PNG without the Alpha input Channel.
-
-[Other]
-  - Internal Changes: SaveProject function.
-  - Modules and other minimal UI changes.
-  - Lock UI while filtering projects List.
-  - Slight change on Lab2RGB color space conversion.
-  - Implemented Stretch Project flow to Window Size (Not applied).
-  
-</details>
-  
-
-
-<details>
-<summary> Update 0.3.2553 (20-oct-2019)</summary>
-  
-
-[Modules]
   - New: xPencil2: Artistic pencil draw.
   - TiltShift: Added Circular and elliptical Shapes.
   - xBiro: Renamed to xScribble
