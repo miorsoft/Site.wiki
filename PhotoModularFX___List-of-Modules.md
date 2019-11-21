@@ -1,5 +1,5 @@
-# List of Modules&emsp;v 0.3.2628  
-19/11/2019 00:59:25  
+# List of Modules&emsp;v 0.3.2668  
+21/11/2019 18:53:46  
 
 
 ## Categories
@@ -102,7 +102,8 @@
 ## Blur
 | Module | Description |
 | --- | --- |
-| [BILAOA](#BILAOA) | Orientation-Aligned Bilateral Filter  (WIP). |
+| [BILAOA](#BILAOA) | Orientation-Aligned Bilateral Filter. |
+| [BILAOA3](#BILAOA3) | Orientation-Aligned Bilateral Filter  (3 channels). |
 | [BILAOAEX](#BILAOAEX) | Extended Orientation-Aligned Bilateral Filter  (WIP). |
 | [BILATERAL](#BILATERAL) | Edge preserving smoothing filter. |
 | [BLUR](#BLUR) | Gaussian/Box Blur. |
@@ -110,7 +111,8 @@
 | [FASTEPS](#FASTEPS) | Fast Edge preserving Smoothing. IIR (Recursive). |
 | [FASTEPS3](#FASTEPS3) | Fast Edge preserving Smoothing. IIR (Recursive). |
 | [KUWAHARA](#KUWAHARA) | Non-linear smoothing filter that preserves edges. |
-| [KUWANISO](#KUWANISO) | Anisotropic Kuwahara. |
+| [KUWAHARA3](#KUWAHARA3) | Non-linear smoothing filter that preserves edges (3 channels). |
+| [KUWANISO](#KUWANISO) | Anisotropic Kuwahara (WIP). |
 | [MARCHINGS](#MARCHINGS) | Experimental Marching Squares. |
 | [MEDIAN](#MEDIAN) | Median Filter. |
 | [MEDIAN3](#MEDIAN3) | Median Filter on 3 channels. |
@@ -1094,7 +1096,7 @@ Outputs: **3**&emsp;[o1]&emsp;[o2]&emsp;[o3]
 &nbsp;
 ### ![Image096](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/096.jpg)&emsp;BILAOA
 -096-&emsp;&emsp;
-*Orientation-Aligned Bilateral Filter  (WIP).*  
+*Orientation-Aligned Bilateral Filter.*  
   
 &emsp;__Parameters (6):__
 * Radius&emsp;(Integer)&emsp;Default 4
@@ -1107,6 +1109,23 @@ Outputs: **3**&emsp;[o1]&emsp;[o2]&emsp;[o3]
 
 Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
 Outputs: **1**&emsp;[out]  
+&nbsp;
+### ![Image253](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/253.jpg)&emsp;BILAOA3
+-253-&emsp;&emsp;
+*Orientation-Aligned Bilateral Filter  (3 channels).*  
+The same as BilaOA but on 3 Channels. The orientation is based on the computed Gray.  
+  
+&emsp;__Parameters (6):__
+* Radius&emsp;(Integer)&emsp;Default 4
+* Resistence&emsp;(From 1 to 250)&emsp;Default 1
+* Extra Iterations&emsp;(Integer)&emsp;Default 1
+* Tang Radius %&emsp;(From 0 to 100)&emsp;Default 0
+* Recompute Flow&emsp;(ON/OFF)&emsp;Default ON
+* Interpolate&emsp;(ON/OFF)&emsp;Default OFF
+
+
+Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
+Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
 &nbsp;
 ### ![Image154](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/154.jpg)&emsp;BILAOAEX
 -154-&emsp;&emsp;
@@ -1231,17 +1250,41 @@ Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]
 -041-&emsp;&emsp;
 *Non-linear smoothing filter that preserves edges.*  
   
-&emsp;__Parameters (2):__
-* Radius&emsp;(Integer)&emsp;Default 1
-* Radius2 (<R1) &emsp;(Integer)&emsp;Default 1
+&emsp;__Parameters (3):__
+* Radius&emsp;(Integer)&emsp;Default 5
+* Radius2 (<R1) &emsp;(Integer)&emsp;Default 0
+* Mode   :&emsp;Default [Standard]
+  * Standard
+  * 4 Sectors
+  * 8 Sectors
+  * 12 Sectors
+  * 16 Sectors
 
 
 Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
 Outputs: **1**&emsp;[Out]  
 &nbsp;
+### ![Image252](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/252.jpg)&emsp;KUWAHARA3
+-252-&emsp;&emsp;
+*Non-linear smoothing filter that preserves edges (3 channels).*  
+  
+&emsp;__Parameters (3):__
+* Radius&emsp;(Integer)&emsp;Default 5
+* Radius2 (<R1) &emsp;(Integer)&emsp;Default 0
+* Mode   :&emsp;Default [Standard]
+  * Standard
+  * 4 Sectors
+  * 8 Sectors
+  * 12 Sectors
+  * 16 Sectors
+
+
+Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
+Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
+&nbsp;
 ### ![Image043](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/043.jpg)&emsp;KUWANISO
 -043-&emsp;&emsp;
-*Anisotropic Kuwahara.*  
+*Anisotropic Kuwahara (WIP).*  
   
 &emsp;__Parameters (2):__
 * Radius&emsp;(Integer)&emsp;Default 1
@@ -3292,6 +3335,10 @@ Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]
 * Method     :&emsp;Default [Histogram Based]
   * Uniform
   * Histogram Based
+  * U Soft Sin
+  * U Soft Stair 1
+  * U Soft Stair 2
+  * U Soft Stair 4
 
 
 Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
