@@ -1,5 +1,5 @@
-# List of Modules&emsp;v 0.3.2668  
-21/11/2019 18:53:46  
+# List of Modules&emsp;v 0.3.2672  
+23/11/2019 11:29:23  
 
 
 ## Categories
@@ -1285,10 +1285,10 @@ Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]
 ### ![Image043](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/043.jpg)&emsp;KUWANISO
 -043-&emsp;&emsp;
 *Anisotropic Kuwahara (WIP).*  
+It uses 8 sectors with edge-flow angle orientation.  
   
-&emsp;__Parameters (2):__
+&emsp;__Parameters (1):__
 * Radius&emsp;(Integer)&emsp;Default 1
-* Extra Iterations&emsp;(Integer)&emsp;Default 0
 
 
 Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
