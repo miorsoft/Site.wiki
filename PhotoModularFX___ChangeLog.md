@@ -1,4 +1,32 @@
-<details>
+<details open>
+<summary> Update 0.3.2671 (22-Nov-2019)</summary>
+  
+
+[Modules]
+  - New: Drawtext: Basic text on image.
+  - New: Nrmlzd.vec: Vector Normalization.
+  - New: Kuwahara3: 3 Channels Kuwahara.
+  - New: BilaOA3: Orientation Aligned Bilateral Filter on 3 channels.
+  - Kuwahara: Added various Sectors-Modes.
+  - KuwANISO: New algorithm. (WIP)
+  - DoGbyF and BilaOA: faster.
+  - Mix2; Mix2x3 added Vivid Light.
+  - Quantize: Added various Uniform Soft Staircase.
+  - PNGout: renamed to PNGoutA.
+  - New: PNGOut: Save as PNG without the Alpha input Channel.
+
+[Other]
+  - Internal Changes: SaveProject function.
+  - Modules and other minimal UI changes.
+  - Lock UI while filtering projects List.
+  - Slight change on Lab2RGB color space conversion.
+  - Implemented Stretch Project-flow to Window Size (Not applied).
+  
+</details>
+  
+
+
+<details open>
 <summary> Update 0.3.2553 (20-oct-2019)</summary>
   
 
@@ -16,7 +44,7 @@
   
 
 
-<details>
+<details open>
 <summary> Update 0.3.2500 (18-Sep-2019)</summary>
   
 
@@ -33,7 +61,7 @@
   
 
 
-<details>
+<details open>
 <summary> Update 0.3.2255 (20-Aug-2019)</summary>
   
 
@@ -57,7 +85,7 @@
   
 
 
-<details>
+<details open>
 <summary> Update 0.3.2000 (28-May-2019)</summary>
   
 
@@ -76,7 +104,7 @@
   
 
 
-<details>
+<details open>
 <summary> Update 0.3.1805 (30-Mar-2019)</summary>
   
 
@@ -94,7 +122,7 @@ other shapes like Triangle Square Pentagon Hexagon Line Star Moon Heart Eye.
   
 
 
-<details>
+<details open>
 <summary> Update 0.3.1780 (19-Mar-2019)</summary>
   
 
@@ -107,7 +135,7 @@ other shapes like Triangle Square Pentagon Hexagon Line Star Moon Heart Eye.
   
 
 
-<details>
+<details open>
 <summary> Update 0.3.1777 (18-Mar-2019)</summary>
   
 
@@ -137,7 +165,7 @@ other shapes like Triangle Square Pentagon Hexagon Line Star Moon Heart Eye.
   
 
 
-<details>
+<details open>
 <summary> Update 0.3.1600 (20-Dec-2018)</summary>
   
 
@@ -176,7 +204,7 @@ other shapes like Triangle Square Pentagon Hexagon Line Star Moon Heart Eye.
 
 
 
-<details>
+<details open>
 <summary> Update 0.3.1264 (28-Sep-2018)</summary>
   
 
@@ -196,7 +224,7 @@ other shapes like Triangle Square Pentagon Hexagon Line Star Moon Heart Eye.
   
 
 
-<details>
+<details open>
 <summary> Update 0.3.1153 (01-ago-2018)</summary>
   
 
@@ -216,7 +244,7 @@ other shapes like Triangle Square Pentagon Hexagon Line Star Moon Heart Eye.
   
 
 
-<details>
+<details open>
 <summary> Update 0.3.1114 (03-jul-2018)</summary>
   
 
@@ -232,7 +260,7 @@ other shapes like Triangle Square Pentagon Hexagon Line Star Moon Heart Eye.
   
 
 
-<details>
+<details open>
 <summary> Update 0.3.1102 (25-jun-2018)</summary>
   
 
@@ -246,7 +274,7 @@ other shapes like Triangle Square Pentagon Hexagon Line Star Moon Heart Eye.
   
 
 
-<details>
+<details open>
 <summary> Update 0.3.1100 (24-jun-2018)</summary>
   
 
@@ -262,7 +290,7 @@ other shapes like Triangle Square Pentagon Hexagon Line Star Moon Heart Eye.
   
 
 
-<details>
+<details open>
 <summary> Update 0.3.1073 (06-jun-2018)</summary>
   
 
@@ -281,7 +309,7 @@ other shapes like Triangle Square Pentagon Hexagon Line Star Moon Heart Eye.
   
 
 
-<details>
+<details open>
 <summary> Update 0.3.1040 (20-Apr-2018)</summary>
   
 
@@ -299,7 +327,7 @@ other shapes like Triangle Square Pentagon Hexagon Line Star Moon Heart Eye.
   
 
 
-<details>
+<details open>
 <summary> Update 0.3.910 (26-Mar-2018)</summary>
   
 
@@ -324,7 +352,7 @@ other shapes like Triangle Square Pentagon Hexagon Line Star Moon Heart Eye.
   
 
 
-<details>
+<details open>
 <summary> Update 0.3.834 (01-Mar-2018)</summary>
   
 
@@ -338,7 +366,7 @@ other shapes like Triangle Square Pentagon Hexagon Line Star Moon Heart Eye.
   
 
 
-<details>
+<details open>
 <summary> Update 0.3.783 (21-Feb-2018)</summary>
   
 
@@ -385,7 +413,7 @@ lighter Modules and draw speedup.
   
 
 
-<details>
+<details open>
 <summary> Update 0.3.462 (15-Sep-2017)</summary>
   
 
@@ -410,7 +438,7 @@ lighter Modules and draw speedup.
   
 
 
-<details>
+<details open>
 <summary> Update 0.3.400 (05-Apr-2017)</summary>
   
 
@@ -455,7 +483,7 @@ lighter Modules and draw speedup.
 
 
 
-<details>
+<details open>
 <summary> Update 0.3.226 (14-Nov-2016)</summary>
   
 
@@ -495,7 +523,7 @@ lighter Modules and draw speedup.
 
 
 
-<details>
+<details open>
 <summary> Update 0.3.60 (12-Sept-2016)</summary>
   
 
@@ -534,7 +562,7 @@ lighter Modules and draw speedup.
 </details>
   
 
-<details>
+<details open>
 <summary> Update 0.2.1675 (18-Jul-2016)</summary>
   
 
@@ -554,7 +582,7 @@ lighter Modules and draw speedup.
 
 
 
-<details>
+<details open>
 <summary> Update 0.2.1652 (05-Jul-2016)</summary>
   
 
@@ -570,7 +598,7 @@ lighter Modules and draw speedup.
 
 
 
-<details>
+<details open>
 <summary> Update 0.2.1615 (24-May-2016)</summary>
   
 
@@ -591,7 +619,7 @@ lighter Modules and draw speedup.
 
 
 
-<details>
+<details open>
 <summary> Update 0.2.1600 (01-May-2016)</summary>
   
 
@@ -613,7 +641,7 @@ lighter Modules and draw speedup.
 
 
 
-<details>
+<details open>
 <summary> Update 0.2.1547 (01-Apr-2016)</summary>
   
 
@@ -631,7 +659,7 @@ lighter Modules and draw speedup.
 
 
 
-<details>
+<details open>
 <summary> Update 0.2.1506 (07-Mar-2016)</summary>
   
 
@@ -646,7 +674,7 @@ lighter Modules and draw speedup.
 
 
 
-<details>
+<details open>
 <summary> Update 0.2.1500 (21-Feb-2016)</summary>
   
 
@@ -664,7 +692,7 @@ lighter Modules and draw speedup.
 
 
 
-<details>
+<details open>
 <summary> Update 0.2.1467 (07-Jan-2016)</summary>
   
 
@@ -692,7 +720,7 @@ and Swap Inputs option
   
 
 
-<details>
+<details open>
 <summary> Update 0.2.1400 (21-Dec-2015)</summary>
   
 
@@ -711,7 +739,7 @@ and Swap Inputs option
 
 
 
-<details>
+<details open>
 <summary> Update 0.2.1354 (08-Dec-2015)</summary>
   
 
@@ -735,7 +763,7 @@ and Swap Inputs option
 
 
 
-<details>
+<details open>
 <summary> Update 0.2.1265 (09-NOV-2015)</summary>
   
 
@@ -752,7 +780,7 @@ and Swap Inputs option
 
 
 
-<details>
+<details open>
 <summary> Update 0.2.1222 (27-Oct-2015)</summary>
   
 
@@ -773,7 +801,7 @@ and Swap Inputs option
 
 
 
-<details>
+<details open>
 <summary> Update 0.2.1162 (10-Oct-2015)</summary>
   
 
@@ -793,7 +821,7 @@ and Swap Inputs option
 
 
 
-<details>
+<details open>
 <summary> Update 0.2.1103 (15-Sep-2015)</summary>
   
 
@@ -820,7 +848,7 @@ and Swap Inputs option
 
 
 
-<details>
+<details open>
 <summary> Update 0.2.998 (19-Aug-2015)</summary>
   
 
@@ -843,7 +871,7 @@ and Swap Inputs option
 
 
 
-<details>
+<details open>
 <summary> Update 0.2.919 (31-jul-2015)</summary>
   
 
@@ -862,7 +890,7 @@ and Swap Inputs option
 
 
 
-<details>
+<details open>
 <summary> Update 0.2.890 (23-jul-2015)</summary>
   
 
@@ -878,7 +906,7 @@ and Swap Inputs option
 
 
 
-<details>
+<details open>
 <summary> Update 0.2.865 (20-jul-2015)</summary>
   
 
@@ -896,7 +924,7 @@ and Swap Inputs option
 
 
 
-<details>
+<details open>
 <summary> Update 0.2.822 (21-jun-2015)</summary>
   
 
@@ -916,7 +944,7 @@ and Swap Inputs option
 
 
 
-<details>
+<details open>
 <summary> Update 0.2.770 (14-jun-2015)</summary>
   
 
@@ -934,7 +962,7 @@ and Swap Inputs option
 
 
 
-<details>
+<details open>
 <summary> Update 0.2.669 (5-jun-2015)</summary>
   
 
@@ -954,7 +982,7 @@ and Swap Inputs option
 
 
 
-<details>
+<details open>
 <summary> Update 0.2.555 (28-may-2015)</summary>
   
 
@@ -974,7 +1002,7 @@ and Swap Inputs option
 
 
 
-<details>
+<details open>
 <summary> Update 0.2.471 (20-may-2015)</summary>
   
 
@@ -994,7 +1022,7 @@ and Swap Inputs option
 
 
 
-<details>
+<details open>
 <summary> Update 0.2.399 (14-may-2015)</summary>
   
 
@@ -1012,7 +1040,7 @@ and Swap Inputs option
 
 
 
-<details>
+<details open>
 <summary> Update 0.2.319 (6-may-2015)</summary>
   
 
@@ -1034,7 +1062,7 @@ and Swap Inputs option
 
 
 
-<details>
+<details open>
 <summary> Update 0.2.161 (2-may-2015)</summary>
   
   - Module parameters tweaking
@@ -1046,7 +1074,7 @@ and Swap Inputs option
 
 
 
-<details>
+<details open>
 <summary> Update 0.2.140 (30-Apr-2015)</summary>
   
   - "uninstaller"
@@ -1056,7 +1084,7 @@ and Swap Inputs option
   
 
 
-<details>
+<details open>
 <summary> Update 0.2.132 (28-Apr-2015)</summary>
   
   - Modules new Look
@@ -1068,7 +1096,7 @@ and Swap Inputs option
 </details>
   
 
-<details>
+<details open>
 <summary> Update 0.2.63 (20-Apr-2015)</summary>
   
   - DOWNLOAD standard
@@ -1076,7 +1104,7 @@ and Swap Inputs option
 </details>
   
 
-<details>
+<details open>
 <summary> Update 0.0.866 (15-Apr-2015)</summary>
   
   - Dog Filter (Difference of Gaussian)
@@ -1085,7 +1113,7 @@ and Swap Inputs option
 </details>
   
 
-<details>
+<details open>
 <summary> Update 0.0.848 (5-Apr-2015)</summary>
   
   - Links with Color
