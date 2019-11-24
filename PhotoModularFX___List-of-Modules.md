@@ -1,5 +1,5 @@
 # List of Modules&emsp;v 0.3.2678  
-24/11/2019 10:38:17  
+24/11/2019 10:57:23  
 
 
 ## Categories
@@ -1266,7 +1266,7 @@ Outputs: **1**&emsp;[Out]
 
 
 Here you can find an explantion of this filter: https://en.wikipedia.org/wiki/Kuwahara_filter  
-Moreover, instead of the only use of squared boxes it has been added the use of Circular Sectors.
+Moreover, to the main algorithm that use 4 squared subregions, it has been added the use of a number of Circular (subregions) Sectors.
   
 &nbsp;
 ### ![Image252](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/252.jpg)&emsp;KUWAHARA3
