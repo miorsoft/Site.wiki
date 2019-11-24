@@ -1,5 +1,5 @@
-# List of Modules&emsp;v 0.3.2672  
-23/11/2019 11:29:23  
+# List of Modules&emsp;v 0.3.2678  
+24/11/2019 10:38:17  
 
 
 ## Categories
@@ -1263,6 +1263,11 @@ Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]
 
 Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
 Outputs: **1**&emsp;[Out]  
+
+
+Here you can find an explantion of this filter: https://en.wikipedia.org/wiki/Kuwahara_filter  
+Moreover, instead of the only use of squared boxes it has been added the use of Circular Sectors.
+  
 &nbsp;
 ### ![Image252](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/252.jpg)&emsp;KUWAHARA3
 -252-&emsp;&emsp;
@@ -1293,6 +1298,12 @@ It uses 8 sectors with edge-flow angle orientation.
 
 Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
 Outputs: **1**&emsp;[Out]  
+
+
+It works very similar to the [standard Kuwahara filter](#KUWAHARA)
+The difference is that it works anisotropically, that is, so that the orientation of the central pixel is also taken into account.
+Practically, the 8 sectors of a circle are rotated according to the edge tangent flow.
+However, at the moment this algorithm is not working properly.  
 &nbsp;
 ### ![Image234](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/234.jpg)&emsp;MARCHINGS
 -234-&emsp;&emsp;
