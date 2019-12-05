@@ -1,4 +1,23 @@
 <details open>
+<summary> Update 0.3.2705 (05-Dic-2019)</summary>
+  
+
+[Modules]
+  - New: Falloff: Nice Curve (can be S-Shaped).
+  - New: Falloff3: Nice Curve (can be S-Shaped) (3 channels).
+  - BLUR; BLUR3: Added 'Scaled Radius' option.
+  - MIX3; Added 'global mean' and 'Glb Gray BT601'
+  - KuwANISO: Improved.
+
+[Other]
+  - Faster Startup: Avoid writing (icons) contents to Disk.
+  - UI: blinking disconnected inputs.
+  
+</details>
+  
+
+
+<details open>
 <summary> Update 0.3.2671 (22-Nov-2019)</summary>
   
 
