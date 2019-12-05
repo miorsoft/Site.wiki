@@ -1,5 +1,5 @@
-# List of Modules&emsp;v 0.3.2678  
-24/11/2019 10:57:23  
+# List of Modules&emsp;v 0.3.2705  
+05/12/2019 12:21:41  
 
 
 ## Categories
@@ -250,6 +250,8 @@
 | [COLORMATRIX](#COLORMATRIX) | Color Matrix. |
 | [DCT](#DCT) | Pure Discrete Cosine Transform. |
 | [EXP-LOG](#EXP-LOG) | Perform Exp() or Log() function. More precisely: EXP=(Exp(X)-1)/(Exp(1)-1), LOG=Log(X*(Exp(1)-1)+1). |
+| [FALLOFF](#FALLOFF) | Similar to Power but with a nicer curve.  Can have S shape like PowerEX and Gain. (to be used as Contrast). |
+| [FALLOFF3](#FALLOFF3) | Similar to Power but with a nicer curve.  Can have S shape like PowerEX and Gain. (to be used as Contrast). |
 | [FORMULA](#FORMULA) | Formula - Custom Formula ... |
 | [FORMULA2](#FORMULA2) | Formula2 - 2 inputs Custom Formula ... |
 | [FORMULA3](#FORMULA3) | Formula3 - 3 inputs Custom Formula ... |
@@ -858,6 +860,8 @@ Mix 3 Channels by Weighted sum and several different ways.
   * Abs Smaller
   * Gray HSP
   * Gray PS like
+  * Global Mean
+  * Glb Gary BT601
 * A&emsp;(From 0 to 100)&emsp;Default 50
 * B&emsp;(From 0 to 100)&emsp;Default 50
 * C&emsp;(From 0 to 100)&emsp;Default 50
@@ -1177,7 +1181,7 @@ Outputs: **1**&emsp;[Output]
 *Gaussian/Box Blur.*  
 Gaussian Blur. The Main parameter is the Radius. The gaussian shape is choosen in a manner so that pixels that have a distance of half radius from center will have half weight.  
   
-&emsp;__Parameters (3):__
+&emsp;__Parameters (4):__
 * Radius&emsp;(Integer)&emsp;Default 3
 * R Cents&emsp;(From 0 to 99)&emsp;Default 0
 * Algorithm:&emsp;Default [Fast (IIR)]
@@ -1185,6 +1189,7 @@ Gaussian Blur. The Main parameter is the Radius. The gaussian shape is choosen i
   * Box
   * Fast (IIR)
   * moving-average
+* Scaled Radius &emsp;(ON/OFF)&emsp;Default OFF
 
 
 Inputs: **1**&emsp;[Input]&emsp;&emsp;&emsp;
@@ -1195,7 +1200,7 @@ Outputs: **1**&emsp;[Output]
 *3 Channels Gaussian/Box Blur.*  
 Gaussian Blur. The Main parameter is the Radius. The gaussian shape is choosen in a manner so that pixels that have a distance of half radius from center will have half weight.  
   
-&emsp;__Parameters (3):__
+&emsp;__Parameters (4):__
 * Radius&emsp;(Integer)&emsp;Default 4
 * R Cents&emsp;(From 0 to 99)&emsp;Default 0
 * Algorithm:&emsp;Default [Fast (IIR)]
@@ -1203,6 +1208,7 @@ Gaussian Blur. The Main parameter is the Radius. The gaussian shape is choosen i
   * Box
   * Fast (IIR)
   * moving-average
+* Scaled Radius &emsp;(ON/OFF)&emsp;Default OFF
 
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
@@ -2669,7 +2675,7 @@ Outputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]
   
 &emsp;__Parameters (2):__
 * value&emsp;(From -100 to 100)&emsp;Default 0
-* Do Clamp&emsp;(ON/OFF)&emsp;Default OFF
+* Do Clamp 0-1&emsp;(ON/OFF)&emsp;Default OFF
 
 
 Inputs: **1**&emsp;[Input]&emsp;&emsp;&emsp;
@@ -2684,7 +2690,7 @@ An easy way to tweak RGB(or 3 channels) by specifing values to add/subtract.
 * RED / Ch1&emsp;(From -100 to 100)&emsp;Default 0
 * GREEN / Ch2&emsp;(From -100 to 100)&emsp;Default 0
 * BLUE / Ch3&emsp;(From -100 to 100)&emsp;Default 0
-* Do Clamp&emsp;(ON/OFF)&emsp;Default OFF
+* Do Clamp 0-1&emsp;(ON/OFF)&emsp;Default OFF
 
 
 Inputs: **3**&emsp;[red ]&emsp;[green ]&emsp;[blue ]&emsp;&emsp;&emsp;
@@ -2771,6 +2777,41 @@ Outputs: **1**&emsp;[Out]
 Inputs: **1**&emsp;[X]&emsp;&emsp;&emsp;
 Outputs: **1**&emsp;[Y]  
 &nbsp;
+### ![Image254](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/254.jpg)&emsp;FALLOFF
+-254-&emsp;&emsp;
+*Similar to Power but with a nicer curve.  Can have S shape like PowerEX and Gain. (to be used as Contrast).*  
+Falloff  y= x / ( (2^-k-1) * (1-x) + 1 ) .  
+  
+&emsp;__Parameters (4):__
+* Power&emsp;(From -500 to 500)&emsp;Default 0
+* ' S '  Shaped&emsp;(ON/OFF)&emsp;Default OFF
+* pass through&emsp;(From 1 to 99)&emsp;Default 50
+* Through Mean&emsp;(ON/OFF)&emsp;Default OFF
+
+
+Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
+Outputs: **1**&emsp;[out]  
+
+
+![](https://latex.codecogs.com/png.latex?\large%20y=\frac{x}{(2^{-k}-1)*(1-x)+1} ) 
+
+[Graph](https://www.desmos.com/calculator/uwf8p3fght)  
+&nbsp;
+### ![Image255](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/255.jpg)&emsp;FALLOFF3
+-255-&emsp;&emsp;
+*Similar to Power but with a nicer curve.  Can have S shape like PowerEX and Gain. (to be used as Contrast).*  
+Falloff  y= x / ( (2^-k-1) * (1-x) + 1 ) .  
+  
+&emsp;__Parameters (4):__
+* Power&emsp;(From -500 to 500)&emsp;Default 0
+* ' S '  Shaped&emsp;(ON/OFF)&emsp;Default OFF
+* pass through&emsp;(From 1 to 99)&emsp;Default 50
+* Through Mean&emsp;(ON/OFF)&emsp;Default OFF
+
+
+Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
+Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
+&nbsp;
 ### ![Image076](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/076.jpg)&emsp;FORMULA
 -076-&emsp;&emsp;
 *Formula - Custom Formula ...*  
@@ -2820,7 +2861,7 @@ Outputs: **3**&emsp;[Out [R]]&emsp;[Out [G]]&emsp;[Out [B]]
 ### ![Image227](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/227.jpg)&emsp;GAIN
 -227-&emsp;&emsp;
 *Inigo Quilez Gain.*  
-Remapping the unit interval into the unit interval by expanding the sides and compressing the center.
+Similar to PowEX.  Remapping the unit interval into the unit interval by expanding the sides and compressing the center.
  This was a common function in RSL tutorials (the Renderman Shading Language). k=1 is the identity curve, k<1 produces the classic gain() shape, and k>1 produces "s" shaped curces. The curves are symmetric (and inverse) for k=a and k=1/a.  
   
 &emsp;__Parameters (3):__
