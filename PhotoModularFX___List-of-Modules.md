@@ -1,5 +1,5 @@
-# List of Modules&emsp;v 0.3.2705  
-05/12/2019 12:21:41  
+# List of Modules&emsp;v 0.3.2727  
+03/02/2020 21:25:50  
 
 
 ## Categories
@@ -1228,6 +1228,7 @@ Works better with some 'Extra iterations'.  Available on (standard) 'Bilateral' 
 * Range Diff. Mode   :&emsp;Default [Linear]
   * Linear
   * Squared
+  * Gaussian(24)
 
 
 Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
@@ -1247,6 +1248,7 @@ Works better with some 'Extra iterations'. .
 * Range Diff. Mode   :&emsp;Default [Linear]
   * Linear
   * Squared
+  * Gaussian(24)
 
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
@@ -2084,9 +2086,12 @@ Outputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]
 -248-&emsp;&emsp;
 *Artistic Pencil effect.*  
   
-&emsp;__Parameters (2):__
+&emsp;__Parameters (3):__
 * Edges&emsp;(From 500 to 1000)&emsp;Default 900
 * BackGround&emsp;(From 0 to 1000)&emsp;Default 333
+* BG Mode   :&emsp;Default [Algo 1]
+  * Algo 1
+  * Algo 2
 
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
