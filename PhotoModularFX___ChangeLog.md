@@ -1,5 +1,18 @@
 <details open>
-<summary> Update 0.3.2705 (05-Dic-2019)</summary>
+<summary> Update 0.3.2726 (03-Feb-2020)</summary>
+  
+
+[Modules]
+  - FastEPS; FastEPS3: Added Gaussian Range Weight
+
+[Other]
+  - Small fixes (CenterOn)
+  
+</details>
+  
+
+<details open>
+<summary> Update 0.3.2705 (05-Dec-2019)</summary>
   
 
 [Modules]
