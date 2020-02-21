@@ -1,5 +1,5 @@
-# List of Modules&emsp;v 0.3.2727  
-03/02/2020 21:25:50  
+# List of Modules&emsp;v 0.3.2796  
+21/02/2020 21:30:24  
 
 
 ## Categories
@@ -110,6 +110,8 @@
 | [BLUR3](#BLUR3) | 3 Channels Gaussian/Box Blur. |
 | [FASTEPS](#FASTEPS) | Fast Edge preserving Smoothing. IIR (Recursive). |
 | [FASTEPS3](#FASTEPS3) | Fast Edge preserving Smoothing. IIR (Recursive). |
+| [FLOWPAINT](#FLOWPAINT) | Compute 'Edge Tangent Flow' (ETF) and 'Paint' along direction. |
+| [FLOWPAINT3](#FLOWPAINT3) | Compute 'Edge Tangent Flow' (ETF) and 'Paint' along direction. |
 | [KUWAHARA](#KUWAHARA) | Non-linear smoothing filter that preserves edges. |
 | [KUWAHARA3](#KUWAHARA3) | Non-linear smoothing filter that preserves edges (3 channels). |
 | [KUWANISO](#KUWANISO) | Anisotropic Kuwahara (WIP). |
@@ -147,6 +149,7 @@
 | [SKIN](#SKIN) | Skin tone adjust  (WIP). |
 | [SPHERE](#SPHERE) | From flat picture to sphere (WIP). |
 | [STRAIGHTEN](#STRAIGHTEN) | Auto Straighten ( Rotate along horizon ) WIP... |
+| [TINYPLANET](#TINYPLANET) | Tiny Planet effect. |
 | [VSPLIT](#VSPLIT) | Split Before and after (Useful for Videos). |
 
 
@@ -271,6 +274,8 @@
 | [POW3](#POW3) | Standard Power on 3 Channels. |
 | [POWEX](#POWEX) | high values decrease contrast, Low Values Increase Contrast - Special Kind of Power function (see PDF). |
 | [POWEX3](#POWEX3) | high values decrease contrast, Low Values Increase Contrast - Special Kind of Power function (see PDF). |
+| [SCRIPT11](#SCRIPT11) | Custom VB6 Script (1 Channel). |
+| [SCRIPT33](#SCRIPT33) | Custom VB6 Script (3 Channel). |
 | [SMOOTHMM](#SMOOTHMM) | Smooth Min/Max. |
 | [SMOOTHSTP](#SMOOTHSTP) | Smooth Step (Threshold). |
 | [STDDEV](#STDDEV) | Standard Deviation. |
@@ -297,7 +302,6 @@
 | Module | Description |
 | --- | --- |
 | [8COLORS](#8COLORS) | Retro 8Colors style. |
-| [AUS](#AUS) | developing/testing pourpose  WIP! DO NOT USE!. |
 | [BCS](#BCS) | Brightness Contrast Saturation  (RGB). |
 | [BORDERS](#BORDERS) | Darker Borders /  Vignetting. |
 | [CANNYEDGE](#CANNYEDGE) | Canny Edge Detector (WIP). |
@@ -1039,7 +1043,7 @@ Outputs: **1**&emsp;[Out]
   * 2 Levels
   * 3 Levels
   * 4 Levels
-  * 5 Levels
+  * 5 Levels (Slow)
 
 
 Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
@@ -1249,6 +1253,36 @@ Works better with some 'Extra iterations'. .
   * Linear
   * Squared
   * Gaussian(24)
+
+
+Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
+Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
+&nbsp;
+### ![Image174](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/174.jpg)&emsp;FLOWPAINT
+-174-&emsp;&emsp;
+*Compute 'Edge Tangent Flow' (ETF) and 'Paint' along direction.*  
+Similar to BilaOA (Orientation-Aligned Bilateral Filter) .  
+  
+&emsp;__Parameters (4):__
+* Radius&emsp;(Integer)&emsp;Default 6
+* Flow Smooth&emsp;(From 1 to 10)&emsp;Default 4
+* Extra Iterations&emsp;(Integer)&emsp;Default 1
+* Recompute Flow&emsp;(ON/OFF)&emsp;Default ON
+
+
+Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
+Outputs: **1**&emsp;[out]  
+&nbsp;
+### ![Image257](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/257.jpg)&emsp;FLOWPAINT3
+-257-&emsp;&emsp;
+*Compute 'Edge Tangent Flow' (ETF) and 'Paint' along direction.*  
+Similar to BilaOA3 (Orientation-Aligned Bilateral Filter) .  
+  
+&emsp;__Parameters (4):__
+* Radius&emsp;(Integer)&emsp;Default 6
+* Flow Smooth&emsp;(From 1 to 10)&emsp;Default 4
+* Extra Iterations&emsp;(Integer)&emsp;Default 1
+* Recompute Flow&emsp;(ON/OFF)&emsp;Default ON
 
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
@@ -1772,6 +1806,44 @@ Outputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
 Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
+&nbsp;
+### ![Image256](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/256.jpg)&emsp;TINYPLANET
+-256-&emsp;&emsp;
+*Tiny Planet effect.*  
+  
+&emsp;__Parameters (9):__
+* Mode   :&emsp;Default [Full Circle]
+  * Full Circle
+  * Half Circle
+* Planet Size&emsp;(From 50 to 200)&emsp;Default 100
+* Center X&emsp;(From -100 to 100)&emsp;Default 0
+* Center Y&emsp;(From -100 to 100)&emsp;Default 0
+* Sky Repeat &emsp;(ON/OFF)&emsp;Default OFF
+* Inverse&emsp;(ON/OFF)&emsp;Default OFF
+* Falloff&emsp;(From -200 to 200)&emsp;Default 0
+* Smooth Circle &emsp;(From 0 to 100)&emsp;Default 0
+* Antialias &emsp;(ON/OFF)&emsp;Default OFF
+
+
+Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
+Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
+
+
+<details open>
+<summary> (Expand/Collapse)
+
+**See more ...**
+</summary>
+
+Here you can see some images created using TinyPlanet Module.
+
+![IMAGE](https://lh3.googleusercontent.com/JxYKZouO5Dx58RMXZdVVEmIIRXm1Gb3V6Kcz5D3pAluV0fPU-sPLiEv5sAskalQHlsF2kgpPvTbQM2GzyxgDON14_ukRrQtIRFUpp4KFpYk4s8-mmRRPpY1FJE439M0TA_HfGyft36PQQH7qdX0hpMgpsmppZpiHKTgTsCVwsSXeU4coS7C-TpIoQ4LYVNQkMd41mGTm5fmtrprrxHfNA2kIm4t4UCNWyNIu1VoIruvc8MHPWXjnF3QdeuGLGosSuOAmXHqbWzEMsAQDGu9HB4aYydUJkd4ge_SyD2c8DY7xAqR2CzZQH5hh4KcMpEOslhiDKMD_U298ncpIH4KeIrfZ0cClAnZW3kXHauJf9o2ZnYugFL-XeyGpRSMqrXsdnx1OJrf58BC34z0SR-p13Zw0wm59tb69mDqsuq_qlTl5szPT0XXaDd9F72NbS28slKdMT1pUSpk5vqOpRmiLmL2rLHx-5q-khn9EWmDI4yeBA7TempOPfy6b8IEXgZDhKe-WbnrAEvvUxBNl7_CpPDJy1taWLZ1HYaS1_3TBzbcZr3nShLlappmkm3eHkJc_raimNnn_e3bwJGqieOagNVHuFPLa6rA2EO4j2MLW-lKhslf-EWYEwAF2iiT4Xzr49V7LUWI3nO9wVOAOoFiRJCJyPTRaV5-XIjnejMzKdtdiNvIPr2HzmUY=w781-h661-no)
+
+![IMAGE](https://lh3.googleusercontent.com/Bd2BF27d9iQXX3wVIBMKvAtoUE7pjlRClAsw_fzSq-Wg56olVbzINezyzhq3X6G0QxWdmoytk2G97PKsIylFsaKEBufb7JsRyZpD9q1PDyoRbx9iLTM9opKYgXeKDrNVpifdPPCXroWSoJSt2e9lhCoc57xuQ8MDhZnxgLF2gBbFiqhupH7x4npux1D7PZSneZl4dUQuxRt796AcZat3QrC9VqYBqxudAcvVqJHyr0Ed52-uhqS7br-eXwPZn4B3NS3KGczSJQhcvTn89LQ-a_tjX48lM08Dg_NCaCLhDzlJPVEfjVtbHkGr3CNCu52id5ZDguFVboRnf3k56rXYDYQPO2BQ2iOq3BVHs3x5YcZ5jfpX72191ETVcwMRNcrBzyTfLLlIf5khDfSrcipvBwc7Vq0X6TZHSXS5L5uFHI0zFKB7jzikuMJbu2pd-u1HcIiiUkKQzkrsIgAh_DlRNaEt0nxnTrmmNlDvq6zqHJLlCiZABqiewZSEcfSuX9-b6BnE-2clP75M3gxBD8JCtZvIhAWTT3qe2XEoZWkrX2dRz5QuzfCRdF0YA_bCTT-Pcx8QSTuHVGoA-PLKOIk0WzZKHw6HK9iG5lscWSX9sOmRE3n1reMDZapFxrtnVO24dtceR3CfhYnu38O3hpzNiLR4zjFw33TdTGAuUwOhxE-NdbmV8vyt8ts=w652-h661-no)
+
+</details>
+
+  
 &nbsp;
 ### ![Image226](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/226.jpg)&emsp;VSPLIT
 -226-&emsp;&emsp;
@@ -3109,6 +3181,41 @@ Outputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]
 
 You can play with the graph of this function here: https://www.desmos.com/calculator/tltqysz0aa  
 &nbsp;
+### ![Image258](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/258.jpg)&emsp;SCRIPT11
+-258-&emsp;&emsp;
+*Custom VB6 Script (1 Channel).*  
+Here you can perform full custom effect using VB6 Script using 1 input and 1 output channel.  
+  
+&emsp;__Parameters (6):__
+* Text&emsp;Default 0
+* Param 1&emsp;(From -1000 to 1000)&emsp;Default 0
+* Param 2&emsp;(From -1000 to 1000)&emsp;Default 0
+* Param 3&emsp;(From -1000 to 1000)&emsp;Default 0
+* Param 4&emsp;(From -1000 to 1000)&emsp;Default 0
+* Param 5&emsp;(From -1000 to 1000)&emsp;Default 0
+
+
+Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
+Outputs: **1**&emsp;[out]  
+&nbsp;
+### ![Image259](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/259.jpg)&emsp;SCRIPT33
+-259-&emsp;&emsp;
+*Custom VB6 Script (3 Channel).*  
+Here you can perform full custom effect using VB6 Script using 3 input and 3 output channels.
+You can use it even for only 1 output since outputs can be disconnected.  
+  
+&emsp;__Parameters (6):__
+* Text&emsp;Default 0
+* Param 1&emsp;(From -1000 to 1000)&emsp;Default 0
+* Param 2&emsp;(From -1000 to 1000)&emsp;Default 0
+* Param 3&emsp;(From -1000 to 1000)&emsp;Default 0
+* Param 4&emsp;(From -1000 to 1000)&emsp;Default 0
+* Param 5&emsp;(From -1000 to 1000)&emsp;Default 0
+
+
+Inputs: **3**&emsp;[C1]&emsp;[C2]&emsp;[C3]&emsp;&emsp;&emsp;
+Outputs: **3**&emsp;[C1]&emsp;[C2]&emsp;[C3]  
+&nbsp;
 ### ![Image207](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/207.jpg)&emsp;SMOOTHMM
 -207-&emsp;&emsp;
 *Smooth Min/Max.*  
@@ -3138,10 +3245,12 @@ Outputs: **1**&emsp;[Y]
 -102-&emsp;&emsp;
 *Standard Deviation.*  
   
-&emsp;__Parameters (3):__
+&emsp;__Parameters (5):__
 *     &emsp;(Integer)&emsp;Default 5
 * Mul Factor   &emsp;(From 10 to 100)&emsp;Default 1
 * Output Invert&emsp;(ON/OFF)&emsp;Default OFF
+* Scaled Radius &emsp;(ON/OFF)&emsp;Default OFF
+* Circle Shaped &emsp;(ON/OFF)&emsp;Default OFF
 
 
 Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
@@ -3415,16 +3524,6 @@ Outputs: **1**&emsp;[Out]
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
 Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
 &nbsp;
-### ![Image174](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/174.jpg)&emsp;AUS
--174-&emsp;&emsp;
-*developing/testing pourpose  WIP! DO NOT USE!.*  
-WIP do not use!!! .  
-  
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **2**&emsp;[out]&emsp;[]  
-&nbsp;
 ### ![Image081](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/081.jpg)&emsp;BCS
 -081-&emsp;&emsp;
 *Brightness Contrast Saturation  (RGB).*  
@@ -3648,7 +3747,7 @@ Perform the Difference of Gaussians. This is an approximation of the Laplacian o
   * Both (+/-)
 * R Cents&emsp;(From 0 to 99)&emsp;Default 0
 * Invert output&emsp;(ON/OFF)&emsp;Default OFF
-* R Ratio%&emsp;(From 10 to 1000)&emsp;Default 200
+* R Ratio%&emsp;(From 110 to 1000)&emsp;Default 200
 
 
 Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
