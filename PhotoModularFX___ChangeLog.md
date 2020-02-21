@@ -1,4 +1,27 @@
 <details open>
+<summary> Update 0.3.2795 (21-Feb-2020)</summary>
+  
+
+[Modules]
+  - New: FLOWPaint:  Compute ETF and paint along it (Similar to BilaOA)
+  - New: FLOWPaint3: Compute ETF for each of the 3 channels and paint along it (Similar to BilaOA3)
+  - New: TinyPlanet: Simple TinyPlanet effect.
+  - New: Script11: Experimental VB6-Script processing for 1 inp 1 out channel.
+  - New: Script33: Experimental VB6-Script processing for 3 inps 3 outs channels.
+  - stdDEV: Added "Scaled Radius" and "Circle Shaped" options.
+  - DoG: Bug fix (R-Ratio) update 0.3.1264 (28-Sep-2018)
+
+[Other]
+  - vbRichClient: Newest Version 5.0.74.
+  - Cleanup unused Module Output Memory.
+  - Increased max Photo Size.
+  - Backend UI optimizations.
+  
+</details>
+  
+
+
+<details open>
 <summary> Update 0.3.2726 (03-Feb-2020)</summary>
   
 
@@ -10,6 +33,7 @@
   
 </details>
   
+
 
 <details open>
 <summary> Update 0.3.2705 (05-Dec-2019)</summary>
