@@ -1,10 +1,27 @@
 <details open>
+<summary> Update 0.3.2850 (12-Apr-2020)</summary>
+  
+
+[Modules]
+  - New: xBrio: Experimental Biro effect.
+  - FLOWPaint; FLOWPaint3: Added 'Spiky' option.
+  - PNGout: Now works with "Save Before and After" option.
+
+[Other]
+  - Added "online-Help" button on Form FX selector.
+  - Small changes to Kmeans modules.
+  
+</details>
+  
+
+
+<details open>
 <summary> Update 0.3.2795 (21-Feb-2020)</summary>
   
 
 [Modules]
   - New: FLOWPaint:  Compute ETF and paint along it (Similar to BilaOA)
-  - New: FLOWPaint3: Compute ETF for each of the 3 channels and paint along it (Similar to BilaOA3)
+  - New: FLOWPaint3: Compute ETF for each of the 3 channels and paint along them. (Similar to BilaOA3)
   - New: TinyPlanet: Simple TinyPlanet effect.
   - New: Script11: Experimental VB6-Script processing for 1 inp 1 out channel.
   - New: Script33: Experimental VB6-Script processing for 3 inps 3 outs channels.
