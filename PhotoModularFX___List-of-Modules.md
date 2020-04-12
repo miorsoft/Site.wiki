@@ -1,5 +1,5 @@
-# List of Modules&emsp;v 0.3.2796  
-21/02/2020 21:30:24  
+# List of Modules&emsp;v 0.3.2850  
+12/04/2020 23:15:56  
 
 
 ## Categories
@@ -172,7 +172,9 @@
 | [STIPPLING](#STIPPLING) | Stippling (static) based on Poisson disc distribution. |
 | [STIPPLING2](#STIPPLING2) | Stippling (voronoi based). Very good !. |
 | [VORONOI](#VORONOI) | Experimental Voronoi Tassellation. |
+| [XBIRO](#XBIRO) | Aristic Biro. |
 | [XCHORD](#XCHORD) | 'Chord Effect'. |
+| [XCHORDEX](#XCHORDEX) | WIP (Do Not use) 'Color Chord Effect'. |
 | [XFRACT](#XFRACT) | Do NOT Use WIP!!!. |
 | [XMESH](#XMESH) | Creates a Mesh by selecting the most relevant points and drawing them according to proximity. |
 | [XPAINTER](#XPAINTER) | Painter Effect. |
@@ -1263,11 +1265,14 @@ Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]
 *Compute 'Edge Tangent Flow' (ETF) and 'Paint' along direction.*  
 Similar to BilaOA (Orientation-Aligned Bilateral Filter) .  
   
-&emsp;__Parameters (4):__
+&emsp;__Parameters (5):__
 * Radius&emsp;(Integer)&emsp;Default 6
 * Flow Smooth&emsp;(From 1 to 10)&emsp;Default 4
 * Extra Iterations&emsp;(Integer)&emsp;Default 1
 * Recompute Flow&emsp;(ON/OFF)&emsp;Default ON
+* Algorithm    :&emsp;Default [Default:Smoothed]
+  * Default:Smoothed
+  * ' Spiky '
 
 
 Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
@@ -1278,11 +1283,14 @@ Outputs: **1**&emsp;[out]
 *Compute 'Edge Tangent Flow' (ETF) and 'Paint' along direction.*  
 Similar to BilaOA3 (Orientation-Aligned Bilateral Filter) .  
   
-&emsp;__Parameters (4):__
+&emsp;__Parameters (5):__
 * Radius&emsp;(Integer)&emsp;Default 6
 * Flow Smooth&emsp;(From 1 to 10)&emsp;Default 4
 * Extra Iterations&emsp;(Integer)&emsp;Default 1
 * Recompute Flow&emsp;(ON/OFF)&emsp;Default ON
+* Algorithm    :&emsp;Default [Default:Smoothed]
+  * Default:Smoothed
+  * ' Spiky '
 
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
@@ -2049,6 +2057,15 @@ Here you can see an example of the Effect.
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
 Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
 &nbsp;
+### ![Image261](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/261.jpg)&emsp;XBIRO
+-261-&emsp;&emsp;
+*Aristic Biro.*  
+  
+
+
+Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
+Outputs: **1**&emsp;[Out]  
+&nbsp;
 ### ![Image191](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/191.jpg)&emsp;XCHORD
 -191-&emsp;&emsp;
 *'Chord Effect'.*  
@@ -2081,6 +2098,39 @@ Petros Vrellis Chord Effect   .
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
 Outputs: **1**&emsp;[out]  
+&nbsp;
+### ![Image260](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/260.jpg)&emsp;XCHORDEX
+-260-&emsp;&emsp;
+*WIP (Do Not use) 'Color Chord Effect'.*  
+Color Petros Vrellis Chord Effect   .  
+  
+&emsp;__Parameters (7):__
+* Passes Density&emsp;(From 50 to 150)&emsp;Default 120
+* N of Nails&emsp;(From 180 to 540)&emsp;Default 360
+* Precision     :&emsp;Default [Medium]
+  * Fast
+  * Medium
+  * Exact (Slow)
+* Shape     :&emsp;Default [Circle]
+  * Circle
+  * Ellipse
+  * Rect
+  * (4)Square
+  * 5 Side
+  * 6 Side
+  * 7 Side
+  * 8 Side
+  * 9 Side
+  * 10 Side
+  * 11 Side
+  * 12 Side
+* Contrast&emsp;(From 20 to 180)&emsp;Default 100
+* String Thickness&emsp;(From 10 to 150)&emsp;Default 12
+* Output TXT&emsp;(ON/OFF)&emsp;Default OFF
+
+
+Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
+Outputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]  
 &nbsp;
 ### ![Image237](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/237.jpg)&emsp;XFRACT
 -237-&emsp;&emsp;
@@ -2264,6 +2314,12 @@ Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]
 -215-&emsp;&emsp;
 *Experimental Motion.*  
   
+&emsp;__Parameters (5):__
+* Density  &emsp;(From 4 to 32)&emsp;Default 16
+* FlowSmooth  &emsp;(From 10 to 60)&emsp;Default 20
+* Max Life  &emsp;(From 40 to 160)&emsp;Default 80
+* Spread  &emsp;(From 0 to 20)&emsp;Default 10
+* &emsp;(ON/OFF)&emsp;Default OFF
 
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
@@ -3246,7 +3302,7 @@ Outputs: **1**&emsp;[Y]
 *Standard Deviation.*  
   
 &emsp;__Parameters (5):__
-*     &emsp;(Integer)&emsp;Default 5
+* Radius&emsp;(Integer)&emsp;Default 5
 * Mul Factor   &emsp;(From 10 to 100)&emsp;Default 1
 * Output Invert&emsp;(ON/OFF)&emsp;Default OFF
 * Scaled Radius &emsp;(ON/OFF)&emsp;Default OFF
@@ -3261,7 +3317,7 @@ Outputs: **1**&emsp;[out]
 *Standard Deviation 3.*  
   
 &emsp;__Parameters (3):__
-*     &emsp;(Integer)&emsp;Default 5
+* Radius&emsp;(Integer)&emsp;Default 5
 * Mul Factor   &emsp;(From 10 to 100)&emsp;Default 1
 * Output Invert&emsp;(ON/OFF)&emsp;Default OFF
 
