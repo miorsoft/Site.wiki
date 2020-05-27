@@ -1,5 +1,5 @@
-# List of Modules&emsp;v 0.3.2850  
-12/04/2020 23:15:56  
+# List of Modules&emsp;v 0.3.2981  
+27/05/2020 21:11:35  
 
 
 ## Categories
@@ -146,6 +146,7 @@
 | [LENS](#LENS) | Camera Distorsion. |
 | [MAGNIFIER](#MAGNIFIER) | Magnifier Glass. |
 | [PLASTICWRAP](#PLASTICWRAP) | Plastic Wrap Effect. |
+| [ROTATE](#ROTATE) | Basic Rotate and Zoom. |
 | [SKIN](#SKIN) | Skin tone adjust  (WIP). |
 | [SPHERE](#SPHERE) | From flat picture to sphere (WIP). |
 | [STRAIGHTEN](#STRAIGHTEN) | Auto Straighten ( Rotate along horizon ) WIP... |
@@ -158,6 +159,7 @@
 ## Art
 | Module | Description |
 | --- | --- |
+| [CARTOONIZE](#CARTOONIZE) | Miorsoft CartoonizeMe V2 Effect. |
 | [FRACTALIZE](#FRACTALIZE) | Experimental picture to fractal. |
 | [MOSAIC](#MOSAIC) | WIP. |
 | [NNART](#NNART) | Experimental Neural network reconstruction  (SLOW!). |
@@ -215,6 +217,8 @@
 | [LCONTRAST](#LCONTRAST) | Set Radius. |
 | [VRACE](#VRACE) | Variable Radius Adaptive Contrast Enhancement. |
 | [VRCLAHE](#VRCLAHE) | Variable Radius CLAHE (a sort of Fake HDR) - Very slow, since for each pixel is done a Contrast Limited Histogram Equalization using its pixel neighbour window. |
+| [VRLC](#VRLC) | Variable Radius Local Contrast. |
+| [VRLC3](#VRLC3) | Variable Radius Local Contrast (3 Channels). |
 | [VRLCN](#VRLCN) | Variable Radius Local Contrast Normalization (WIP). |
 
 
@@ -235,6 +239,8 @@
 | [NORMALIZE](#NORMALIZE) | Image Normalization: Change global mean and variance to defined values. |
 | [NORMALIZE3](#NORMALIZE3) | Image Normalization: Change 3Channels global mean and variance to defined values. |
 | [NRMLZDVEC](#NRMLZDVEC) | 'Vector' Normalization. |
+| [SMH](#SMH) | Shadows Midtones and Highlights single channel. |
+| [SMH3](#SMH3) | Shadows Midtones and Highlights RGB. |
 | [TONEMAP](#TONEMAP) | Tone Mapping Single channel (Use ToneMap3 for all RGB channels). |
 | [TONEMAP3](#TONEMAP3) | Tone Mapping (3 channels). |
 | [WHITEBAL](#WHITEBAL) | WhiteBalance using Gray-World assumption. |
@@ -305,9 +311,7 @@
 | --- | --- |
 | [8COLORS](#8COLORS) | Retro 8Colors style. |
 | [BCS](#BCS) | Brightness Contrast Saturation  (RGB). |
-| [BORDERS](#BORDERS) | Darker Borders /  Vignetting. |
 | [CANNYEDGE](#CANNYEDGE) | Canny Edge Detector (WIP). |
-| [CARTMEV2](#CARTMEV2) | perform an Effect similar to LC (but separable) taken from an old program. |
 | [CORNERS](#CORNERS) | SUSAN corners detection. |
 | [DCT-BP](#DCT-BP) | EXPERIMENTAL Discrete Cosine Transform Band Pass. |
 | [DCTEQU](#DCTEQU) | Discrete Cosine Transform Equalizer. |
@@ -373,6 +377,7 @@
 | [TRACE](#TRACE) | Trace WIP - Still developing!. |
 | [USM](#USM) | Unsharp Mask. |
 | [VIBRANCE](#VIBRANCE) | Vibrance. |
+| [VIGNETTE](#VIGNETTE) | Darker Borders /  Vignetting. |
 | [VOPTICALFLOW](#VOPTICALFLOW) | Experimental Video frames optical flow (WIP). |
 | [WATERMAP](#WATERMAP) | Water Height Map , to use as input for HMD (HeightMap Deformer). |
 
@@ -1773,6 +1778,20 @@ Outputs: **3**&emsp;[R ]&emsp;[G ]&emsp;[B ]
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
 Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
 &nbsp;
+### ![Image262](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/262.jpg)&emsp;ROTATE
+-262-&emsp;&emsp;
+*Basic Rotate and Zoom.*  
+  
+&emsp;__Parameters (4):__
+* X Center &emsp;(From -100 to 100)&emsp;Default 0
+* Y Center &emsp;(From -100 to 100)&emsp;Default 0
+* Rotation&emsp;(From -180 to 180)&emsp;Default 45
+* Zoom&emsp;(From 100 to 5000)&emsp;Default 1000
+
+
+Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
+Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
+&nbsp;
 ### ![Image239](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/239.jpg)&emsp;SKIN
 -239-&emsp;&emsp;
 *Skin tone adjust  (WIP).*  
@@ -1865,6 +1884,23 @@ Inputs: **6**&emsp;[R left]&emsp;[G left]&emsp;[B left]&emsp;[R right]&emsp;[G r
 Outputs: **3**&emsp;[red ]&emsp;[green ]&emsp;[blue ]  
 ***
 # ART
+&nbsp;
+### ![Image265](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/265.jpg)&emsp;CARTOONIZE
+-265-&emsp;&emsp;
+*Miorsoft CartoonizeMe V2 Effect.*  
+Effect like Miorsoft CartoonizeMe V2 ( https://miorsoft.github.io/Site/CartoonizeMe/index.html ).  
+  
+&emsp;__Parameters (1):__
+* Iterations     :&emsp;Default [2 Iter]
+  * 1 Iter
+  * 2 Iter
+  * 3 Iter
+  * 4 Iter
+  * 5 Iter
+
+
+Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
+Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
 &nbsp;
 ### ![Image211](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/211.jpg)&emsp;FRACTALIZE
 -211-&emsp;&emsp;
@@ -2485,6 +2521,7 @@ Outputs: **1**&emsp;[out]
 ### ![Image012](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/012.jpg)&emsp;LCONTRAST
 -012-&emsp;&emsp;
 *Set Radius.*  
+Deprecated : Use VRLC instead. .  
   
 &emsp;__Parameters (1):__
 * Radius&emsp;(Integer)&emsp;Default 5
@@ -2522,6 +2559,46 @@ This perform for each pixel a Contrast Limited Histogram Equalization using its 
 
 Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
 Outputs: **1**&emsp;[Out]  
+&nbsp;
+### ![Image022](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/022.jpg)&emsp;VRLC
+-022-&emsp;&emsp;
+*Variable Radius Local Contrast.*  
+Very Good Local Contrast. Can be used for a sorf of FakeHDR.  
+  
+&emsp;__Parameters (7):__
+* Max Radius&emsp;(Integer)&emsp;Default 80
+* Stength&emsp;(From 1 to 400)&emsp;Default 100
+* Hi-Low Boost&emsp;(From 0 to 100)&emsp;Default 0
+* Coarseness&emsp;(From 18 to 100)&emsp;Default 60
+* 0.5 Based&emsp;(From 0 to 100)&emsp;Default 0
+* % R Increment&emsp;(From 101 to 130)&emsp;Default 120
+* Kernel     :&emsp;Default [Flat (Faster)]
+  * Flat (Faster)
+  * Gaussian
+
+
+Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
+Outputs: **1**&emsp;[Out]  
+&nbsp;
+### ![Image266](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/266.jpg)&emsp;VRLC3
+-266-&emsp;&emsp;
+*Variable Radius Local Contrast (3 Channels).*  
+Very Good Local Contrast. Can be used for a sorf of FakeHDR.  
+  
+&emsp;__Parameters (7):__
+* Max Radius&emsp;(Integer)&emsp;Default 80
+* Stength&emsp;(From 1 to 400)&emsp;Default 100
+* Hi-Low Boost&emsp;(From 0 to 100)&emsp;Default 0
+* Coarseness&emsp;(From 18 to 100)&emsp;Default 60
+* 0.5 Based&emsp;(From 0 to 100)&emsp;Default 0
+* % R Increment&emsp;(From 101 to 130)&emsp;Default 120
+* Kernel     :&emsp;Default [Flat (Faster)]
+  * Flat (Faster)
+  * Gaussian
+
+
+Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
+Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
 &nbsp;
 ### ![Image093](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/093.jpg)&emsp;VRLCN
 -093-&emsp;&emsp;
@@ -2713,10 +2790,11 @@ Outputs: **3**&emsp;[out1]&emsp;[out2]&emsp;[out3]
 *'Vector' Normalization.*  
 Make input vector to have a length of 1 (with same direction).  .  
   
-&emsp;__Parameters (1):__
-* Origin :&emsp;Default [Origin 0]
-  * Origin 0
-  * Origin 0.5
+&emsp;__Parameters (2):__
+* Origin :&emsp;Default [Origin 0 0 0]
+  * Origin 0 0 0
+  * Origin 0.5 0.5 0.5
+* Low values Desatur.&emsp;(From 0 to 100)&emsp;Default 0
 
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
@@ -2733,6 +2811,35 @@ This is very similar to the [CHROMA](#CHROMA) module.
 
 
   
+&nbsp;
+### ![Image263](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/263.jpg)&emsp;SMH
+-263-&emsp;&emsp;
+*Shadows Midtones and Highlights single channel.*  
+Single channel Shadows Midtones and Highlights Tweak.  
+  
+&emsp;__Parameters (3):__
+* Shadows &emsp;(From -100 to 100)&emsp;Default 0
+* Midtones &emsp;(From -100 to 100)&emsp;Default 0
+* Highlights&emsp;(From -100 to 100)&emsp;Default 0
+
+
+Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
+Outputs: **1**&emsp;[Out]  
+&nbsp;
+### ![Image264](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/264.jpg)&emsp;SMH3
+-264-&emsp;&emsp;
+*Shadows Midtones and Highlights RGB.*  
+Shadows Midtones and Highlights Tweak.  
+  
+&emsp;__Parameters (4):__
+* Shadows &emsp;(From -100 to 100)&emsp;Default 0
+* Midtones &emsp;(From -100 to 100)&emsp;Default 0
+* Highlights&emsp;(From -100 to 100)&emsp;Default 0
+* Lum. Preserve&emsp;(ON/OFF)&emsp;Default OFF
+
+
+Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
+Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
 &nbsp;
 ### ![Image188](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/188.jpg)&emsp;TONEMAP
 -188-&emsp;&emsp;
@@ -3593,22 +3700,6 @@ Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
 Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
 &nbsp;
-### ![Image034](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/034.jpg)&emsp;BORDERS
--034-&emsp;&emsp;
-*Darker Borders /  Vignetting.*  
-A nice kind of Borders/Vignetting. It can be smoothed and Black/White.  
-  
-&emsp;__Parameters (3):__
-* Inner&emsp;(From 1 to 100)&emsp;Default 60
-* Outer&emsp;(From 1 to 100)&emsp;Default 80
-* Choose type  :&emsp;Default [White]
-  * Black
-  * White
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
 ### ![Image130](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/130.jpg)&emsp;CANNYEDGE
 -130-&emsp;&emsp;
 *Canny Edge Detector (WIP).*  
@@ -3623,20 +3714,6 @@ Standard Canny Edge Detector .
 
 Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
 Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image022](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/022.jpg)&emsp;CARTMEV2
--022-&emsp;&emsp;
-*perform an Effect similar to LC (but separable) taken from an old program.*  
-An effect ported from CartoonizeMe V2.0 (by MiorSoft). Try to see the results.  
-  
-&emsp;__Parameters (3):__
-* Amount&emsp;(From 0 to 500)&emsp;Default 100
-* Extra Iterations &emsp;(Integer)&emsp;Default 0
-* + Bilateral &emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **1**&emsp;[Input]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Output]  
 &nbsp;
 ### ![Image173](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/173.jpg)&emsp;CORNERS
 -173-&emsp;&emsp;
@@ -4630,6 +4707,22 @@ Outputs: **1**&emsp;[Output]
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
 Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
+&nbsp;
+### ![Image034](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/034.jpg)&emsp;VIGNETTE
+-034-&emsp;&emsp;
+*Darker Borders /  Vignetting.*  
+A nice kind of Borders/Vignetting. It can be smoothed and Black/White.  
+  
+&emsp;__Parameters (3):__
+* Inner&emsp;(From 1 to 100)&emsp;Default 60
+* Outer&emsp;(From 1 to 200)&emsp;Default 80
+* Choose type  :&emsp;Default [White]
+  * Black
+  * White
+
+
+Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
+Outputs: **1**&emsp;[Out]  
 &nbsp;
 ### ![Image247](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/247.jpg)&emsp;VOPTICALFLOW
 -247-&emsp;&emsp;
