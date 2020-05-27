@@ -8,7 +8,7 @@
   - NEW: Cartoonize: Miorsoft CartoonizeMe V2 Effect. (Replaced CartV2 Module).
   - NEW: Rotate: Basic Rotate and Zoom.
   - NEW: SMH:  Shadows Midtones and Highlights Tweak.
-  - NEW: SMH3: Shadows Midtones and Highlights Tweak (3 Channel)
+  - NEW: SMH3: Shadows Midtones and Highlights Tweak (3 Channels)
   - NrmlzdVec: Added "Low Values Desaturation" Option
   - Borders: Renamed to Vignette.
 
