@@ -5,8 +5,10 @@
 [Modules]
   - NEW: VRLC : Variable Radius Local Contrast (Replaced LCv2 Module).
   - NEW: VRLC3: Variable Radius Local Contrast (3 Channels).
-  - NEW: Cartoonzie: Miorsoft CartoonizeMe V2 Effect. (Replaced CartV2 Module).
+  - NEW: Cartoonize: Miorsoft CartoonizeMe V2 Effect. (Replaced CartV2 Module).
   - NEW: Rotate: Basic Rotate and Zoom.
+  - NEW: SMH;  Shadows Midtones Highlights Tweak.
+  - NEW: SMH3; Shadows Midtones Highlights Tweak (3 Channel)
   - NrmlzdVec: Added "Low Values Desaturation" Option
   - Borders: Renamed to Vignette.
 
