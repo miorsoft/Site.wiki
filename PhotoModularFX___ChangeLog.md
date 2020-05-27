@@ -15,7 +15,7 @@
 [Other]
   - Added "Lock Image Zoom" to Lock Image size when Zooming UI with CNTRL-MouseWheel.
   - vbRichClient: Newest Version 5.0.76
-  - Minor Improvements on Custom-MgsBox and Auto-Arrange.
+  - Minor Improvements on Custom-MsgBox and Auto-Arrange.
   
 </details>
   
