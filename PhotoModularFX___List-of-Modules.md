@@ -1,5 +1,5 @@
-# List of Modules&emsp;v 0.3.2981  
-27/05/2020 21:11:35  
+# List of Modules&emsp;v 0.3.3000  
+09/07/2020 00:19:03  
 
 
 ## Categories
@@ -68,6 +68,7 @@
 | [MIX2X3](#MIX2X3) | Mix 6 channels 2 by 2 same way as MIX2 (First 3 Inputs as RGB-1 and 2nd 3 Inputs as RGB-2). |
 | [MIX3](#MIX3) | Mix 3 channels. |
 | [MIX3W](#MIX3W) | Mix 3 inputs (1-2-3) by 3 weights (4-5-6). |
+| [MIX4](#MIX4) | . |
 
 
 
@@ -894,6 +895,28 @@ Outputs: **1**&emsp;[Out]
 
 
 Inputs: **6**&emsp;[i 1 ]&emsp;[i 2 ]&emsp;[i 3 ]&emsp;[w 1 ]&emsp;[w 2 ]&emsp;[w 3 ]&emsp;&emsp;&emsp;
+Outputs: **1**&emsp;[Out]  
+&nbsp;
+### ![Image267](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/267.jpg)&emsp;MIX4
+-267-&emsp;&emsp;
+*.*  
+Mix 4 Channels by Weighted sum and several different ways.  
+  
+&emsp;__Parameters (5):__
+* Mix Mode:&emsp;Default [Weighted SUM]
+  * Weighted SUM
+  * SUM
+  * MIN
+  * MAX
+  * Abs Greater
+  * Abs Smaller
+* A&emsp;(From 0 to 100)&emsp;Default 50
+* B&emsp;(From 0 to 100)&emsp;Default 50
+* C&emsp;(From 0 to 100)&emsp;Default 50
+* D&emsp;(From 0 to 100)&emsp;Default 50
+
+
+Inputs: **4**&emsp;[A]&emsp;[B]&emsp;[C]&emsp;[D]&emsp;&emsp;&emsp;
 Outputs: **1**&emsp;[Out]  
 ***
 # RESIZE
@@ -1848,7 +1871,7 @@ Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]
 * Sky Repeat &emsp;(ON/OFF)&emsp;Default OFF
 * Inverse&emsp;(ON/OFF)&emsp;Default OFF
 * Falloff&emsp;(From -200 to 200)&emsp;Default 0
-* Smooth Circle &emsp;(From 0 to 100)&emsp;Default 0
+* Overlap ends&emsp;(From 0 to 100)&emsp;Default 0
 * Antialias &emsp;(ON/OFF)&emsp;Default OFF
 
 
