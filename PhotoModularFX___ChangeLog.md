@@ -3,6 +3,21 @@
   
 
 [Modules]
+  - New: MIX4: Mix 4 channels by wheighted sum and other ways.
+
+[Other]
+  - Copy output image to the Clipboard using CNTRL-W.
+  - Basis setup for "no user manual operations" for update.
+  - vbRichClient: Newest Version 5.0.78
+  
+</details>
+  
+
+<details open>
+<summary> Update 0.3.2980 (27-May-2020)</summary>
+  
+
+[Modules]
   - NEW: VRLC : Variable Radius Local Contrast (Replaced LCv2 Module).
   - NEW: VRLC3: Variable Radius Local Contrast (3 Channels).
   - NEW: Cartoonize: Miorsoft CartoonizeMe V2 Effect. (Replaced CartV2 Module).
