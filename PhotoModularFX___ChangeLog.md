@@ -1,5 +1,23 @@
 <details open>
-<summary> Update 0.3.2980 (27-May-2020)</summary>
+<summary> Update 0.3.3042 (10-Sep-2020)</summary>
+  
+
+[Modules]
+  - FlowPain and FlowPaint3: Added "Kernel Mode" options.
+  - VRLC and VRLC3: Slight performance improvement.
+  - FallOff and FallOff3: Added "0-1 Input clamp" option.
+
+[Other]
+  - (barely noticeable) background image of the app removed.
+  - Minor change on Modules-progess graphic.
+  - Modules error handlers: (temporarily) removed.
+  
+</details>
+  
+
+
+<details open>
+<summary> Update 0.3.3000 (12-Jul-2020)</summary>
   
 
 [Modules]
@@ -12,6 +30,7 @@
   
 </details>
   
+
 
 <details open>
 <summary> Update 0.3.2980 (27-May-2020)</summary>
