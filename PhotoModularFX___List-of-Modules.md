@@ -1,4772 +1,1257 @@
-# List of Modules&emsp;v 0.3.3000  
-09/07/2020 00:19:03  
-
-
-## Categories
-[IO](#IO)&emsp;&emsp;&emsp;
-[ColorSpace](#ColorSpace)&emsp;&emsp;&emsp;
-[Blend](#Blend)&emsp;&emsp;&emsp;
-[Resize](#Resize)&emsp;&emsp;&emsp;
-[Threshold](#Threshold)&emsp;&emsp;&emsp;
-[Blur](#Blur)&emsp;&emsp;&emsp;
-[Misc](#Misc)&emsp;&emsp;&emsp;
-[Art](#Art)&emsp;&emsp;&emsp;
-[Histogram](#Histogram)&emsp;&emsp;&emsp;
-[Contrast](#Contrast)&emsp;&emsp;&emsp;
-[Mapping](#Mapping)&emsp;&emsp;&emsp;
-[Math](#Math)&emsp;&emsp;&emsp;
-[Quantization](#Quantization)&emsp;&emsp;&emsp;
-[Uncategorized](#Uncategorized)&emsp;&emsp;&emsp;
-
-
-## IO
-| Module | Description |
-| --- | --- |
-| [INPUT](#INPUT) | The Loaded Picture. |
-| [INPUT2](#INPUT2) | Secondary support Input picture. |
-| [INPUTA](#INPUTA) | The Loaded Picture with Alpha Channel. |
-| [OUTPUT](#OUTPUT) | The Output (saved as Jpg Picture). If you need Alpha channel use PNGOutA Module. |
-| [PNGOUT](#PNGOUT) | Save as PNG WITHOUT Alpha Channel. |
-| [PNGOUTA](#PNGOUTA) | Save as PNG with Alpha Channel. |
-
-
-
-
-## ColorSpace
-| Module | Description |
-| --- | --- |
-| [CHROMA](#CHROMA) | Chromaticity Space, No Intensity information. (Also called Normalized RGBs). |
-| [CMYK2RGB](#CMYK2RGB) | Convert CMYK (Cyan, Magenta, Yellow, Black) colorspace to RGB. |
-| [HCY2RGB](#HCY2RGB) | Convert HCY (hue-chroma-Luma) colorspace to RGB Color space. |
-| [HSL2RGB](#HSL2RGB) | Convert HSL (Hue, Saturation, Luminance) to RGB colorspace with Standard HSL, quasimondo.com ,  'Darel Rex Finley HSP' algorithm HSV or HCL. |
-| [LAB2RGB](#LAB2RGB) | Convert Lab colorspace to RGB Color space. |
-| [LCH2RGB](#LCH2RGB) | Convert Cie Lch colorspace to RGB Color space. |
-| [RGB2CMYK](#RGB2CMYK) | Convert RGB colorspace to CMYK (Cyan, Magenta, Yellow, Black). |
-| [RGB2HCY](#RGB2HCY) | Convert RGB colorspace to HCY (hue-Chroma-Luma) Color space - For simplicity consider it as  HSL. |
-| [RGB2HSL](#RGB2HSL) | Convert RGB colorspace to HSL (Hue, Saturation, Luminance) with Standard HSL, quasimondo.com , 'Darel Rex Finley HSP' algorithm HSV, or HCL. |
-| [RGB2LAB](#RGB2LAB) | Convert RGB colorspace to Lab Color space. |
-| [RGB2LCH](#RGB2LCH) | Convert RGB colorspace to Cie Lch Color space. |
-| [RGB2XYZ](#RGB2XYZ) | Convert RGB colorspace to XYZ. |
-| [RGB2YUV](#RGB2YUV) | Convert RGB colorspace to Y'UV  Y(Luma)UV (PAL), YCbCr or YIQ (NTSC). |
-| [RGB2YXY](#RGB2YXY) | Convert RGB colorspace to Yxy. |
-| [TECHNICOLOR](#TECHNICOLOR) | Simulate old 2-strip and 3-strip technicolor films. |
-| [XYZ2RGB](#XYZ2RGB) | Convert XYZ colorspace to RGB. |
-| [YUV2RGB](#YUV2RGB) | Convert Y'UV (PAL) , YCbCr or YIQ (NTSC) Colorspace to RGB. |
-| [YXY2RGB](#YXY2RGB) | Convert Yxy colorspace to RGB. |
-
-
-
-
-## Blend
-| Module | Description |
-| --- | --- |
-| [BLEND](#BLEND) | Blend - Mix the first-channel with the 2nd-channel by an amount given by 3th Input. |
-| [BLEND3](#BLEND3) | Blend 3 - Mix the 3-first-channels with the 2nd-3-channels by an amount given by 7th Input. |
-| [CHROMAK](#CHROMAK) | Chromakey Blend (1st 3 inputs: Main Image, Last 3 Input: BackGround Image)  (The replacement is based on RGB-replace Hue). |
-| [MIX2](#MIX2) | Mix 2 channels. |
-| [MIX2W](#MIX2W) | Mix 2 inputs (1-2) by 2 weights (3-4). |
-| [MIX2X3](#MIX2X3) | Mix 6 channels 2 by 2 same way as MIX2 (First 3 Inputs as RGB-1 and 2nd 3 Inputs as RGB-2). |
-| [MIX3](#MIX3) | Mix 3 channels. |
-| [MIX3W](#MIX3W) | Mix 3 inputs (1-2-3) by 3 weights (4-5-6). |
-| [MIX4](#MIX4) | . |
-
-
-
-
-## Resize
-| Module | Description |
-| --- | --- |
-| [CAIR](#CAIR) | Content Aware Image Resize.  Seam Carving algorithm (Experimental). |
-| [CROP](#CROP) | Crop Image (Use Carefully, watch out 2D connections sizes). |
-| [EXTENT](#EXTENT) | Extent Canvas. |
-| [EXTENT3](#EXTENT3) | Enlarge Canvas. |
-| [EXTENT4](#EXTENT4) | Enlarge Canvas. |
-| [SIZE2X](#SIZE2X) | Resize Width and Height by 2X. |
-| [SIZEHALF](#SIZEHALF) | Resize Width and Height by Half. |
-
-
-
-
-## Threshold
-| Module | Description |
-| --- | --- |
-| [LOCALOTSU](#LOCALOTSU) | Experimental Local Nobuyuki Otsu Multi-level Thresholding (Faster with Bigger Radius since Thresholds are interpolated). |
-| [LOCALTHR](#LOCALTHR) | Local Threshold (Imocha Singh). |
-| [OTSU](#OTSU) | Nobuyuki Otsu Multi-level Thresholding. |
-| [SAUVOLA](#SAUVOLA) | Sauvola Thresholding (Global or Local). |
-| [SOFTTHRSH](#SOFTTHRSH) | 'Cut' values between thresholds  ( Soft Thresholding ). |
-| [SOFTTHRSH3](#SOFTTHRSH3) | 'Cut' values between thresholds  ( Soft Thresholding ) (3 Channels). |
-
-
-
-
-## Blur
-| Module | Description |
-| --- | --- |
-| [BILAOA](#BILAOA) | Orientation-Aligned Bilateral Filter. |
-| [BILAOA3](#BILAOA3) | Orientation-Aligned Bilateral Filter  (3 channels). |
-| [BILAOAEX](#BILAOAEX) | Extended Orientation-Aligned Bilateral Filter  (WIP). |
-| [BILATERAL](#BILATERAL) | Edge preserving smoothing filter. |
-| [BLUR](#BLUR) | Gaussian/Box Blur. |
-| [BLUR3](#BLUR3) | 3 Channels Gaussian/Box Blur. |
-| [FASTEPS](#FASTEPS) | Fast Edge preserving Smoothing. IIR (Recursive). |
-| [FASTEPS3](#FASTEPS3) | Fast Edge preserving Smoothing. IIR (Recursive). |
-| [FLOWPAINT](#FLOWPAINT) | Compute 'Edge Tangent Flow' (ETF) and 'Paint' along direction. |
-| [FLOWPAINT3](#FLOWPAINT3) | Compute 'Edge Tangent Flow' (ETF) and 'Paint' along direction. |
-| [KUWAHARA](#KUWAHARA) | Non-linear smoothing filter that preserves edges. |
-| [KUWAHARA3](#KUWAHARA3) | Non-linear smoothing filter that preserves edges (3 channels). |
-| [KUWANISO](#KUWANISO) | Anisotropic Kuwahara (WIP). |
-| [MARCHINGS](#MARCHINGS) | Experimental Marching Squares. |
-| [MEDIAN](#MEDIAN) | Median Filter. |
-| [MEDIAN3](#MEDIAN3) | Median Filter on 3 channels. |
-| [MTBLUR](#MTBLUR) | Motion BLUR (1 channel). |
-| [MTBLUR3](#MTBLUR3) | Motion BLUR 3 channels. |
-| [PAINT](#PAINT) | Set first 2  Input as Outputs of FLOW, and 3th as Source to 'paint' to. |
-| [SHAPEBLUR](#SHAPEBLUR) | Blur using shapes like Circle Square Hexagon ecc. |
-| [SHAPEBLUR3](#SHAPEBLUR3) | Blur using shapes like Circle Square Hexagon ecc on 3 channels. |
-| [SNN](#SNN) | Symmetric Nearest Neighbour (Edge Preserving Smoothing). |
-| [SNN3](#SNN3) | RGB Symmetric Nearest Neighbour (Edge Preserving Smoothing). |
-| [SPINBLUR](#SPINBLUR) | Spin Blur. |
-| [SPINBLUR3](#SPINBLUR3) | Spin Blur (3 channels). |
-| [THRBLUR](#THRBLUR) | Threshold Gaussian Blur. |
-| [THRBLUR3](#THRBLUR3) | Threshold Gaussian Blur, 3 channels. |
-| [TILTSHIFT](#TILTSHIFT) | Fake Miniature - ToyEffect - Good with 'Panoramas' Pictures. |
-| [VMOTIONBLUR](#VMOTIONBLUR) | Video Motion blur. Use only with videos frames. |
-| [ZMBLUR](#ZMBLUR) | ZOOM BLUR (1 channel). |
-| [ZMBLUR3](#ZMBLUR3) | ZOOM BLUR 3 channels. |
-
-
-
-
-## Misc
-| Module | Description |
-| --- | --- |
-| [DRAWTEXT](#DRAWTEXT) | Basic Text Drawer. |
-| [FLOW](#FLOW) | Calc Gradient Flow - Outputs 1-Magnitude, 2-Angle (Range 0-1). |
-| [HUE-HARM](#HUE-HARM) | HUE Harmonizer (Input 1 = HUE, Input 2 = Saturation). |
-| [LENS](#LENS) | Camera Distorsion. |
-| [MAGNIFIER](#MAGNIFIER) | Magnifier Glass. |
-| [PLASTICWRAP](#PLASTICWRAP) | Plastic Wrap Effect. |
-| [ROTATE](#ROTATE) | Basic Rotate and Zoom. |
-| [SKIN](#SKIN) | Skin tone adjust  (WIP). |
-| [SPHERE](#SPHERE) | From flat picture to sphere (WIP). |
-| [STRAIGHTEN](#STRAIGHTEN) | Auto Straighten ( Rotate along horizon ) WIP... |
-| [TINYPLANET](#TINYPLANET) | Tiny Planet effect. |
-| [VSPLIT](#VSPLIT) | Split Before and after (Useful for Videos). |
-
-
-
-
-## Art
-| Module | Description |
-| --- | --- |
-| [CARTOONIZE](#CARTOONIZE) | Miorsoft CartoonizeMe V2 Effect. |
-| [FRACTALIZE](#FRACTALIZE) | Experimental picture to fractal. |
-| [MOSAIC](#MOSAIC) | WIP. |
-| [NNART](#NNART) | Experimental Neural network reconstruction  (SLOW!). |
-| [OILPAINT](#OILPAINT) | Oil Painting classic effect. |
-| [OILPAINT3](#OILPAINT3) | Oil Painting classic effect (3Channels). |
-| [PENCIL](#PENCIL) | Pencil Drawing    (Still Developing). |
-| [PHOTOMOSAIC](#PHOTOMOSAIC) | WIP DO NOT USE !!!! Tile Photo Mosaic Artwork   (WIP). |
-| [PIXELATE](#PIXELATE) | Pixelate. |
-| [PUZZLE](#PUZZLE) | Jigsaw Puzzle. |
-| [Q-BERTIFY](#Q-BERTIFY) | Q-Bert effect. |
-| [STIPPLE2](#STIPPLE2) | Stipple effect. WIP. To use only with video frames. |
-| [STIPPLING](#STIPPLING) | Stippling (static) based on Poisson disc distribution. |
-| [STIPPLING2](#STIPPLING2) | Stippling (voronoi based). Very good !. |
-| [VORONOI](#VORONOI) | Experimental Voronoi Tassellation. |
-| [XBIRO](#XBIRO) | Aristic Biro. |
-| [XCHORD](#XCHORD) | 'Chord Effect'. |
-| [XCHORDEX](#XCHORDEX) | WIP (Do Not use) 'Color Chord Effect'. |
-| [XFRACT](#XFRACT) | Do NOT Use WIP!!!. |
-| [XMESH](#XMESH) | Creates a Mesh by selecting the most relevant points and drawing them according to proximity. |
-| [XPAINTER](#XPAINTER) | Painter Effect. |
-| [XPAINTER2](#XPAINTER2) | Painter Effect (2nd). |
-| [XPENCIL](#XPENCIL) | Experimental Pencil. |
-| [XPENCIL2](#XPENCIL2) | Artistic Pencil effect. |
-| [XPOIS](#XPOIS) | Experimental Pois Art. |
-| [XSCRIBBLE](#XSCRIBBLE) | 'Messy curves draw effect'. |
-| [XSKETCH](#XSKETCH) | Sketch style Abstraction on RGB channels. |
-| [XSTROKES](#XSTROKES) | Experimental Art-Draw Strokes. |
-| [ZDEFORM](#ZDEFORM) | Experimental deformation. |
-| [ZMOTION](#ZMOTION) | Experimental Motion. |
-
-
-
-
-## Histogram
-| Module | Description |
-| --- | --- |
-| [HISTOEQU](#HISTOEQU) | HISTOGRAM Equalization. (CLHE - Contrast Limited Histogram Equalization). |
-| [HISTOMATCH](#HISTOMATCH) | Histogram Matching - Change Input1 to match Input2 Histogram. |
-| [LOCALHE](#LOCALHE) | Local Histogram Equalization   (CLAHE - Contrast Limited Adaptive Histogram Equalization). |
-| [LOCALHE3](#LOCALHE3) | 3 channels Local Histogram Equalization   (CLAHE - Contrast Limited Adaptive Histogram Equalization). |
-| [LOCALHEII](#LOCALHEII) | Local Histogram Equalization[2]   (CLAHE - Contrast Limited Adaptive Histogram Equalization) for each pixel. |
-| [STRETCH](#STRETCH) | Histogram Contrast Stretch. |
-| [STRETCH3](#STRETCH3) | Histogram Contrast Stretch (3 channels). |
-
-
-
-
-## Contrast
-| Module | Description |
-| --- | --- |
-| [ACE](#ACE) | Adaptive Contrast Enhancement. |
-| [ADVLC](#ADVLC) | Advanced Local Contrast (Still developing.. ). |
-| [COLORCONTRAST](#COLORCONTRAST) | Color Contrast:   Make Lighter choosen hue and darker complementary hue (inspired by Luminar). |
-| [LCN](#LCN) | (Local) Contrast Normalization  - Set Radius to 0 to do a Global Contrast Normalization. |
-| [LCONTRAST](#LCONTRAST) | Set Radius. |
-| [VRACE](#VRACE) | Variable Radius Adaptive Contrast Enhancement. |
-| [VRCLAHE](#VRCLAHE) | Variable Radius CLAHE (a sort of Fake HDR) - Very slow, since for each pixel is done a Contrast Limited Histogram Equalization using its pixel neighbour window. |
-| [VRLC](#VRLC) | Variable Radius Local Contrast. |
-| [VRLC3](#VRLC3) | Variable Radius Local Contrast (3 Channels). |
-| [VRLCN](#VRLCN) | Variable Radius Local Contrast Normalization (WIP). |
-
-
-
-
-## Mapping
-| Module | Description |
-| --- | --- |
-| [CUBICBEZIER](#CUBICBEZIER) | CubicBezier through 2 given points. |
-| [CURVE](#CURVE) | Simple 5Points Spline Curve transformation (X at every 1/4). |
-| [CURVE9](#CURVE9) | Simple 9Points Spline Curve transformation (X at every 1/8). |
-| [GAMMA](#GAMMA) | Forward / Inverse Gamma Correction. |
-| [GAMMA3](#GAMMA3) | RGB Forward / Inverse Gamma Correction. |
-| [LOCALMAP](#LOCALMAP) | Local Map range using Input Min and Max range values mapped to New Min and New Max Values.   [0 - 100] = NORMALIZE     (Output not Clamped). |
-| [LOCALNORM](#LOCALNORM) | Change Local mean and variance to defined values. |
-| [MAP](#MAP) | Map range using Input Min-Max range values mapped to New Min and New Max Values.   [0 - 100] = NORMALIZE   (Output not Clamped). |
-| [MAP3](#MAP3) | Map range using Input Min and Max range values mapped to New Min and New Max Values.    [0 - 100] = NORMALIZE    (Output not Clamped). |
-| [NORMALIZE](#NORMALIZE) | Image Normalization: Change global mean and variance to defined values. |
-| [NORMALIZE3](#NORMALIZE3) | Image Normalization: Change 3Channels global mean and variance to defined values. |
-| [NRMLZDVEC](#NRMLZDVEC) | 'Vector' Normalization. |
-| [SMH](#SMH) | Shadows Midtones and Highlights single channel. |
-| [SMH3](#SMH3) | Shadows Midtones and Highlights RGB. |
-| [TONEMAP](#TONEMAP) | Tone Mapping Single channel (Use ToneMap3 for all RGB channels). |
-| [TONEMAP3](#TONEMAP3) | Tone Mapping (3 channels). |
-| [WHITEBAL](#WHITEBAL) | WhiteBalance using Gray-World assumption. |
-
-
-
-
-## Math
-| Module | Description |
-| --- | --- |
-| [ABS](#ABS) | Absoulte Values. |
-| [ABS3](#ABS3) | Absoulte Values (3 channels). |
-| [ADD](#ADD) | Add a constant Value to Input. |
-| [ADD3](#ADD3) | Add/Sub RGB Values  (it can be used even with other channels types). |
-| [CLAMP](#CLAMP) | Clamp between 2 values. |
-| [CLAMP01](#CLAMP01) | Clamp channel values between 0 and 1 - The Outputs of some modules can be outside of 0-1 range. |
-| [CLAMP3](#CLAMP3) | Clamp between 2 values (3 Channels). |
-| [COLORMATRIX](#COLORMATRIX) | Color Matrix. |
-| [DCT](#DCT) | Pure Discrete Cosine Transform. |
-| [EXP-LOG](#EXP-LOG) | Perform Exp() or Log() function. More precisely: EXP=(Exp(X)-1)/(Exp(1)-1), LOG=Log(X*(Exp(1)-1)+1). |
-| [FALLOFF](#FALLOFF) | Similar to Power but with a nicer curve.  Can have S shape like PowerEX and Gain. (to be used as Contrast). |
-| [FALLOFF3](#FALLOFF3) | Similar to Power but with a nicer curve.  Can have S shape like PowerEX and Gain. (to be used as Contrast). |
-| [FORMULA](#FORMULA) | Formula - Custom Formula ... |
-| [FORMULA2](#FORMULA2) | Formula2 - 2 inputs Custom Formula ... |
-| [FORMULA3](#FORMULA3) | Formula3 - 3 inputs Custom Formula ... |
-| [FORMURGB](#FORMURGB) | FormulaRGB - 3 inputs 3 Outputs Custom Formulas. |
-| [GAIN](#GAIN) | Inigo Quilez Gain. |
-| [GAIN3](#GAIN3) | Inigo Quilez Gain (3 Channels). |
-| [IDCT](#IDCT) | Pure Inverse Discrete Cosine Transform. |
-| [INVERT](#INVERT) | Invert a channel: Output = 1 - Input. |
-| [INVERT3](#INVERT3) | Invert 3 channels: Output = 1 - Input. |
-| [LOCALGAIN](#LOCALGAIN) | Local (Inigo Quilez) Gain. |
-| [LOCALGAIN3](#LOCALGAIN3) | Local (Inigo Quilez) Gain   (3 Channels). |
-| [MEAN](#MEAN) | Arithmetic Harmonic Contraharmonic and Geometric mean. |
-| [MEAN3](#MEAN3) | Arithmetic Harmonic Contraharmonic and Geometric mean. |
-| [MUL](#MUL) | multiply by a Value (base 0.5 means an X shift by -0.5). |
-| [MUL3](#MUL3) | multiply 3 channels by a Value (base 0.5 means an X shift by -0.5). |
-| [POW](#POW) | Standard Power. |
-| [POW3](#POW3) | Standard Power on 3 Channels. |
-| [POWEX](#POWEX) | high values decrease contrast, Low Values Increase Contrast - Special Kind of Power function (see PDF). |
-| [POWEX3](#POWEX3) | high values decrease contrast, Low Values Increase Contrast - Special Kind of Power function (see PDF). |
-| [SCRIPT11](#SCRIPT11) | Custom VB6 Script (1 Channel). |
-| [SCRIPT33](#SCRIPT33) | Custom VB6 Script (3 Channel). |
-| [SMOOTHMM](#SMOOTHMM) | Smooth Min/Max. |
-| [SMOOTHSTP](#SMOOTHSTP) | Smooth Step (Threshold). |
-| [STDDEV](#STDDEV) | Standard Deviation. |
-| [STDDEV3](#STDDEV3) | Standard Deviation 3. |
-| [VALUE](#VALUE) | A constant Value (No input, only 1 output). |
-| [VALUE3](#VALUE3) | 3 constant Values (No input, only 3 outputs). |
-
-
-
-
-## Quantization
-| Module | Description |
-| --- | --- |
-| [K-MEAN1D](#K-MEAN1D) | Set N of Clusters. |
-| [K-MEAN2D](#K-MEAN2D) | Set N of Clusters. |
-| [K-MEAN3D](#K-MEAN3D) | Set N of Clusters. |
-| [QUANTGNG3](#QUANTGNG3) | Growning Neural Gas Quantization. |
-| [QUANTIZE](#QUANTIZE) | Simple quantization. |
-
-
-
-
-## Uncategorized
-| Module | Description |
-| --- | --- |
-| [8COLORS](#8COLORS) | Retro 8Colors style. |
-| [BCS](#BCS) | Brightness Contrast Saturation  (RGB). |
-| [CANNYEDGE](#CANNYEDGE) | Canny Edge Detector (WIP). |
-| [CORNERS](#CORNERS) | SUSAN corners detection. |
-| [DCT-BP](#DCT-BP) | EXPERIMENTAL Discrete Cosine Transform Band Pass. |
-| [DCTEQU](#DCTEQU) | Discrete Cosine Transform Equalizer. |
-| [DCTFX](#DCTFX) | EXPERIMENTAL Discrete Cosine Transform FX. |
-| [DIFFUSION](#DIFFUSION) | Iso/Anisotropic Diffusion. |
-| [DISPARITY](#DISPARITY) | Disparity Map WIP. |
-| [DISTORTION](#DISTORTION) | DISTORT, a set of spatial Deform algorithm (Rotate Too). |
-| [DITHERING](#DITHERING) | Error Diffusion Dithering. |
-| [DOG](#DOG) | Difference of Gaussians  (R2=R*2). |
-| [DOGBYF](#DOGBYF) | Flow based DoG (Difference of Gaussians). |
-| [DROSTE](#DROSTE) | WIP! Effect of a picture recursively appearing within itself, in a place where a similar picture would realistically be expected to appear. |
-| [EDGES](#EDGES) | Edges detector (Sobel Magnitude). |
-| [EXPER1](#EXPER1) | DO NOT USE!!! WIP. |
-| [FAKEHDR](#FAKEHDR) | HDR tone Mapping. VERY SLOW. Deprecated. Instead use 'tonemap' module. |
-| [FAKEHDR2](#FAKEHDR2) | Fake HDR2 Experimental  DEPRECATED:  use 'tonemap' module instread. |
-| [FAKEHDR3](#FAKEHDR3) | Fake Hdr Durand (Known as ToneMap Durand)  DEPRECATED:  use 'tonemap' module instread. |
-| [FFTTEST](#FFTTEST) | EXPERIMENTAL fft Not Ready!. |
-| [FLIP](#FLIP) | Horizontal Vertical & Both Flip/Mirror. |
-| [FLIP3](#FLIP3) | Horizontal Vertical & Both Flip/Mirror. |
-| [FLOW2](#FLOW2) | Calc Gradient Flow - Outputs 1-Magnitude, 2-Angle (Range 0-1). |
-| [FLOWEX](#FLOWEX) | EXPERIMENTAL DO NOT USE ! Extended FLOW. |
-| [GLASS](#GLASS) | Glass effect (1 Channel). |
-| [GLASS3](#GLASS3) | Glass effect (3 Channels). |
-| [GLOW](#GLOW) | Glow Effect [Look projects 'Glow Constructed...' ] (also colled specular Bloom). |
-| [HALFTONE](#HALFTONE) | Halftone. |
-| [HATCHING](#HATCHING) | Hatching-Stipple  - Still developing. |
-| [HAZE](#HAZE) | Create Haze. |
-| [HEATMAP](#HEATMAP) | Garyscale to HeatMap. |
-| [HMAPD](#HMAPD) | Height Map Deform. Deform by Heightmap (4th input as heightmap). |
-| [LCD-DISP](#LCD-DISP) | LCD Display Effect. |
-| [MORPHO](#MORPHO) | Morphology. |
-| [NOISE](#NOISE) | NOISE - Fractional Brownian Motion. |
-| [NOISE2](#NOISE2) | Noise 2nd -  Generate Noise tweaking 3 layers parameter. |
-| [NOISER](#NOISER) | Spatial Deform by Noise (Fractional Brownian Motion). |
-| [OFFSET](#OFFSET) | Horizontal Vertical Offset. |
-| [OFFSET3](#OFFSET3) | Horizontal vertical Offset. |
-| [PALETTIZE](#PALETTIZE) | Single channel to RGB Palette using Cos functions. |
-| [PYRAMIDD](#PYRAMIDD) | Pyramid Based Level-Details Enhancement / Reduction. |
-| [PYRAMRGB](#PYRAMRGB) | Pyramid Based Level-Details Enhancement / Reduction. |
-| [RAMP](#RAMP) | Gradient Ramp. |
-| [RENDER](#RENDER) | Draw 2nd channel (Foreground) to the 1st Input (Background) at a given position and size. |
-| [RENDER3](#RENDER3) | Draw 2nd triplet of inputs (Foreground) to the 1st triplet (Background) at a given position and size. |
-| [RENDER3EX](#RENDER3EX) | Draw 2nd triplet of inputs (Foreground) to the 1st triplet (Background) at given 4 CORNERS position. |
-| [RENDEREX](#RENDEREX) | Draw 2nd channel (Foreground) to the 1st Input (Background) at given 4 CORNERS position. |
-| [RGBSCREEN](#RGBSCREEN) | RGB screen effect NOT Ready|. |
-| [SATURATION](#SATURATION) | Adjust a color saturation separately in each color (R G B). |
-| [SCRATCHES](#SCRATCHES) | Scratches. to Simulate old film. |
-| [SEPIA](#SEPIA) | Sepia - Vintage. |
-| [SEPIAGRAY](#SEPIAGRAY) | Sepia - Vintage Starting from GrayScale Image. |
-| [SHIFT](#SHIFT) | 'Shift' left/right - Very useful to HUE shift. |
-| [SHOCK](#SHOCK) | Shock filter ...  Still Developing. |
-| [SKELETON](#SKELETON) | 'Skeletonize'. |
-| [SOLARIZE](#SOLARIZE) | Classic Solarize effect (1 channel). |
-| [SOLARIZE3](#SOLARIZE3) | Classic Solarize effect (3 channels). |
-| [SORTING](#SORTING) | Pixel Sorting. |
-| [SPLIT](#SPLIT) | Vertical/Horizontal Half Split (Useful for Stereo Images). |
-| [SPLIT3](#SPLIT3) | Vertical/Horizontal Half Split (Useful for Stereo Images). |
-| [STEREO](#STEREO) | Stereo Anaglyph. |
-| [STIPPLE](#STIPPLE) | Stipple effect. Most for Videos. For static Stippling use 'Stippling' module. |
-| [TEMPER](#TEMPER) | Temperature and tint. |
-| [THINNING](#THINNING) | Zhang Suen Thinning (Usually it't better to apply Otsu thresholding before) [Similar to Skeleton-Module]. |
-| [TILEFY](#TILEFY) | Create a texture repetition  DO NOT USE !!! (WRONG). |
-| [TRACE](#TRACE) | Trace WIP - Still developing!. |
-| [USM](#USM) | Unsharp Mask. |
-| [VIBRANCE](#VIBRANCE) | Vibrance. |
-| [VIGNETTE](#VIGNETTE) | Darker Borders /  Vignetting. |
-| [VOPTICALFLOW](#VOPTICALFLOW) | Experimental Video frames optical flow (WIP). |
-| [WATERMAP](#WATERMAP) | Water Height Map , to use as input for HMD (HeightMap Deformer). |
-
-
-***
-# IO
-&nbsp;
-### ![Image000](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/000.jpg)&emsp;INPUT
--000-&emsp;&emsp;
-*The Loaded Picture.*  
-This is the Input Picture resized by current resize settings.  
+<details open>
+<summary> Update 0.3.3042 (10-Sep-2020)</summary>
   
 
+[Modules]
+  - FlowPain and FlowPaint3: Added "Kernel Mode" options.
+  - VRLC and VRLC3: Slight performance improvement.
+  - FallOff and FallOff3: Added "0-1 Input clamp" option.
 
-Inputs: **0**&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[red ]&emsp;[green ]&emsp;[blue ]  
-
-
-This is the main image.  
-It is resized according to the "resize by" option.  
-The outputs represent the RGB color values in the range from 0 to 1 in floating point notation (not from 0 to 255)  
-You can think of each connection (and applies to all modules) as a 2D surface. Where the X and Y coordinates identify the pixel coordinates and the height at that position rapresent the quantity of the current channel.  
-If you need to use the Alpha Channel instead of this module you can use [INPUTA](#INPUTA) , that is the sampe plus the Alpha channel.  
-
+[Other]
+  - (barely noticeable) background image of the app removed.
+  - Minor change on Modules-progess graphic.
+  - Modules error handlers: (temporarily) removed.
   
-&nbsp;
-### ![Image060](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/060.jpg)&emsp;INPUT2
--060-&emsp;&emsp;
-*Secondary support Input picture.*  
-With this you can mix and include any ''secondary'' picture you want in image manipulation.
-It will be resized to Main input picture size.  
-  
-&emsp;__Parameters (1):__
-* File Path&emsp;Default 0
-
-
-Inputs: **0**&emsp;&emsp;&emsp;
-Outputs: **4**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;[Alpha]  
-&nbsp;
-### ![Image182](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/182.jpg)&emsp;INPUTA
--182-&emsp;&emsp;
-*The Loaded Picture with Alpha Channel.*  
-This is the Input Picture resized by current resize settings.  
-  
-
-
-Inputs: **0**&emsp;&emsp;&emsp;
-Outputs: **4**&emsp;[red ]&emsp;[green ]&emsp;[blue ]&emsp;[Alpha ]  
-&nbsp;
-### ![Image001](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/001.jpg)&emsp;OUTPUT
--001-&emsp;&emsp;
-*The Output (saved as Jpg Picture). If you need Alpha channel use PNGOutA Module.*  
-This is the Output Picture result that will be saved in OUT folder in Jpg format.  If Alpha channel is needed instead of this Module use PNGOutA Module.  
-  
-
-
-Inputs: **3**&emsp;[red ]&emsp;[green ]&emsp;[blue ]&emsp;&emsp;&emsp;
-Outputs: **0**  
-&nbsp;
-### ![Image251](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/251.jpg)&emsp;PNGOUT
--251-&emsp;&emsp;
-*Save as PNG WITHOUT Alpha Channel.*  
-This is the Output Picture result that will be saved in OUT folder in PNG format.  
-  
-
-
-Inputs: **3**&emsp;[red ]&emsp;[green ]&emsp;[blue ]&emsp;&emsp;&emsp;
-Outputs: **0**  
-&nbsp;
-### ![Image115](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/115.jpg)&emsp;PNGOUTA
--115-&emsp;&emsp;
-*Save as PNG with Alpha Channel.*  
-This is the Output Picture result that will be saved in OUT folder in PNG format.  
-  
-
-
-Inputs: **4**&emsp;[red ]&emsp;[green ]&emsp;[blue ]&emsp;[Alpha ]&emsp;&emsp;&emsp;
-Outputs: **0**  
-***
-# COLORSPACE
-&nbsp;
-### ![Image161](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/161.jpg)&emsp;CHROMA
--161-&emsp;&emsp;
-*Chromaticity Space, No Intensity information. (Also called Normalized RGBs).*  
-  
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[cR]&emsp;[cG]&emsp;[cB]  
-
-
-
-![](https://latex.codecogs.com/png.latex?\large%20length={r+g+b}} )  
-![](https://latex.codecogs.com/png.latex?\large%20r'=\frac{r}{length}=\frac{r}{r+g+b} ) 
-
-This is very similar to the [NRMLZDVEC](#NRMLZDVEC) module. That sometimes is better
-  
-&nbsp;
-### ![Image170](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/170.jpg)&emsp;CMYK2RGB
--170-&emsp;&emsp;
-*Convert CMYK (Cyan, Magenta, Yellow, Black) colorspace to RGB.*  
-  
-
-
-Inputs: **4**&emsp;[Cyan]&emsp;[Magenta]&emsp;[Yellow]&emsp;[Black]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]  
-&nbsp;
-### ![Image026](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/026.jpg)&emsp;HCY2RGB
--026-&emsp;&emsp;
-*Convert HCY (hue-chroma-Luma) colorspace to RGB Color space.*  
-The HCY colorspace is similar to HSL. http://www.chilliant.com/rgb2hsv.html    http://chilliant.blogspot.it/2012/08/rgbhcy-in-hlsl.html.  
-  
-
-
-Inputs: **3**&emsp;[Hue]&emsp;[Chroma/Saturation]&emsp;[Y Luma]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]  
-&nbsp;
-### ![Image066](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/066.jpg)&emsp;HSL2RGB
--066-&emsp;&emsp;
-*Convert HSL (Hue, Saturation, Luminance) to RGB colorspace with Standard HSL, quasimondo.com ,  'Darel Rex Finley HSP' algorithm HSV or HCL.*  
-  
-&emsp;__Parameters (1):__
-* Algorithm    :&emsp;Default [Standard(HSL)]
-  * Quasimondo
-  * Standard(HSL)
-  * HSP
-  * HSV
-  * HCL
-
-
-Inputs: **3**&emsp;[Hue]&emsp;[Saturation]&emsp;[Luma]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]  
-&nbsp;
-### ![Image003](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/003.jpg)&emsp;LAB2RGB
--003-&emsp;&emsp;
-*Convert Lab colorspace to RGB Color space.*  
-This apply to standard (CIE)Lab colorspace the RGB Colorspace conversion.  
-  
-
-
-Inputs: **3**&emsp;[L]&emsp;[a]&emsp;[b]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[red ]&emsp;[green ]&emsp;[blue ]  
-&nbsp;
-### ![Image222](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/222.jpg)&emsp;LCH2RGB
--222-&emsp;&emsp;
-*Convert Cie Lch colorspace to RGB Color space.*  
-  
-
-
-Inputs: **3**&emsp;[L ]&emsp;[c ]&emsp;[H ]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[red ]&emsp;[green ]&emsp;[blue ]  
-&nbsp;
-### ![Image169](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/169.jpg)&emsp;RGB2CMYK
--169-&emsp;&emsp;
-*Convert RGB colorspace to CMYK (Cyan, Magenta, Yellow, Black).*  
-  
-
-
-Inputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]&emsp;&emsp;&emsp;
-Outputs: **4**&emsp;[Cyan]&emsp;[Magenta]&emsp;[Yellow]&emsp;[Black]  
-&nbsp;
-### ![Image025](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/025.jpg)&emsp;RGB2HCY
--025-&emsp;&emsp;
-*Convert RGB colorspace to HCY (hue-Chroma-Luma) Color space - For simplicity consider it as  HSL.*  
-The HCY colorspace is similar to HSL. http://www.chilliant.com/rgb2hsv.html    http://chilliant.blogspot.it/2012/08/rgbhcy-in-hlsl.html.  
-  
-
-
-Inputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[Hue]&emsp;[Chroma/Saturation]&emsp;[Y Luma]  
-&nbsp;
-### ![Image065](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/065.jpg)&emsp;RGB2HSL
--065-&emsp;&emsp;
-*Convert RGB colorspace to HSL (Hue, Saturation, Luminance) with Standard HSL, quasimondo.com , 'Darel Rex Finley HSP' algorithm HSV, or HCL.*  
-  
-&emsp;__Parameters (1):__
-* Algorithm    :&emsp;Default [Standard(HSL)]
-  * Quasimondo
-  * Standard(HSL)
-  * HSP
-  * HSV
-  * HCL
-
-
-Inputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[Hue]&emsp;[Saturation]&emsp;[luminance]  
-&nbsp;
-### ![Image002](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/002.jpg)&emsp;RGB2LAB
--002-&emsp;&emsp;
-*Convert RGB colorspace to Lab Color space.*  
-This apply to RGB colorspace the standard CieLab Colorspace conversion.  
-  
-
-
-Inputs: **3**&emsp;[red ]&emsp;[green ]&emsp;[blue ]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[L ]&emsp;[a ]&emsp;[b ]  
-&nbsp;
-### ![Image221](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/221.jpg)&emsp;RGB2LCH
--221-&emsp;&emsp;
-*Convert RGB colorspace to Cie Lch Color space.*  
-  
-
-
-Inputs: **3**&emsp;[red ]&emsp;[green ]&emsp;[blue ]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[L ]&emsp;[c ]&emsp;[H ]  
-&nbsp;
-### ![Image090](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/090.jpg)&emsp;RGB2XYZ
--090-&emsp;&emsp;
-*Convert RGB colorspace to XYZ.*  
-  
-
-
-Inputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[X]&emsp;[Y]&emsp;[Z]  
-&nbsp;
-### ![Image094](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/094.jpg)&emsp;RGB2YUV
--094-&emsp;&emsp;
-*Convert RGB colorspace to Y'UV  Y(Luma)UV (PAL), YCbCr or YIQ (NTSC).*  
-Convert RGB to YCbCr,  YUV and YIQ colorspaces. 
-YCbCr - Very similar to YUV. See Wikipedia.
-YUV - Is the PAL/European Standard for color television broadcasting. See Wikipedia.
-YIQ - Is the NTSC Standard for color television broadcasting. I -> Blu/Red. Q -> Green/Magenta.  
-  
-&emsp;__Parameters (1):__
-* ColorSpace     :&emsp;Default [YUV]
-  * YCbCr
-  * YUV
-  * YIQ
-
-
-Inputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[Y,Y,Y]&emsp;[Cb,U,I]&emsp;[Cr,V,Q]  
-&nbsp;
-### ![Image152](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/152.jpg)&emsp;RGB2YXY
--152-&emsp;&emsp;
-*Convert RGB colorspace to Yxy.*  
-  
-&emsp;__Parameters (1):__
-* ColorSpace     :&emsp;Default [Yxy]
-  * Yxy
-  * Yu'v'
-
-
-Inputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[Y]&emsp;[X,u]&emsp;[Y,v]  
-&nbsp;
-### ![Image204](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/204.jpg)&emsp;TECHNICOLOR
--204-&emsp;&emsp;
-*Simulate old 2-strip and 3-strip technicolor films.*  
-  
-&emsp;__Parameters (1):__
-* Select Strip      :&emsp;Default [2-Strip]
-  * 2-Strip
-  * 3-Strip
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image091](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/091.jpg)&emsp;XYZ2RGB
--091-&emsp;&emsp;
-*Convert XYZ colorspace to RGB.*  
-  
-
-
-Inputs: **3**&emsp;[X]&emsp;[Y]&emsp;[Z]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]  
-&nbsp;
-### ![Image095](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/095.jpg)&emsp;YUV2RGB
--095-&emsp;&emsp;
-*Convert Y'UV (PAL) , YCbCr or YIQ (NTSC) Colorspace to RGB.*  
-Convert RGB to YCbCr,  YUV and YIQ colorspaces. 
-YCbCr - Very similar to YUV. See Wikipedia.
-YUV - Is the PAL/European Standard for color television broadcasting. See Wikipedia.
-YIQ - Is the NTSC Standard for color television broadcasting. I -> Blu/Red. Q -> Green/Magenta.  
-  
-&emsp;__Parameters (1):__
-* ColorSpace     :&emsp;Default [YUV]
-  * YCbCr
-  * YUV
-  * YIQ
-
-
-Inputs: **3**&emsp;[Y,Y,Y]&emsp;[Cb,U,I]&emsp;[Cr,V,Q]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]  
-&nbsp;
-### ![Image153](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/153.jpg)&emsp;YXY2RGB
--153-&emsp;&emsp;
-*Convert Yxy colorspace to RGB.*  
-  
-&emsp;__Parameters (1):__
-* ColorSpace     :&emsp;Default [Yxy]
-  * Yxy
-  * Yu'v'
-
-
-Inputs: **3**&emsp;[Y]&emsp;[X,u]&emsp;[Y,v]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]  
-***
-# BLEND
-&nbsp;
-### ![Image127](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/127.jpg)&emsp;BLEND
--127-&emsp;&emsp;
-*Blend - Mix the first-channel with the 2nd-channel by an amount given by 3th Input.*  
-Blend 2 Values using a 3th input-parameter.  Inputs: A,B,C . Output = A*(1-C)+B*C.  
-  
-&emsp;__Parameters (1):__
-* Power(0 or 100=Linear)&emsp;(Integer)&emsp;Default 100
-
-
-Inputs: **3**&emsp;[In 1]&emsp;[In 2]&emsp;[BLEND]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image128](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/128.jpg)&emsp;BLEND3
--128-&emsp;&emsp;
-*Blend 3 - Mix the 3-first-channels with the 2nd-3-channels by an amount given by 7th Input.*  
-7 Inputs: A1,A2,A3,B1,B2,B3,C . Output1 = A1*(1-C)+B1*C , Output2 = A2*(1-C)+B2*C ,Output3 = A3*(1-C)+B3*C.  
-  
-&emsp;__Parameters (1):__
-* Power (0 or 100=Linear)&emsp;(Integer)&emsp;Default 100
-
-
-Inputs: **7**&emsp;[R 1]&emsp;[G 1]&emsp;[B 1]&emsp;[R 2]&emsp;[G 2]&emsp;[B 2]&emsp;[BLEND]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image119](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/119.jpg)&emsp;CHROMAK
--119-&emsp;&emsp;
-*Chromakey Blend (1st 3 inputs: Main Image, Last 3 Input: BackGround Image)  (The replacement is based on RGB-replace Hue).*  
-The replacement is based on RGB-replace Hue.  
-  
-&emsp;__Parameters (6):__
-* replace RED  &emsp;(From 0 to 255)&emsp;Default 0
-* replace GREEN  &emsp;(From 0 to 255)&emsp;Default 0
-* replace BLUE  &emsp;(From 0 to 255)&emsp;Default 0
-* Threshold&emsp;(From 0 to 100)&emsp;Default 0
-* Smoothing&emsp;(From 1 to 100)&emsp;Default 1
-* PNG Export&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **6**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;[R2]&emsp;[G2]&emsp;[B2]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image006](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/006.jpg)&emsp;MIX2
--006-&emsp;&emsp;
-*Mix 2 channels.*  
-A wide mix/Blend function. .  
-  
-&emsp;__Parameters (4):__
-* Mix Mode:&emsp;Default [Weighted SUM]
-  * Weighted SUM
-  * MUL
-  * ADD
-  * SUB
-  * Lighten
-  * Darken
-  * Dissolve
-  * Screen(Dodge)
-  * Overlay
-  * Hard Light
-  * Soft Light (Cairo)
-  * Color Dodge
-  * Color Burn
-  * Linear Dodge
-  * Linear Burn
-  * Linear Light
-  * Pin Light
-  * Abs Diff.
-  * Exclusion
-  * SmoothMin
-  * SmoothMax
-  * Abs Greater
-  * Abs Smaller
-  * Vivid Light
-* <<A    -    B>>&emsp;(From 0 to 100)&emsp;Default 50
-* Swap Inputs&emsp;(ON/OFF)&emsp;Default OFF
-* Clamp 0-1&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **2**&emsp;[A]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-
-
-You can see example of this blend modes by Expanding here:
-
-<details>
-<summary> (Expand/Collapse)
-
-**See more ...**
-</summary>
-
-
-![IMAGE1](https://lh3.googleusercontent.com/aHMh7pApCWPX8LVhHnnY77MXpV5IkLDmUWxBq4v7Q2N3CM7CG7M1kLsTvTG1WOs0eKgWiVEIHrUVcyoWn7ZlC5LqROSt-8sTlHUaqh_eRI3cxut6bhaCDT7WAex8eEHB-VcfJ__fc9g4uHRZfhSpLzVIp9QG2KRhKI4w5F0r0rPX5_q_xuHks01hKZl7euT_MdbrCaetxb-mTHUSdPTdjfLgRcTNNvVSrEz967-pvMr97GlPUtT4QTydAOHykBl5vxosH1cYefvHuJPJamFY1i6TnxqebUClDqpBFe3ZH8zoziCJBmX5b_vc_TOG5GCdHyQwDdW3C0NTIpP8ZlBtkRuO1MCuzI2KgFaJatUOP6tg-Km2y2Qzje8QcoL0mOJsRUHVYa0S31ZPXbv-O9ZyrHUsWedwxK1s5gNUneuA-PDAV26D13bne6Ssxr5YI7hTdkaBSkhUlKLM_gW7jpzqwhyLJvBHljNyh9Q4Cnbliejkvj_vb1G8abgtkYJQAPN7oiM4HAIv17vNW7RKKlkozgrfmpq68NKLElODrX1JS5SPQcf5zJN46MzeYyuboOwgZNytUaMsSHItChlAvZQCCsUira_erPSHkSwCPiX2eBtQHSxOGVpd1Y_Dj4g-u4JZ3h14w7-QnfFo7e_-rXrdOgsfSZMwuAX7u90J-3cWQzrQiDlA7FIAyhQGPh_Fpi3RDKTreuaE_AakAZAZOpx6WxGYcs73oeBhMRcHpjdfmNMWm8Gk=s400-no)
-![IMAGE2](https://lh3.googleusercontent.com/6vbPQibKPpkATRz2kGimEMf3lI89kGWONh2sAJjG_QaakRDxH4ft89fpBxqh7EH1j8VZ7E0axjOeuMW0pFWHooc5ZPaErKo7JmTxIrXeVxRAb6ErW9AfOn0RIbRGW1uG3FMx29GtaCagwJBGcc5GbiYLXe0JP2qTXT9p3gorO-6TSL_9ZYMqgy2sJ1EJghfmUJ6cmrbKGxnv29vNwpu2664EIxAI6o3IWSGDIDqKDlAbqhijXaXfoi2-634c4a8GGX0x_OsVpyYUKIlz0Dq9qxiIR4T_TOiMl26M_HyqexmezTlSKzkOI3cDtTuwrjjjsOqXNI3osFYhSL1y9uqdIOZYIYgt5oTeyJTvmHfMkJlzQMGWG3AXKorAX107serfNLzWW2zBid5RucrZilr2kCwU1SONOLy7NbmXdqZ5GuQ84pyLAnVZc945wMZKsj8LkfRO70sndlTl8wpHC2EaR2Kav2AiR43dRl_cu6GtYQwdj2YMPy9813G6DC0iVqCEbpNVDZg6RkX4t2BhMIlLjLTqExlubY8K-3HmnJOAj3PS14XqmvR24z93O4_dGsjprJm3BJpl7AU8Bud8_8T6gDjkNZcdKmy8rbF2YLDfVtSvnNNy0DMfEqPhHpPNbxo8gJg5QI-Okt6V9i0v3iuAB526AOlNt-7SBNDrfeTB549vJNTGs8CrMekGGPaacGSmXfMzGNcbboixD957wJ0K3Oq3Om0a8YErIc4vh_3U8q1nG74k=s400-no)
-![IMAGE3](https://lh3.googleusercontent.com/nHwIFGIkomXH0RDB5feA4SKWFNXicfgOoWppfRB-GfOJZEVjuhpQirzE3upEVvMKOHyM3mE3hcQs83jBiMN61YSFP9lH5e_rJ4NuzoiwFF_EWCotNZ7SyxtXPAmYFkTploWRCQDh0jUdH8xIlHYA1sz3hnv8DBq6G4gg2uIcred3b4zaJKxOIyGha1RxFCnHesd64a-XSZ2lWT-rIB6VSaG7T3GIGMyzAbpG52Te4GzZbZKHt0HGFPAVszTEVDsxJj9qjp-X2zF-_V0BvXHjpTWHW-wLLcDKECRpBylsG8TEWOkdvLCfVCz7xRfKm3UT-ghz-NPkt5F47Po30R6X2b3kFVYt6Y45pJS_rUMmkv8ysWFaOI8EoTqdN_R0jsDwlCvON2VX63sai9yZ_eIn4sYqHWCLmyK-BYBgPpZ0M9YlYHSRXuhleq_XUSin-XREcVQkf5YLXWp7FoxZXmpX0x8Nxk0cySGZoUoQEl3Hsquwct_FxLhhW-oij0Ovwhyt-Py1fxBtzfEj9ShSW7AdnyxRoGHDQNuTmb-KJPoe6-K8ghXj25HU_HRaH5lgbdUjCdNuMCfnf482qLoOhxgI_HgGyZuzCGZ9IIRA-GczFPmq1f-cYS5xz1GJILCInt4IF6gXwIH93GK0XgFDuJYlzMv_AHpTT-rmqH5GR6q-tik0tXhTXyAcSRun6jWpmC417UthK5ZP9quxvW-IBa4WGRaI5YeNe6Pj_G1odccjljyHccgm=s400-no)
-![IMAGE4](https://lh3.googleusercontent.com/K_SS1HpyriCBUhBBy8oZQWMP76Sugny6KmFgzb-nzzUrFL3U7Fo9ZAEqhRgCPNspd_mBQumXTX_mAiEjs3b1BAYElRgC0ka3kCjpkGo83r-sZDu6xuh7HVzwhZKQBWna9cRDCcKZwigRoFHGOQN_H4TuDze_tZsAVwnAa5oYZCHRx7tUPC-Dab3CuqQouzbz2xZUL9Sf2PAfk3oTiT4tqkfiJALvpnrF4dXgrmttacZK1-3zbpHF5lzitJzV0ouovHjoN8EsIx7gmZlwoCbpQD1cZ5z-Q6AsRvcXRTkeOs14KaLyEoWIJ25Kx6fzhOBNCKSjK6H61sWjXddpFBAI2xlskCGMihzod6rOc5cvbq4tfHG__IuKYpCpkn1FCJ2alTOqM1S7W_rGJYLlcgpcaGrj7Kg8fMvaOxUzQFSkkQas0jtp72XkkDkN6yPK3galXU1PuDoB0GCicuZwFcYLQmjtlcAHaitDMA3nD0AJdXSqlXdsJBqVgWFvTKN2HjlMdqBzwMpfHJVFJccQLMhbRkeVsXrxoedqLpeb2Jl99Qr8j83TYwAaoBe8fMUXvC_mKRfgssBiLDS-E4_DrEu1JoECmVQsUa6Sg7jfnOT-Quplob2h1IV34NqmY3SJokxswf1SMU-qR_1NMOPzWnlR41W--C23iLzcbg4cgnnCvgpt5576PvAkdsU6Q8rpC1mkbwi-El47PoobcXaHc23SIkKNYj2WOgfvKwvP5zpuHhApREuA=s400-no)
-![IMAGE5](https://lh3.googleusercontent.com/-8Qpn_VjCT3r7hvxJFh82SU0cMUCkmPCZ3RpSmCvgIefGkBocHl5lWl6Eo3P0iWixtCI0n7wV0WU5okF069HVQ7OU4dNungl-30HOnPVBePeHRZm7SZ-WN_UL7mcFhrc3Od8lHaFQ2VLsO2vHQBfkZlNtoRWSCNNAKmx7arfPtV3jDCOhm2teImu9-hSPj-UUKXwUiOo-RyW5aotAg16k95O6551ooIEG-HsyF90t4dDyD9xRDs7VBMOkoDvP6tsvrlNP4KFBtTAOyllXazmG2eFpSZhEwYbcdbGDFMAifnTrfM56xixxxN0MYys3Jl9eIWtJ7ezDY9_9n-12EQeAK7Q0zWwCGXKKssV5TFvx2lww5o61xHRAxYLNsYeJTI3WkCVye35kOHhKukiiGz6KbdBF16ygMyhPCaqj_LJ9h7chEaGxRHnfgcZwlOUbjoFK1hNrA9od87KdIV1mvrX0KS_Atjednub0OO2C13hObNXFDej70FHoC7UezubbzBQ_lb274XtTUR6PqqS72JBh7KOrk0irhESf9DO3cd1mbRDm2QR4Hxgq3VGnsKLorVeU_PA-0ceuYmJ855EXK5bT6m98SxisLlT3XzcxkWnAiO2ph5JSADcAU04UR88vhp21WnDnPb9LVdHX4CtTSoj6AXz74rHCx6QECBeB1JXd6piEJ_j1eGWYcsWz6jRyLq1KdLdFQ6fLNrzMpCNdZtVhZFSoTuz_-6M6qCb5275XND2_2XA=s400-no)
-![IMAGE6](https://lh3.googleusercontent.com/mpAF3Iam_u6W_7eo6KG0lJWK3AIuYm8HkDLNhSOfd9-tKz36kLXmN6BKCCnFk02NOTGwykePYX0ao9FoNMyzOJSTZGpYhK1CthwgoXUmW9mDZVI6rGUK3F94jPL-boNsxngOrwbqMUDpsF42ej4hKBzyWvF69TzoyUKpqQiZ9R3Wp5HVlMTzOGrhTR52hYJH1pDsxHAV1SxohV6GngXA--sBQ6FZ2B38bM-mxBksxZftX40kteISzjWXwL6M_WAVQJDa-THwj6EqTohJCKMovrt753wIVTFxWXCwd3Thyi451uWnO8XhpkUPF04R8W1rxOwRVu1s4YRhHew1gt564lyLW-dROKJGpa2EYl1PRUoook7BJ1F2a_q_TJ0R09G3f_Z9_FXlASTyHM0zLwUvadc0nn42u0Ffi9PobMIBeopiUFKt46AFf9asJzcuRMAW5fylm3m1kce_ZkqYeHDQVv4vgcucNI-UIgdk7_Klvi_SxpJGnDb9asKjmxgLL8Vt0ypiK-5EvE4lpP2eBAmCWDvsKOOFICJzp_JHsekPKOjY222g1UgJlWSvo1ihbVmfhIjh4po9UDRTywDHsRdm0T5W43kMvz9EGOY1N1oHRmNlZOxehQ8DX4X1hhUCdnxwvAgOGLtizLskjJtHzGaNcaoCeMcuJ-nOJ36Zh9I0iFf58Qeh5gzIdzZkKW6MfXiNeg9bBjNkb6LdrTVQC9TXdFTw0CQ5-Px0N4LMgRcTyErktpJb=s400-no)
-![IMAGE7](https://lh3.googleusercontent.com/yiBuhfvpcX6icMX0dudeyNhzBtJhMTc-JkU_NSEalWlSrDi_RodJvXsjasnl7qPuEchJEblYD38VXNdaAJKn_Eh2wwWYME9Xt7nVSc2IPHBVQH_-vYYjk_taC-h0MRKOEz-8dCQGR2EtioGRfN9zVSuDITMUGR3trGDDcXAF-CvROfgMs5CJVuCYKuKnfdMawS0pjA2eC8OHXGFmCpSba0PEW6WiMTJ_MedLl_UmJlXnvYtx3UqGt2EkK4wD9u7IzQZgiOiftAtD725FBUYC_XzhFALbuqj9TWos6KdM98s1P8rqJR5V15JryIBcBQiBf2mM_Mk6lkqHjOHkROJYKg6C99xjEKgYIvBqBDMYHV1AKCUx1DfjXHjYBg_RpH8rzLgrq2nIW9HBkQ9bLExq06qY2qoo6g-MadAeDnBvltDADJmLpb1m90mIDtWD3HVEBt4ISBX0A_fsp0XOkb2THTDhjql1CAfVuDYWsB2Wy8IwLgJ8-A0GFyx2V3JI5Uda3aBX2S1vuHEMLj-J0ZLlh9TYKGAQPB3jL5d4-zLddFS8eYaLHa3zgpUgCM_HswqCx-rLst37JnIqf0gcUngYsqJfIEbuYor97d8jfhXG_WmRj6qF7WJNZNoUQ5PvH-RwxG5XE3AwSYHAKGps78Rx2bAjeO0siA-xN7BTJZB_FdMZjIc0xB7t_YDPMZDZI_GM3c_hdGmO9fsOgqajGIQGnMm5KPSwPkOHhL3DSlsphGKYaZpU=s400-no)
-![IMAGE8](https://lh3.googleusercontent.com/kTJLxWB5bAh2p1lgRZLTY8E_xA0Fn3kxWz1iYvAKfuXYiuAhGzNzQk17VjaypGWTt4mHpN2iCNnQIzTCCjiL1fihYzKFcDTK7E6ZQAzE9prnmkI4XluvwwX4NZAm3t42HcRhbSz1NRLJK0p4ldY22oKhgZJP7B_r1MQYZuFIpdQsD9YdagKk_zMwQsLrW829fJN5BXq_pIluCrXw6r6JuuIMsi3G4UXFx_a7V7ft9aM4S0RbGid7rSh0VliMujBTNgb4c0eed9fjGhG_jWzNoqPEoLgsnT2cx9LKJ_5VsLXFn5blLWyQeBET0LK5nIbZaTr2Ha3SBlCkSeYFjX1HzzCZrS-_Z_-7xAKnf_ojZh6ylM-eMsRHLMc4MKvJ0nNOg1XMLjhtMozC6qCMcnZsyZ38ILazzy8BHQoPR5hhP8ATpmTa_dCXdZbpTXl4AOJPK6CLTV8GOR8Av5LqaAw8oCgkDXZ2BK346tCF5HC1a34vmW9CKJ9et-I7vP8JduWSi7o2dD9s2gk2UADTRqLWX9qnZVRsaXkpLhDfYJVs_le4n2chtKRoINqZl3jwzBLikShMtboSEuTWak9UW1UrVmQGUjQt5CAdc82W-xG-VbSbopcdpAUYdYcjWbi_sfF11A1qu8TF0mH2bonGQMl3oypc3VbMOmoJL2inqXdqEu4NWHH2CV7bikZeSICBdY_vUpbMxR8zbHm3PWn0yQo1ACIv39NAvDfaXKlQ3HleGX9Grnsb=s400-no)
-![IMAGE9](https://lh3.googleusercontent.com/qdELIR4jsFOCIz8EYb_MZ-MSsPnP-RxT0FppHR9BhZX6N0edTycU8jTkgRreMpJpq1naZ2jNw2GNBCvJfrk2AUv9UVB4fBj8HkKaYXE7PK_U5DfP1aAA-C-6bbjuMgAb8G07bJB_Yy3-B-gqiQRS8ioJnU6pBb4e4rdN4_fu12AMHLhGue6izRftwnFXDxmw0atVSApbjoriGMxL57HUo7mkQU9JWKL62hE8eGZEGV32LoWjqcUOLOAKlMDxOA1cQqrT1XmafhpLhZ0MPyUunVa88uGo9GKfUsmZfVzhLevPvC8Q4pyci0xWc8RxFgZ7yKlZvZ_AzcrpcTWXAfaDYSc0JUoGh3bd4-RItugw4oDLNSZaBmhkuMRGYOw0vvrx59wBaoeR_1NNOrX5G9v54l_Z7hRDXNKSfITq5Jy66eCZoLMc8Bcrfj2J3iNHET03IaqGe0vpzhlmJRP1zatxfKC9PUuSqPT9zjRpP3PyMOVs9fLkH2QQLuyNIWP5IbBfcclLyu_hk4N9JRhc0Vbbuup1g13quIshVNX5HHDipfl-r5bzmaC5II-lyNlJvaY79o_srJ2xfa2qu_se5gYcsHAQgguuFBj9YxWUXQpuU5U-O32vbOtkvAw5D-qV8kaH26KpUJZeACWUk37edUzT4Gi-TJtZNDllXcnX6eJWP9hT8SfyQgb8ZMOzqTwtMy6Q9waX3eayMq57Ii4EaayEZCsy0OwNy4_s2cAhchBsNhg7QgCs=s400-no)
-![IMAGE10](https://lh3.googleusercontent.com/D18-tW0dB66rmZ6QJYxfriME90yCKWBrKBrzKxsNd0maffUAuyBRbh8vxsXbijsPkV81nga0KZxi99sdshg9kdI7k2T4nXJzMoWK_j1XARMNeW6xlA2ugYfr1zeU6nrfKIk-90i2RwUS8-KE0QoG8WQ1UTK30v_yAfmuXF-7j8qt3d7r_0-cdsqZfovdNaLKud-loWX0ianSL9kC0t-2kuwp96HeuaGObg5-K0G-Tivr2AZGMkSO-9fUfLC1RE_jcUwm-V1LgSZVPj-i-Z3uk6piMQajiC1SjdPM_NpP5PYGEveEsmNWWpxl1H-T0f-T5uR0Wp3ynzwunMDNhNPzGGSA5XBdYYVgViCVq2Np4CSwSG7hVMVExBz2O9_1UQTcMYaMTWjNEDLK4bH2nI0TYTX9a1ujHVjZF5rSvgkssCQ-ingr9RINnhoGF6pibNch-D-JAvcakP0CGrbPeh7yG8kCJwax3XJ71Yjgy6CPC6GesL8ywDpsBe2ypHUPfZuZfWMOJiq3D7RuNkzAvBcWl-7Hpk5WkO21jxOTl1aNMfUvs--kyvnvmB84dsd6hR4PpZdnY5KBmgIRLAlmzOKY_FRlYsn299C0QOjJhhkoq-bKkId6aymdCHhn7_WMI6MC9YyL1b_8qG-zslqTNGlYaHOQz6aaramSG3FENQvE3FKumCdurr9ZQRLsNgdczrUmD57_JUyn0UUAUR4_Um6RPnD4vYqbEkhgYFVmyzGRTihR8Z9U=s400-no)
-![IMAGE11](https://lh3.googleusercontent.com/5R2Wi_gxFozRCHAtIkcz5-iqzZDTi9Q8KoS5EJGVprtKCqshN6ks3XAAuJktgipaqol9DcCcv_rmo6q8TkC-x1zVPjmjg2uhry0so0N-ZRXuwt3eCXQKMfunlCYfIxkm0G0M_92EJj9m9wuTU_qAN1TQRMX0TBKLOPaOunpBjWMaZcOPfVmoUj0pRLIvvU2qYxCmc5DGAZ14hSfInECqBAaXWkpvUCl4wSaOgJlKc8BzoK4mS1xNaga4-Cu0GozG7HdNmOXZPoeBk4CnKoG0KaeJwD5hX6sJxGyIwBe3rEV0imWnTcBnrvJCYBXdbuihltpnHL4lSbjzIRRuI4mY9zzOEBHcJw6xbCg8zQUlUUBoG5FOzl0HZ2ZOvurGHhNWhHmVMsdPFy2kzbOKY-5caOxu1--56lGLTI8ky32O-6Khh66W2ZcuT6yJ32YVzcLb8p-kEeKAAIVPaqvKlSk4-qyFBTF2HIF1u04puNaT_DvLKf1blQuZnJUlMJ1HJHxlzOV97kEMUy8E6er2Ireka61BCHMWRBchy1sJdslbcvdOXofsjJpd2IypRQWdw2wOCkhQk0YmqNHTmlroYl6yWcIEfGFzQ5-m49IwQ2bu-yZqMpfP6VVikixdGwM_Y7MNqB8l1lBpQmA_Q4SyM1FqS4VZyCLpWV6sxZC8MJLiPEDLylyIoIhEmNZG2UcNxmG1hUrEl8Ab_ZRGNTgoZuTijnqS4jS59hmS-qOvdFFTjvrFdvBG=s400-no)
-![IMAGE12](https://lh3.googleusercontent.com/rALyWE0nRonqsM2mfoWZFqVmHXsXSHMLwzD4iNURFWofzH8N49LMzy6b2i-lD7jmP__Bqgob7q9HJ8okNt3pCb5q9BNKkQcihxWRmwdQr_1IZaWrZl6CC7U16qBbA92Gy-Ov9b_8S294liKUVqGNtqZqbJufMb3Woll8ulF2LKZHGJ-tPm8JvpasbjBIzrVuKmvAfEfDvil_ugya0gDxAKHniZXYBZ-eK9WO3eJh9MKklPrwC_8sBg8CTmqqcCK_qHyJ5fA43eVL3pZnTeQvABefXEOyytblEfLuZMhVEXCTHRiyqacbGFQr-JG4wzaltEG2kTmMdGMPRIzWDCoIl6aS1_rKo0g01EFxfoHBIUlEkyaiCUOg_e3xtHI8UBueF9l5_2xWKkp1LuKCqzeSedNqiJNiGHODxaRbWmX07HeELqhFqGVVA45ry9kjwSRYVAWBaGJmhiRnov7Nl5hnuCVTeAljxshT_0a5nBvrTXXPRLv0woRAi5HFaN2-cTL-IctShZGElVTbHQpYtkSUcH3NV8IdmG8AlYFz6cXyP7N3R2NhcTT5gNTnDd1SicQwnifFt3B6u5ShqZdCGIYLElFHB20a8769kmeK3ycMZl5KjCqvqGYYiSkm1GaM71vEHK3Z7YIzqrKyrGPPP67sw_I5PJ4AagySREEwaI59kWJfpj6EtVJsyRoIr8_xbhKVBl7rU81mzERvnrfh7-JCYOfnDmxDWmTW9Lwg_WUq7ap78vtm=s400-no)
-![IMAGE13](https://lh3.googleusercontent.com/OLVvXsqmWFqqmAfXgATtV4Y3CsBRxr5IpipSlxjxcj_L1ZyF7_boR0BSRDrCq13BzPt75sz2kVhJaCypFNPFe5yG6OekaYlj-AWkB2x91avLweFmtUL4GkIqxhttkEL-r_FUzaFuUUe9eGobL2kOnH7PNBGL5ROul3vCC65s5ps5C_i-c0njIAbYczL8d0yeFV2ND5ugzi4Xk83ODBy4iYo-cfq7hisb9_CA7XVt8z1bhRWq8l2dn3cu6a3VjZ-BElGxHqPV2qKAYzE6CNPMxyITtyeepaxIutZjUNj9SNRwvkEujnKogxG9dOpugDezrfooexkeK6Fsx-T6_pScaAlZ5il4fgs5fCJBCK4Yh40Nzq3BOPoTB1o4NWgTR-F3XlOlPdqIyQyNO2rZWKaaQm-lq0564Dd7ISdAYN_FVZyt_jTzHrxRkoejRmT9YjsgJjpCHqUw_MO07yN0zcrjfnPtG43BwV_BmBD73NkzF5164gKrbz_hSfTqgpFi3_17owqI5H7HxI2VoClQ8RaCkHVSG6mYHijFQRXpTspgGaG4wPJ07yaYBOry6xqd3jwzQwy5jzMgCAr81aB4qRuzTkMYEUMHyCd7fYi6c2Hg3_XqypGuShbDpZo7CwJmzggs2mrPqTtQ0iJNjKrafrGx2NVNm6TP6WrM3fkK8oPW6eHyz027bt3cFIi_hj6B181P6DMOnE_AZDqgbVrEVIxieeo2kFLGSkc-OKze7lQn0YPhJUo9=s400-no)
-![IMAGE14](https://lh3.googleusercontent.com/zMU4Q08D1bqZJXLMkWj2Sr6ORAlXPMeTRNe__Aea1eF2hApWDqmYJGHNRRXzgkER9PtZILxjgiue4yCpaD2yO7np8YG7zKAhjYy6GGNYod4OjBLL9DMk48wn125zalZvWZbr6-OpklcOMNqG_-Ars1qHNcI7yu-U_FCeanCjvnbcKOPygSJZmhlFDRtAIZ6HOgZ7sGG81qgvc_QWsZY9lOaYKUTOiNCv4AkfF-3ZEfViBGuSsT2MFtpBBxoWlL7wcDn4MNKi77jCRhvoBqlJtOUGAiEIJ9ndL34dQgJ6aZaLBkzTcZUpgLRubFbrBOB8DK_ZVMvfpDGxBgmnqKmXXdGySe-Pu-ogxzyNB9vQTgZGb0x0iBImi-Q4d8r6LBveDAyajNjx7ZI0dZNWGkpttoRij3m3RSrxskv9NmEEpnXwuQ8OjWl5mCKaSUdOBB3Fk-Pi4Q5HnBKszSrtTg6d8u9xlow9hDXGHKUfFvF_C4NsNuhL4ydrmQepktt6LNIH7cSLm5hWIo8QwFx6X8EHrAIhiJQde-g7ZcVHGZ3DjA_Cks_CbjWW5rfJgFCO75JJpJ-ias8I05MpZQ5fZm9uLoNBBcbCuhHkZJFRKkQBgKcwmD6LCqwRCZ41I87qyppqo9ofe_s85baX59L2bKkKplp4K63h0EcxrQGEaNZaftku-1dkRQH0P5uz4ttV6b6RP85p1vBSnnapyL_79JzF6wGNuip9FjLThOMJHJHyROyn3WPx=s400-no)
-![IMAGE15](https://lh3.googleusercontent.com/rpco1c54Bj1G54jCIYL-ONImnMOEWZf9dtkUIlDQ5ZlcC2f3bzcJnYmiQWR8Tu0poTVtZnclvSRTvTKKMh1c_dEhfkHeaW2DBHuZa_nszy3z8o2WTsMQGEdr6PwhOuPzNjxPhiqfSwkSlaWNNyiRN3GSL6dONYOqxC3ATj1gYzSMApSFpDrsRzTMVTHb_x1MXIVlEIAd-XLP9NbpyY5dSxMtkDxA_xMTQdPgf-xX52Hdsozc2DVhCLhe0uMfflTX16wUjcduNDoJH9NmXe1uWniDe989mXx9GMXHrh-ysmuHYcTpoSj8SgmGi7nXDoPANfrYoQXwPmQLXY8srbjVRwZIEvhmIaBZgzdYGNOH8ERJq4I4QLi7xO5g6kuIMSkd7tafdWuMXrc-2sJG-DZiBXVMA6XrkG6cbzp7It4pYGKtFG_CEtBoJj9vx7J_sloSbC7SE3OPxxwRBs7oNg_ncwNIZkMo8q8pjWVsYKCXxcHBVe0c76s1fwUkBqkwvAxgtyZrpGsWe3ZQ7gzVX89xB21IowP4pGG6lh6X-imOFIKQjbB7dQ5OVUvqrUlUAEiZJRfVA4Ni9-NwtMw3ZqDM745a1eQplTwgB1lqk0rjk5FlHhZrNt9U4SUSar7qprw7_lB69VyrrsWtRjkJ6mcKrHE3ZBOT4TZHzBJAZPWqIxQ5uKtABVSv95bcxCqall-tlIUJge6bNCL_vhurHbhdbJqyYFqcJAb2yl6e-YAJGdQEz32v=s400-no)
-![IMAGE16](https://lh3.googleusercontent.com/s_w_lhAPKlh_3zPyNSUC6m5GC3iB9ol8X805B1pBAsaG3clnWXa3uUpLKFzaEX5T93ZwIuBAuRr_IYBD6UI4OchDtbNY1dI77j2TXgOFe_aZKr75TN39IhuU89NM_qhdkP7VsRfW4w641-7DDsfbL6fs5ND5OppA1b-0kyKEyXXCoW15xU3ZU9dHoPxl3tD-9AMD7ZEs5a3yFXzX7OvTGkrhUINaSNvFXg4dg4v8wbZ1AFrHa7U7j3hOrqRcWjU0lm3x4JLMrpZoYvJ3a5Lua5NoQwj9TpWWgQNIZX0IPIY_O60IbAPQ4MFHVTkjmnoUNpof_i2PujR0PV3aOF4dSLB5icOE-R1Krk1bRDXHCsa5ZxwZrII2SRtBlLYoP9y8Hb6cpWCwzMulW4GS2TQWbBCLEffSMt8Mtl7eRqUuDtNDLRVriANEnnNnK-uPOBik60fOpq9gz3PZTYG2b2A1avU555NU6VXBEg23F6y-AnxjLVR7zIYyfqOnKRVbLyXSm3IQgzKkpBA8Spazwm73hHjRXi6oSeMMQVBRpHS8CZgzhg-QQQhRSO_NOQR0SLy4Lwq1BWNgqLobBibjzDtQFskka-4Lc_kUVrJJMXToW8IEYIjhr-zt6_zYMZ8pY84pklnq3Qwy2KJgpCWs1R6WC8wBe9jegOpJ09QNjauHGFiXOLe4pa8HLLdjBU_vu4nuBYF2CpK_IElMTN2b9kb-uAAqi31rcsN-GfinEAf2ZRfwjJ-p=s400-no)
-![IMAGE17](https://lh3.googleusercontent.com/t8frWwSzKw79m1P6gkRt9vBcJISKcv_D1JfgG34M1PWPy869O_w1OfS6UaE6MMqvH0I0Ux8K3bvnUtp4G5yeWCf_Z6BP8SBhIRfIJsZP4wLm36iGrtZne3_-f0RkOP6NiVdPyrw1uyFdcFshOiNDXudiuK53DfmbgoHZlmhaXKEG70XpKkXCf_61oruktOglPdYMRpzaFC5y57lY6pkVO77iZmbsFNPg4azymn3Udoq48DzXhFo9p9FEzq59qZyo_OBrL8iId4nO0QLkiBNQW1X19xI0frEUdVBt2zeDM_aLiVMYNuHAZZ1SJbTilS8L4WYf-vYalYOwLCx8_Zk1rqpV3W5qEK29htLBIQi4ubTxAdcQg5-UZNpG1O5DUXHo6_n8HyCs29uKHEiXnt61mWVGwwFt5Yyiw9N9r-dakMD-1OG6u7khkbjgaQx1tax57dpWzlJSTvFz-F0SGt4dgt0YIZhhHpIgdxv9s7olcctRCeiAdiMLEnvtSXHl3Gn0X2hosKlPIwEjsnkuYE663xEVENxrCiylgIFDmf4H3z_x1HVzB3GtByxoYCiAz0dctkWD_DEDmkq8OUEGM1_6YhoxeHU5O6Kg2YkMUnGwqjPYxbKH-N90GCDtP1KjPSX4Bk6OrprhPZhaJM9kE6KDpSOVr35UFjkgt8uINKf6tnuzC3_IiBnVXzLP1SIJEXavX7bxi65CYgayMuS85e4Y2fmm0fd8Q1oxlM7WR0BVfhyvV58C=s400-no)
-![IMAGE18](https://lh3.googleusercontent.com/gDebLxaZuVHE9PydWSsHOVxnND-09cGAfmRHtW9wkMpBCZpe71cfZboR27d9mbVlKNvLtaYIUdeW4CZmweSTYY3JFWeI8v0LX8DPIZDRpndBVuLRm5gQuifnK0Pa82ZeqUtFmtf-j2HBnZgGdlShzm_lmuzGHCxSgV7L3FkkkdYBjojXgrR4tb0k8FYKSmNctSSRXTb-pxKxLRlkSz2NplJwO3K52FSq8xcUnTyaLhXD4Z3VoGav4Ht_kTFRq8a4hxqj34r0Lrpzj3Bq8XKuybfDm8AhbV9sj550DwoxkwbNXZZxKsS8uurVc7YVmAcJxf7n7BifUGB7AXjCqyOTnxurhiJ6Xo4IyLXPU4WeLx1uLvXqL5xnpu84ca0Km5jz3TNKbB_hODRPg4VNZx6ImNkfydBtz34P9K4jvpcSsjtJ2-4YaO7nsTnTuop-GKWAP9GHpHPhYsEqLdXSxVwsxd2C2-WDhDAFzCserAVskqY4teW-ulyjZADyjdvHjw7UJEvoRsQVecfcYvVneakkhR2CXZgJJ9vv1fVhWt5hWqU1yfiYLeHruLPNhThEiYcMKsBMPW0ROSAKt8kaWG3cee9QOlvi8nIiJLVLOp-8neyP9s1JNNsHdN0q5iAtlVtXx4KiMurv1FVSr0oAp6dK7uG2bolapGPeZR5jMiihQWPf2kPisVmb60z2rB8I5P0Rq5Kac6Q4rGb0YugqoIMxIQuwqUTCNvczYNJJvOXLPzSgJU5H=s400-no)
-![IMAGE19](https://lh3.googleusercontent.com/JhbWjHR21epjx4GFlJF-XpjonubDYky37KmA5ImJ6Ra_6DRGWW4MmLxWBjhbZt7bPckeyA2YLFxvmOMWfIypicdbYk-RJ7Wvs4jHEGn3VFAR5MsjhRhfrCY8kFavwlWJdT_JULCRzZwxHPN1OKDZWUzQrPCJA-DTMi6rHcRIpFvKhZADOyvMT-aOeUEVqAvkVdwfxQ4SIKswOMI3prWFzkCE_-7FUggUmQOxRXB82_ReDPgFTOgOMX8a8S3QrnCmPdlbFQuOWOzr4DlqDS0BgcmIkLjhaN3n_NUDecms_EEO-HG5D6qieIYHKgbJKmmd6XZkmKDYmOlQgO2javpXlzbx8fi6gGZ1nA0vnjY5nMJkJ5zVuXGT4XIAjMrZvmKYvkobHL3xVLzMQTL83_ij8cmkdfXKCU47U0suBZlbHrBYM1zLiWqWRh8QZBaKixXU3Yp6fYNb-qb9W9QB17m5L6goXFlISh2POBOes7rNMt6h873v6NwqsbrVrPP-iHYbhXcV1tKaqxXB4cXyMU1xqegAEdOVQ1QOeCodAQ1j-SlHxIi127nK0WuInToNIVgpYBRymBqCKhUyRCrde-qWjMYnn9RtY9jQrwDaRImDpqhIRe54Okw_CqW5UApLpWyTaHwESkHZQNVBPsrwQ2nTH_cnsfsDeX6Ja_LqxlI2LdXUmnbSaLrhZPJ1XNe4aokmySecTaFJFmz6ro1v4Vri5QcuQESfoDKFEj4o1ETwR6tgQVKE=s400-no)
-![IMAGE20](https://lh3.googleusercontent.com/tCSBdMU5NSQngFkg8bCnP1izK1ceshpClaQCmjtKH2J_pl02j2aTKFNkNoN37_r1OXAzrbHs-wXMJo-bQyPhAchs27y4zlHxrL-KtUWWaT1Wi1eZzXqGem-xd2QJDhOjEmDlAYNk8oO-2AxuAvhf7VlXdIor2pArN6mRbLahhGlGgdrb_UexW_p6lSqpJN99PpLWTK3dSB7DRuPXcJ6m1nvztpYvK0Q0WTlhGp7V9Ynw7LLub78SF9KoX4BciHPOXfkOg--E7eT0T9D58S9Vw_z1kVRF8kRPAkdm7rmVd-TE1dglEcfS4JB5EbIDIkWMpAQMrtfXy9CUcYwZHOBK2OabE_T5bRSKRFgFxlQm3RtgoPoK35X4U8YWdlMbmJNquV62yQEuX58DZL6lJKv6-LSafrV4Ws-76mR-q4pAnCOajVTBKuR5oFI1n7lAOM__qlSbVAZbakXRdzs-TxESzyt0WUgkDBty_f1pKKg9RDriOW1Tq0XOLjisaZtInseWx5UC_lwc6HvESEJ_aiR143__Oy0kPgAHEs5HIuUsh_oMomZ3Hxjrx5YXUQiJHMXhHNKzM1LtWJwUumfDsUzOzOJPEEyK43MpIyhkkEhWqhxdKeYuViLvi8X7bJDJ8npK9N7AGTX5qPRs3IpWxUtO-POMlK-REppYJO_7wNxaof2cqUV7tBUQIeF019tWCC5AtqYtkRNXDgSS1coIjP0KFrmPx7E64msEpqP768lESuoESIgy=s400-no)
-
 </details>
-
   
-&nbsp;
-### ![Image218](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/218.jpg)&emsp;MIX2W
--218-&emsp;&emsp;
-*Mix 2 inputs (1-2) by 2 weights (3-4).*  
-  
-&emsp;__Parameters (1):__
-* Weights mode      :&emsp;Default [Standard]
-  * Standard
-  * Exp(Wi)-1
-  * Wi^2
-  * Wi^0.5
-
-
-Inputs: **4**&emsp;[i 1 ]&emsp;[i 2 ]&emsp;[w 1 ]&emsp;[w 2 ]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image125](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/125.jpg)&emsp;MIX2X3
--125-&emsp;&emsp;
-*Mix 6 channels 2 by 2 same way as MIX2 (First 3 Inputs as RGB-1 and 2nd 3 Inputs as RGB-2).*  
-A wide mix/Blend function. .  
-  
-&emsp;__Parameters (4):__
-* Mix Mode:&emsp;Default [Weighted SUM]
-  * Weighted SUM
-  * MUL
-  * ADD
-  * SUB
-  * Lighten
-  * Darken
-  * Dissolve
-  * Screen(Dodge)
-  * Overlay
-  * Hard Light
-  * Soft Light (Cairo)
-  * Color Dodge
-  * Color Burn
-  * Linear Dodge
-  * Linear Burn
-  * Linear Light
-  * Pin Light
-  * Abs Diff.
-  * Exclusion
-  * SmoothMin
-  * SmoothMax
-  * Abs Greater
-  * Abs Smaller
-  * Vivid Light
-* <<A    -    B>>&emsp;(From 0 to 100)&emsp;Default 50
-* Swap Inputs&emsp;(ON/OFF)&emsp;Default OFF
-* Clamp 0-1&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **6**&emsp;[R1]&emsp;[G1]&emsp;[B1]&emsp;[R2]&emsp;[G2]&emsp;[B2]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[out1]&emsp;[out2]&emsp;[out3]  
-
-
-For a detailed view of these blend modes look at [MIX2](#MIX2)  (They are the sames)
-  
-&nbsp;
-### ![Image007](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/007.jpg)&emsp;MIX3
--007-&emsp;&emsp;
-*Mix 3 channels.*  
-Mix 3 Channels by Weighted sum and several different ways.  
-  
-&emsp;__Parameters (4):__
-* Mix Mode:&emsp;Default [Weighted SUM]
-  * Weighted SUM
-  * SUM
-  * MIN
-  * MAX
-  * Gray Desat.
-  * Gray BT.601
-  * GrayBT.709=sRGB
-  * Gray BT.2020
-  * Abs Greater
-  * Abs Smaller
-  * Gray HSP
-  * Gray PS like
-  * Global Mean
-  * Glb Gary BT601
-* A&emsp;(From 0 to 100)&emsp;Default 50
-* B&emsp;(From 0 to 100)&emsp;Default 50
-* C&emsp;(From 0 to 100)&emsp;Default 50
-
-
-Inputs: **3**&emsp;[A]&emsp;[B]&emsp;[C]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image205](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/205.jpg)&emsp;MIX3W
--205-&emsp;&emsp;
-*Mix 3 inputs (1-2-3) by 3 weights (4-5-6).*  
-  
-&emsp;__Parameters (1):__
-* Weights mode      :&emsp;Default [Standard]
-  * Standard
-  * Exp(Wi)-1
-  * Wi^2
-  * Wi^0.5
-
-
-Inputs: **6**&emsp;[i 1 ]&emsp;[i 2 ]&emsp;[i 3 ]&emsp;[w 1 ]&emsp;[w 2 ]&emsp;[w 3 ]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image267](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/267.jpg)&emsp;MIX4
--267-&emsp;&emsp;
-*.*  
-Mix 4 Channels by Weighted sum and several different ways.  
-  
-&emsp;__Parameters (5):__
-* Mix Mode:&emsp;Default [Weighted SUM]
-  * Weighted SUM
-  * SUM
-  * MIN
-  * MAX
-  * Abs Greater
-  * Abs Smaller
-* A&emsp;(From 0 to 100)&emsp;Default 50
-* B&emsp;(From 0 to 100)&emsp;Default 50
-* C&emsp;(From 0 to 100)&emsp;Default 50
-* D&emsp;(From 0 to 100)&emsp;Default 50
-
-
-Inputs: **4**&emsp;[A]&emsp;[B]&emsp;[C]&emsp;[D]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-***
-# RESIZE
-&nbsp;
-### ![Image194](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/194.jpg)&emsp;CAIR
--194-&emsp;&emsp;
-*Content Aware Image Resize.  Seam Carving algorithm (Experimental).*  
-Seam Carving https://en.wikipedia.org/wiki/Seam_carving.  
-  
-&emsp;__Parameters (1):__
-* Horizontal %&emsp;(From 50 to 99)&emsp;Default 80
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image195](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/195.jpg)&emsp;CROP
--195-&emsp;&emsp;
-*Crop Image (Use Carefully, watch out 2D connections sizes).*  
-Use carefully, remember that the 2D size of connections must the same for Input/Output of Modules.  
-  
-&emsp;__Parameters (5):__
-* Choose Unit: ThousandthPart or Pixels unit      :&emsp;Default [ThousandthPart]
-  * ThousandthPart
-  * Pixels
-* TOP&emsp;(Integer)&emsp;Default 0
-* BOTTOM&emsp;(Integer)&emsp;Default 0
-* LEFT&emsp;(Integer)&emsp;Default 0
-* RIGHT&emsp;(Integer)&emsp;Default 0
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image180](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/180.jpg)&emsp;EXTENT
--180-&emsp;&emsp;
-*Extent Canvas.*  
-  
-&emsp;__Parameters (5):__
-* Choose Unit: ThousandthPart or Pixels unit      :&emsp;Default [ThousandthPart]
-  * ThousandthPart
-  * Pixels
-* TOP   &emsp;(Integer)&emsp;Default 0
-* BOTTOM   &emsp;(Integer)&emsp;Default 0
-* LEFT   &emsp;(Integer)&emsp;Default 0
-* RIGHT   &emsp;(Integer)&emsp;Default 0
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image179](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/179.jpg)&emsp;EXTENT3
--179-&emsp;&emsp;
-*Enlarge Canvas.*  
-  
-&emsp;__Parameters (5):__
-* Choose Unit: ThousandthPart or Pixels unit      :&emsp;Default [ThousandthPart]
-  * ThousandthPart
-  * Pixels
-* TOP   &emsp;(Integer)&emsp;Default 0
-* BOTTOM   &emsp;(Integer)&emsp;Default 0
-* LEFT   &emsp;(Integer)&emsp;Default 0
-* RIGHT   &emsp;(Integer)&emsp;Default 0
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image181](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/181.jpg)&emsp;EXTENT4
--181-&emsp;&emsp;
-*Enlarge Canvas.*  
-  
-&emsp;__Parameters (5):__
-* Choose Unit: ThousandthPart or Pixels unit      :&emsp;Default [ThousandthPart]
-  * ThousandthPart
-  * Pixels
-* TOP   &emsp;(Integer)&emsp;Default 0
-* BOTTOM   &emsp;(Integer)&emsp;Default 0
-* LEFT   &emsp;(Integer)&emsp;Default 0
-* RIGHT   &emsp;(Integer)&emsp;Default 0
-
-
-Inputs: **4**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;[A]&emsp;&emsp;&emsp;
-Outputs: **4**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;[a]  
-&nbsp;
-### ![Image054](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/054.jpg)&emsp;SIZE2X
--054-&emsp;&emsp;
-*Resize Width and Height by 2X.*  
-Doubles width and height.  
-  
-&emsp;__Parameters (1):__
-* Kernel Mode    :&emsp;Default [Light Blur (1) ]
-  * Light Blur (1) 
-  * No Blur (0.2) 
-  * More Blur (1.5)
-  * Cairo
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image055](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/055.jpg)&emsp;SIZEHALF
--055-&emsp;&emsp;
-*Resize Width and Height by Half.*  
-Halfs width and height.  
-  
-&emsp;__Parameters (1):__
-* Kernel Mode    :&emsp;Default [Light Blur (1) ]
-  * Light Blur (1) 
-  * No Blur (0.2) 
-  * More Blur (1.5)
-  * Cairo
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-***
-# THRESHOLD
-&nbsp;
-### ![Image163](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/163.jpg)&emsp;LOCALOTSU
--163-&emsp;&emsp;
-*Experimental Local Nobuyuki Otsu Multi-level Thresholding (Faster with Bigger Radius since Thresholds are interpolated).*  
-  
-&emsp;__Parameters (2):__
-* N of Levels      :&emsp;Default [2 Levels]
-  * 2 Levels
-  * 3 Levels
-  * 4 L. SLOW!
-  * 5 L. Very SLOW!
-* Radius (Min=6) &emsp;(Integer)&emsp;Default 6
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image162](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/162.jpg)&emsp;LOCALTHR
--162-&emsp;&emsp;
-*Local Threshold (Imocha Singh).*  
-  
-&emsp;__Parameters (2):__
-* Radius&emsp;(Integer)&emsp;Default 4
-* K&emsp;(From 0 to 100)&emsp;Default 67
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image132](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/132.jpg)&emsp;OTSU
--132-&emsp;&emsp;
-*Nobuyuki Otsu Multi-level Thresholding.*  
-  
-&emsp;__Parameters (1):__
-* N of Levels      :&emsp;Default [2 Levels]
-  * 2 Levels
-  * 3 Levels
-  * 4 Levels
-  * 5 Levels (Slow)
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image189](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/189.jpg)&emsp;SAUVOLA
--189-&emsp;&emsp;
-*Sauvola Thresholding (Global or Local).*  
-    .  
-  
-&emsp;__Parameters (4):__
-* Mode     :&emsp;Default [Local]
-  * Global
-  * Local
-* Radius&emsp;(Integer)&emsp;Default 20
-* K&emsp;(From 1 to 100)&emsp;Default 50
-* R&emsp;(From 1 to 100)&emsp;Default 50
-
-
-Inputs: **1**&emsp;[Inp]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image176](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/176.jpg)&emsp;SOFTTHRSH
--176-&emsp;&emsp;
-*'Cut' values between thresholds  ( Soft Thresholding ).*  
-Advanced Soft-Thresholding.  
-  
-&emsp;__Parameters (4):__
-* Width Trsh.(lambda)&emsp;(From 1 to 1000)&emsp;Default 100
-* (X)Center &emsp;(From 0 to 1000)&emsp;Default 500
-* Cut    :&emsp;Default [Inside Thr.(def.)]
-  * Inside Thr.(def.)
-  * Outside Thr.
-* Smooth &emsp;(From 0 to 100)&emsp;Default 0
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image240](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/240.jpg)&emsp;SOFTTHRSH3
--240-&emsp;&emsp;
-*'Cut' values between thresholds  ( Soft Thresholding ) (3 Channels).*  
-Advanced Soft-Thresholding (3 Channels).  
-  
-&emsp;__Parameters (4):__
-* Width Trsh.(lambda)&emsp;(From 1 to 1000)&emsp;Default 100
-* (X)Center &emsp;(From 0 to 1000)&emsp;Default 500
-* Cut    :&emsp;Default [Inside Thr.(def.)]
-  * Inside Thr.(def.)
-  * Outside Thr.
-* Smooth &emsp;(From 0 to 100)&emsp;Default 0
-
-
-Inputs: **3**&emsp;[I1]&emsp;[I2]&emsp;[I3]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[o1]&emsp;[o2]&emsp;[o3]  
-***
-# BLUR
-&nbsp;
-### ![Image096](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/096.jpg)&emsp;BILAOA
--096-&emsp;&emsp;
-*Orientation-Aligned Bilateral Filter.*  
-  
-&emsp;__Parameters (6):__
-* Radius&emsp;(Integer)&emsp;Default 4
-* Resistence&emsp;(From 1 to 250)&emsp;Default 1
-* Extra Iterations&emsp;(Integer)&emsp;Default 1
-* Tang Radius %&emsp;(From 0 to 100)&emsp;Default 0
-* Recompute Flow&emsp;(ON/OFF)&emsp;Default ON
-* Interpolate&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image253](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/253.jpg)&emsp;BILAOA3
--253-&emsp;&emsp;
-*Orientation-Aligned Bilateral Filter  (3 channels).*  
-The same as BilaOA but on 3 Channels. The orientation is based on the computed Gray.  
-  
-&emsp;__Parameters (6):__
-* Radius&emsp;(Integer)&emsp;Default 4
-* Resistence&emsp;(From 1 to 250)&emsp;Default 1
-* Extra Iterations&emsp;(Integer)&emsp;Default 1
-* Tang Radius %&emsp;(From 0 to 100)&emsp;Default 0
-* Recompute Flow&emsp;(ON/OFF)&emsp;Default ON
-* Interpolate&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image154](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/154.jpg)&emsp;BILAOAEX
--154-&emsp;&emsp;
-*Extended Orientation-Aligned Bilateral Filter  (WIP).*  
-  
-&emsp;__Parameters (8):__
-* Radius&emsp;(Integer)&emsp;Default 4
-* Resistence&emsp;(From 1 to 250)&emsp;Default 1
-* Extra Iterations&emsp;(Integer)&emsp;Default 0
-* Tang Radius %&emsp;(From 0 to 100)&emsp;Default 10
-* Recompute Flow&emsp;(ON/OFF)&emsp;Default ON
-* Interpolate&emsp;(ON/OFF)&emsp;Default OFF
-* Detail Weight&emsp;(From 1 to 200)&emsp;Default 40
-* Per-Level Bila&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image013](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/013.jpg)&emsp;BILATERAL
--013-&emsp;&emsp;
-*Edge preserving smoothing filter.*  
-This apply the know edge preserving smoothing filter; Bilateral filter.
-A lot of experimental optimizations. Try IIR (Recursize) it's the Faster. (It uses only Range and Extra iteration parameters). Availale also as standalone module as 'FastEPS'.  
-  
-&emsp;__Parameters (4):__
-* Radius&emsp;(Integer)&emsp;Default 4
-* Range&emsp;(From 1 to 200)&emsp;Default 30
-* Extra Iterations&emsp;(Integer)&emsp;Default 0
-* Select Approximation (Speed)     :&emsp;Default [Exact (Slow)]
-  * Exact (Slow)
-  * Separable
-  * PoissonDisk 6%R
-  * PoissonDisk 8%R
-  * PoissonDisk 10%R
-  * PoissonDisk 12%R
-  * PoissonDisk 15%R
-  * Exper.Polynomial
-  * Exper.manifolds
-  * GRID
-  * IIR recurs TEST
-
-
-Inputs: **1**&emsp;[Input]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Output]  
-&nbsp;
-### ![Image020](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/020.jpg)&emsp;BLUR
--020-&emsp;&emsp;
-*Gaussian/Box Blur.*  
-Gaussian Blur. The Main parameter is the Radius. The gaussian shape is choosen in a manner so that pixels that have a distance of half radius from center will have half weight.  
-  
-&emsp;__Parameters (4):__
-* Radius&emsp;(Integer)&emsp;Default 3
-* R Cents&emsp;(From 0 to 99)&emsp;Default 0
-* Algorithm:&emsp;Default [Fast (IIR)]
-  * Gaussian
-  * Box
-  * Fast (IIR)
-  * moving-average
-* Scaled Radius &emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **1**&emsp;[Input]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Output]  
-&nbsp;
-### ![Image140](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/140.jpg)&emsp;BLUR3
--140-&emsp;&emsp;
-*3 Channels Gaussian/Box Blur.*  
-Gaussian Blur. The Main parameter is the Radius. The gaussian shape is choosen in a manner so that pixels that have a distance of half radius from center will have half weight.  
-  
-&emsp;__Parameters (4):__
-* Radius&emsp;(Integer)&emsp;Default 4
-* R Cents&emsp;(From 0 to 99)&emsp;Default 0
-* Algorithm:&emsp;Default [Fast (IIR)]
-  * Gaussian
-  * Box
-  * Fast (IIR)
-  * moving-average
-* Scaled Radius &emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image216](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/216.jpg)&emsp;FASTEPS
--216-&emsp;&emsp;
-*Fast Edge preserving Smoothing. IIR (Recursive).*  
-Works better with some 'Extra iterations'.  Available on (standard) 'Bilateral' module too.  
-  
-&emsp;__Parameters (4):__
-* Edge Smooth&emsp;(From 1 to 200)&emsp;Default 30
-* Extra Iterations&emsp;(Integer)&emsp;Default 0
-* Passes      :&emsp;Default [STD+Diagonals]
-  * Standard
-  * STD+Diagonals
-* Range Diff. Mode   :&emsp;Default [Linear]
-  * Linear
-  * Squared
-  * Gaussian(24)
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image217](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/217.jpg)&emsp;FASTEPS3
--217-&emsp;&emsp;
-*Fast Edge preserving Smoothing. IIR (Recursive).*  
-Works better with some 'Extra iterations'. .  
-  
-&emsp;__Parameters (4):__
-* Edge Smooth&emsp;(From 1 to 200)&emsp;Default 30
-* Extra Iterations&emsp;(Integer)&emsp;Default 0
-* Passes      :&emsp;Default [STD+Diagonals]
-  * Standard
-  * STD+Diagonals
-* Range Diff. Mode   :&emsp;Default [Linear]
-  * Linear
-  * Squared
-  * Gaussian(24)
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image174](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/174.jpg)&emsp;FLOWPAINT
--174-&emsp;&emsp;
-*Compute 'Edge Tangent Flow' (ETF) and 'Paint' along direction.*  
-Similar to BilaOA (Orientation-Aligned Bilateral Filter) .  
-  
-&emsp;__Parameters (5):__
-* Radius&emsp;(Integer)&emsp;Default 6
-* Flow Smooth&emsp;(From 1 to 10)&emsp;Default 4
-* Extra Iterations&emsp;(Integer)&emsp;Default 1
-* Recompute Flow&emsp;(ON/OFF)&emsp;Default ON
-* Algorithm    :&emsp;Default [Default:Smoothed]
-  * Default:Smoothed
-  * ' Spiky '
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image257](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/257.jpg)&emsp;FLOWPAINT3
--257-&emsp;&emsp;
-*Compute 'Edge Tangent Flow' (ETF) and 'Paint' along direction.*  
-Similar to BilaOA3 (Orientation-Aligned Bilateral Filter) .  
-  
-&emsp;__Parameters (5):__
-* Radius&emsp;(Integer)&emsp;Default 6
-* Flow Smooth&emsp;(From 1 to 10)&emsp;Default 4
-* Extra Iterations&emsp;(Integer)&emsp;Default 1
-* Recompute Flow&emsp;(ON/OFF)&emsp;Default ON
-* Algorithm    :&emsp;Default [Default:Smoothed]
-  * Default:Smoothed
-  * ' Spiky '
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image041](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/041.jpg)&emsp;KUWAHARA
--041-&emsp;&emsp;
-*Non-linear smoothing filter that preserves edges.*  
-  
-&emsp;__Parameters (3):__
-* Radius&emsp;(Integer)&emsp;Default 5
-* Radius2 (<R1) &emsp;(Integer)&emsp;Default 0
-* Mode   :&emsp;Default [Standard]
-  * Standard
-  * 4 Sectors
-  * 8 Sectors
-  * 12 Sectors
-  * 16 Sectors
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-
-
-Here you can find an explantion of this filter: https://en.wikipedia.org/wiki/Kuwahara_filter  
-Moreover, to the main algorithm that use 4 squared subregions, it has been added the use of a number of Circular (subregions) Sectors.
-  
-&nbsp;
-### ![Image252](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/252.jpg)&emsp;KUWAHARA3
--252-&emsp;&emsp;
-*Non-linear smoothing filter that preserves edges (3 channels).*  
-  
-&emsp;__Parameters (3):__
-* Radius&emsp;(Integer)&emsp;Default 5
-* Radius2 (<R1) &emsp;(Integer)&emsp;Default 0
-* Mode   :&emsp;Default [Standard]
-  * Standard
-  * 4 Sectors
-  * 8 Sectors
-  * 12 Sectors
-  * 16 Sectors
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image043](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/043.jpg)&emsp;KUWANISO
--043-&emsp;&emsp;
-*Anisotropic Kuwahara (WIP).*  
-It uses 8 sectors with edge-flow angle orientation.  
-  
-&emsp;__Parameters (1):__
-* Radius&emsp;(Integer)&emsp;Default 1
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-
-
-It works very similar to the [standard Kuwahara filter](#KUWAHARA)
-The difference is that it works anisotropically, that is, so that the orientation of the central pixel is also taken into account.
-Practically, the 8 sectors of a circle are rotated according to the edge tangent flow.
-However, at the moment this algorithm is not working properly.  
-&nbsp;
-### ![Image234](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/234.jpg)&emsp;MARCHINGS
--234-&emsp;&emsp;
-*Experimental Marching Squares.*  
-  
-&emsp;__Parameters (2):__
-* Size/Radius&emsp;(Integer)&emsp;Default 20
-* Use Box mean  &emsp;(ON/OFF)&emsp;Default ON
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image047](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/047.jpg)&emsp;MEDIAN
--047-&emsp;&emsp;
-*Median Filter.*  
-  
-&emsp;__Parameters (6):__
-* Radius  &emsp;(Integer)&emsp;Default 5
-* No more used &emsp;(Integer)&emsp;Default 1
-* Circle Shaped&emsp;(ON/OFF)&emsp;Default OFF
-* Extra Iterations&emsp;(Integer)&emsp;Default 0
-* Threshold&emsp;(From 2 to 100)&emsp;Default 50
-* Precision:&emsp;Default [Standard (255)]
-  * Fast (128)
-  * Standard (255)
-  * Slow (320)
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image235](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/235.jpg)&emsp;MEDIAN3
--235-&emsp;&emsp;
-*Median Filter on 3 channels.*  
-  
-&emsp;__Parameters (6):__
-* Radius  &emsp;(Integer)&emsp;Default 5
-* No more used &emsp;(Integer)&emsp;Default 1
-* Circle Shaped&emsp;(ON/OFF)&emsp;Default OFF
-* Extra Iterations&emsp;(Integer)&emsp;Default 0
-* Threshold&emsp;(From 2 to 100)&emsp;Default 50
-* Precision:&emsp;Default [Standard (255)]
-  * Fast (128)
-  * Standard (255)
-  * Slow (320)
-
-
-Inputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]  
-&nbsp;
-### ![Image112](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/112.jpg)&emsp;MTBLUR
--112-&emsp;&emsp;
-*Motion BLUR (1 channel).*  
-  
-&emsp;__Parameters (2):__
-* Angle&emsp;(From -90 to 90)&emsp;Default 0
-* Blur Amount&emsp;(From 5 to 100)&emsp;Default 5
-
-
-Inputs: **1**&emsp;[Input]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Output]  
-&nbsp;
-### ![Image113](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/113.jpg)&emsp;MTBLUR3
--113-&emsp;&emsp;
-*Motion BLUR 3 channels.*  
-  
-&emsp;__Parameters (2):__
-* Angle&emsp;(From -90 to 90)&emsp;Default 0
-* Blur Amount&emsp;(From 5 to 100)&emsp;Default 5
-
-
-Inputs: **3**&emsp;[Input1]&emsp;[Input2]&emsp;[Input3]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[Output1]&emsp;[Output2]&emsp;[Output3]  
-&nbsp;
-### ![Image011](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/011.jpg)&emsp;PAINT
--011-&emsp;&emsp;
-*Set first 2  Input as Outputs of FLOW, and 3th as Source to 'paint' to.*  
-This must be used using the 2 output of FLOW Module and as 3rd input what we want to change
-Pratically it ''Blurs'' along the pixel flow angle.
-The ''Brush'' used is thin if pixels have an high magnitude, and trends to a disk if pixels have low magnitude (flat areas).  
-  
-&emsp;__Parameters (3):__
-* Brush Size&emsp;(Integer)&emsp;Default 3
-* Extra Iterations&emsp;(Integer)&emsp;Default 0
-* Smoothed&emsp;(From 0 to 100)&emsp;Default 0
-
-
-Inputs: **3**&emsp;[Magnitude]&emsp;[Angle]&emsp;[Source Channel]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Result]  
-&nbsp;
-### ![Image231](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/231.jpg)&emsp;SHAPEBLUR
--231-&emsp;&emsp;
-*Blur using shapes like Circle Square Hexagon ecc.*  
-  
-&emsp;__Parameters (3):__
-* Size/Radius&emsp;(Integer)&emsp;Default 20
-* Angle  &emsp;(From 0 to 180)&emsp;Default 0
-* Shape      :&emsp;Default [Disk]
-  * Disk
-  * Triangle
-  * Box
-  * Pentagon
-  * Hexagon
-  * Line 2
-  * Line 4
-  * Line 8
-  * Star
-  * Moon
-  * Heart
-  * Eye
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image232](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/232.jpg)&emsp;SHAPEBLUR3
--232-&emsp;&emsp;
-*Blur using shapes like Circle Square Hexagon ecc on 3 channels.*  
-  
-&emsp;__Parameters (3):__
-* Size/Radius&emsp;(Integer)&emsp;Default 20
-* Angle  &emsp;(From 0 to 180)&emsp;Default 0
-* Shape      :&emsp;Default [Disk]
-  * Disk
-  * Triangle
-  * Box
-  * Pentagon
-  * Hexagon
-  * Line 2
-  * Line 4
-  * Line 8
-  * Star
-  * Moon
-  * Heart
-  * Eye
-
-
-Inputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]  
-&nbsp;
-### ![Image067](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/067.jpg)&emsp;SNN
--067-&emsp;&emsp;
-*Symmetric Nearest Neighbour (Edge Preserving Smoothing).*  
-  
-&emsp;__Parameters (2):__
-* Radius  &emsp;(Integer)&emsp;Default 1
-* Extra Iterations&emsp;(Integer)&emsp;Default 0
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image068](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/068.jpg)&emsp;SNN3
--068-&emsp;&emsp;
-*RGB Symmetric Nearest Neighbour (Edge Preserving Smoothing).*  
-  
-&emsp;__Parameters (2):__
-* Radius  &emsp;(Integer)&emsp;Default 1
-* Extra Iterations&emsp;(Integer)&emsp;Default 0
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image150](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/150.jpg)&emsp;SPINBLUR
--150-&emsp;&emsp;
-*Spin Blur.*  
-  
-&emsp;__Parameters (4):__
-* Tenths of Angle&emsp;(Integer)&emsp;Default 40
-* Center X&emsp;(From 0 to 1000)&emsp;Default 500
-* Center Y&emsp;(From 0 to 1000)&emsp;Default 500
-* high Quality&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image151](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/151.jpg)&emsp;SPINBLUR3
--151-&emsp;&emsp;
-*Spin Blur (3 channels).*  
-  
-&emsp;__Parameters (4):__
-* Tenths of Angle&emsp;(Integer)&emsp;Default 40
-* Center X&emsp;(From 0 to 1000)&emsp;Default 500
-* Center Y&emsp;(From 0 to 1000)&emsp;Default 500
-* high Quality&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image107](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/107.jpg)&emsp;THRBLUR
--107-&emsp;&emsp;
-*Threshold Gaussian Blur.*  
-  
-&emsp;__Parameters (5):__
-* Radius&emsp;(Integer)&emsp;Default 2
-* R Cents&emsp;(From 0 to 99)&emsp;Default 0
-* Threshold&emsp;(From 1 to 999)&emsp;Default 1
-* Extra Iterations&emsp;(Integer)&emsp;Default 0
-* Select Approximation (Speed)     :&emsp;Default [Exact (Slow)]
-  * Exact (Slow)
-  * Separable
-  * PoissonDisk 6%R
-  * PoissonDisk 8%R
-  * PoissonDisk 10%R
-  * PoissonDisk 12%R
-  * PoissonDisk 15%R
-
-
-Inputs: **1**&emsp;[Input]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Output]  
-&nbsp;
-### ![Image108](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/108.jpg)&emsp;THRBLUR3
--108-&emsp;&emsp;
-*Threshold Gaussian Blur, 3 channels.*  
-  
-&emsp;__Parameters (5):__
-* Radius&emsp;(Integer)&emsp;Default 2
-* R Cents&emsp;(From 0 to 99)&emsp;Default 0
-* Threshold&emsp;(From 1 to 999)&emsp;Default 1
-* Extra Iterations&emsp;(Integer)&emsp;Default 0
-* Select Approximation (Speed)     :&emsp;Default [Exact (Slow)]
-  * Exact (Slow)
-  * Separable
-  * PoissonDisk 6%R
-  * PoissonDisk 8%R
-  * PoissonDisk 10%R
-  * PoissonDisk 12%R
-  * PoissonDisk 15%R
-
-
-Inputs: **3**&emsp;[Input1]&emsp;[Input2]&emsp;[Input3]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[Output1]&emsp;[Output2]&emsp;[Output3]  
-&nbsp;
-### ![Image061](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/061.jpg)&emsp;TILTSHIFT
--061-&emsp;&emsp;
-*Fake Miniature - ToyEffect - Good with 'Panoramas' Pictures.*  
-Classic Fake Miniature - ToyEffect .  
-  
-&emsp;__Parameters (4):__
-* Horizon&emsp;(From 1 to 99)&emsp;Default 50
-* Amount&emsp;(From 1 to 200)&emsp;Default 100
-* Saturation&emsp;(From 0 to 100)&emsp;Default 25
-* Shape    :&emsp;Default [Horizontal]
-  * Horizontal
-  * Circle
-  * Ellipse
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image201](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/201.jpg)&emsp;VMOTIONBLUR
--201-&emsp;&emsp;
-*Video Motion blur. Use only with videos frames.*  
-  
-&emsp;__Parameters (1):__
-* Motion &emsp;(From 1 to 99)&emsp;Default 80
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image110](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/110.jpg)&emsp;ZMBLUR
--110-&emsp;&emsp;
-*ZOOM BLUR (1 channel).*  
-  
-&emsp;__Parameters (4):__
-* Center X&emsp;(From -200 to 200)&emsp;Default 0
-* Center Y&emsp;(From -200 to 200)&emsp;Default 0
-* Blur Amount&emsp;(From 1 to 100)&emsp;Default 1
-* Progressive = Blur More far from center      :&emsp;Default [Constant]
-  * Constant
-  * Progressive
-  * Prog. Squared
-  * Prog. Squared 2
-
-
-Inputs: **1**&emsp;[Input]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Output]  
-&nbsp;
-### ![Image111](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/111.jpg)&emsp;ZMBLUR3
--111-&emsp;&emsp;
-*ZOOM BLUR 3 channels.*  
-  
-&emsp;__Parameters (4):__
-* Center X&emsp;(From -200 to 200)&emsp;Default 0
-* Center Y&emsp;(From -200 to 200)&emsp;Default 0
-* Blur Amount&emsp;(From 1 to 100)&emsp;Default 1
-* Progressive = Blur More far from center      :&emsp;Default [Constant]
-  * Constant
-  * Progressive
-  * Prog. Squared
-  * Prog. Squared 2
-
-
-Inputs: **3**&emsp;[Input1]&emsp;[Input2]&emsp;[Input3]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[Output1]&emsp;[Output2]&emsp;[Output3]  
-***
-# MISC
-&nbsp;
-### ![Image249](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/249.jpg)&emsp;DRAWTEXT
--249-&emsp;&emsp;
-*Basic Text Drawer.*  
-  
-&emsp;__Parameters (10):__
-* Text&emsp;Default 0
-* Font :&emsp;Default [Segoe UI]
-  * Segoe UI
-  * Segoe UI B
-  * Courier New
-  * Courier New B
-  * Comic Sans
-  * Comic Sans B
-* Font Height &emsp;(Integer)&emsp;Default 12
-* color R&emsp;(From 0 to 1000)&emsp;Default 500
-* color G&emsp;(From 0 to 1000)&emsp;Default 500
-* color B&emsp;(From 0 to 1000)&emsp;Default 500
-* rect X&emsp;(From 0 to 1000)&emsp;Default 250
-* rect Y&emsp;(From 0 to 1000)&emsp;Default 250
-* rect Width&emsp;(From 0 to 1000)&emsp;Default 250
-* rect Height&emsp;(From 0 to 1000)&emsp;Default 250
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image009](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/009.jpg)&emsp;FLOW
--009-&emsp;&emsp;
-*Calc Gradient Flow - Outputs 1-Magnitude, 2-Angle (Range 0-1).*  
-This compute for the given input the Angle and Magnitude of the pixels Flow. .  
-  
-&emsp;__Parameters (2):__
-* Smooth&emsp;(Integer)&emsp;Default 0
-* Smooth Mode    :&emsp;Default [Standard]
-  * Standard
-  * Advanced
-
-
-Inputs: **1**&emsp;[Input]&emsp;&emsp;&emsp;
-Outputs: **2**&emsp;[Magnitude]&emsp;[Angle]  
-&nbsp;
-### ![Image027](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/027.jpg)&emsp;HUE-HARM
--027-&emsp;&emsp;
-*HUE Harmonizer (Input 1 = HUE, Input 2 = Saturation).*  
-Harmonize HUE in several ways. (Input 1 = HUE, Input 2 = Saturation)
-It creates a circular Histogram of Hue weighted by Saturation.
-Then Finds the Scheme rotation that best match the histogram.
-And changes the Hue according to Scheme angles.
-(Works better with Quasimondo-HSL colorspace)
-Auto: Auto select best scheme to apply.
-.  
-  
-&emsp;__Parameters (2):__
-* Scheme      :&emsp;Default [Auto (Scheme)]
-  * Auto (Scheme)
-  * [1]X 90 90 90 90
-  * [2]X 120 60 120 60
-  * [3]Y 90 135 135
-  * [4]Y 120 120 120
-  * [5]L 60 300
-  * [6]L 90 270
-  * [7]L 120 240
-  * [8]L 138 222
-  * [9]I 180 180
-  * [10] Penta
-  * [11] Hexa
-* Interpolate&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **2**&emsp;[HUE]&emsp;[Saturation]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[HUE]  
-&nbsp;
-### ![Image208](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/208.jpg)&emsp;LENS
--208-&emsp;&emsp;
-*Camera Distorsion.*  
-  
-&emsp;__Parameters (2):__
-* Stength  &emsp;(From -250 to 3000)&emsp;Default 150
-* Quality mode      :&emsp;Default [raw]
-  * raw
-  * bilinear
-
-
-Inputs: **3**&emsp;[R ]&emsp;[G ]&emsp;[B ]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R ]&emsp;[G ]&emsp;[B ]  
-&nbsp;
-### ![Image209](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/209.jpg)&emsp;MAGNIFIER
--209-&emsp;&emsp;
-*Magnifier Glass.*  
-  
-&emsp;__Parameters (4):__
-* Size  &emsp;(From 2 to 100)&emsp;Default 10
-* Zoom Factor &emsp;(From 100 to 1000)&emsp;Default 400
-* Pos X  &emsp;(From -1000 to 1000)&emsp;Default 0
-* Pos Y&emsp;(From -1000 to 1000)&emsp;Default 0
-
-
-Inputs: **3**&emsp;[R ]&emsp;[G ]&emsp;[B ]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R ]&emsp;[G ]&emsp;[B ]  
-&nbsp;
-### ![Image197](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/197.jpg)&emsp;PLASTICWRAP
--197-&emsp;&emsp;
-*Plastic Wrap Effect.*  
-  
-&emsp;__Parameters (5):__
-* Light X&emsp;(From -100 to 100)&emsp;Default 100
-* Light Y&emsp;(From -100 to 100)&emsp;Default -100
-* Details &emsp;(From 0 to 100)&emsp;Default 50
-* Ref. Power&emsp;(From 2 to 50)&emsp;Default 10
-* Intensity &emsp;(From 10 to 100)&emsp;Default 100
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image262](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/262.jpg)&emsp;ROTATE
--262-&emsp;&emsp;
-*Basic Rotate and Zoom.*  
-  
-&emsp;__Parameters (4):__
-* X Center &emsp;(From -100 to 100)&emsp;Default 0
-* Y Center &emsp;(From -100 to 100)&emsp;Default 0
-* Rotation&emsp;(From -180 to 180)&emsp;Default 45
-* Zoom&emsp;(From 100 to 5000)&emsp;Default 1000
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image239](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/239.jpg)&emsp;SKIN
--239-&emsp;&emsp;
-*Skin tone adjust  (WIP).*  
-  
-&emsp;__Parameters (5):__
-* SkinAdjust&emsp;(From -100 to 100)&emsp;Default 20
-* MaxHueShift&emsp;(From 0 to 100)&emsp;Default 25
-* SkinHue&emsp;(From 0 to 100)&emsp;Default 5
-* SkinHueThreshold&emsp;(From 0 to 100)&emsp;Default 40
-* MaxSaturationShift&emsp;(From 0 to 100)&emsp;Default 0
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image236](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/236.jpg)&emsp;SPHERE
--236-&emsp;&emsp;
-*From flat picture to sphere (WIP).*  
-  
-&emsp;__Parameters (6):__
-* Rot X&emsp;(From -180 to 180)&emsp;Default 0
-* Rot Z&emsp;(From -180 to 180)&emsp;Default 0
-* Amplitude (X)&emsp;(From 180 to 360)&emsp;Default 180
-* BackGround:&emsp;Default [Black]
-  * Black
-  * Blurred
-* Hi Quality  &emsp;(ON/OFF)&emsp;Default OFF
-* Video Rot. Speed&emsp;(From -200 to 200)&emsp;Default 0
-
-
-Inputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]  
-&nbsp;
-### ![Image244](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/244.jpg)&emsp;STRAIGHTEN
--244-&emsp;&emsp;
-*Auto Straighten ( Rotate along horizon ) WIP...*  
-  
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image256](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/256.jpg)&emsp;TINYPLANET
--256-&emsp;&emsp;
-*Tiny Planet effect.*  
-  
-&emsp;__Parameters (9):__
-* Mode   :&emsp;Default [Full Circle]
-  * Full Circle
-  * Half Circle
-* Planet Size&emsp;(From 50 to 200)&emsp;Default 100
-* Center X&emsp;(From -100 to 100)&emsp;Default 0
-* Center Y&emsp;(From -100 to 100)&emsp;Default 0
-* Sky Repeat &emsp;(ON/OFF)&emsp;Default OFF
-* Inverse&emsp;(ON/OFF)&emsp;Default OFF
-* Falloff&emsp;(From -200 to 200)&emsp;Default 0
-* Overlap ends&emsp;(From 0 to 100)&emsp;Default 0
-* Antialias &emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
 
 
 <details open>
-<summary> (Expand/Collapse)
+<summary> Update 0.3.3000 (12-Jul-2020)</summary>
+  
 
-**See more ...**
-</summary>
+[Modules]
+  - New: MIX4: Mix 4 channels by wheighted sum and other ways.
 
-Here you can see some images created using TinyPlanet Module.
-
-![IMAGE](https://lh3.googleusercontent.com/JxYKZouO5Dx58RMXZdVVEmIIRXm1Gb3V6Kcz5D3pAluV0fPU-sPLiEv5sAskalQHlsF2kgpPvTbQM2GzyxgDON14_ukRrQtIRFUpp4KFpYk4s8-mmRRPpY1FJE439M0TA_HfGyft36PQQH7qdX0hpMgpsmppZpiHKTgTsCVwsSXeU4coS7C-TpIoQ4LYVNQkMd41mGTm5fmtrprrxHfNA2kIm4t4UCNWyNIu1VoIruvc8MHPWXjnF3QdeuGLGosSuOAmXHqbWzEMsAQDGu9HB4aYydUJkd4ge_SyD2c8DY7xAqR2CzZQH5hh4KcMpEOslhiDKMD_U298ncpIH4KeIrfZ0cClAnZW3kXHauJf9o2ZnYugFL-XeyGpRSMqrXsdnx1OJrf58BC34z0SR-p13Zw0wm59tb69mDqsuq_qlTl5szPT0XXaDd9F72NbS28slKdMT1pUSpk5vqOpRmiLmL2rLHx-5q-khn9EWmDI4yeBA7TempOPfy6b8IEXgZDhKe-WbnrAEvvUxBNl7_CpPDJy1taWLZ1HYaS1_3TBzbcZr3nShLlappmkm3eHkJc_raimNnn_e3bwJGqieOagNVHuFPLa6rA2EO4j2MLW-lKhslf-EWYEwAF2iiT4Xzr49V7LUWI3nO9wVOAOoFiRJCJyPTRaV5-XIjnejMzKdtdiNvIPr2HzmUY=w781-h661-no)
-
-![IMAGE](https://lh3.googleusercontent.com/Bd2BF27d9iQXX3wVIBMKvAtoUE7pjlRClAsw_fzSq-Wg56olVbzINezyzhq3X6G0QxWdmoytk2G97PKsIylFsaKEBufb7JsRyZpD9q1PDyoRbx9iLTM9opKYgXeKDrNVpifdPPCXroWSoJSt2e9lhCoc57xuQ8MDhZnxgLF2gBbFiqhupH7x4npux1D7PZSneZl4dUQuxRt796AcZat3QrC9VqYBqxudAcvVqJHyr0Ed52-uhqS7br-eXwPZn4B3NS3KGczSJQhcvTn89LQ-a_tjX48lM08Dg_NCaCLhDzlJPVEfjVtbHkGr3CNCu52id5ZDguFVboRnf3k56rXYDYQPO2BQ2iOq3BVHs3x5YcZ5jfpX72191ETVcwMRNcrBzyTfLLlIf5khDfSrcipvBwc7Vq0X6TZHSXS5L5uFHI0zFKB7jzikuMJbu2pd-u1HcIiiUkKQzkrsIgAh_DlRNaEt0nxnTrmmNlDvq6zqHJLlCiZABqiewZSEcfSuX9-b6BnE-2clP75M3gxBD8JCtZvIhAWTT3qe2XEoZWkrX2dRz5QuzfCRdF0YA_bCTT-Pcx8QSTuHVGoA-PLKOIk0WzZKHw6HK9iG5lscWSX9sOmRE3n1reMDZapFxrtnVO24dtceR3CfhYnu38O3hpzNiLR4zjFw33TdTGAuUwOhxE-NdbmV8vyt8ts=w652-h661-no)
-
+[Other]
+  - Copy output image to the Clipboard using CNTRL-W.
+  - Basis setup for "no user manual operations" for update.
+  - vbRichClient: Newest Version 5.0.78
+  
 </details>
-
   
-&nbsp;
-### ![Image226](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/226.jpg)&emsp;VSPLIT
--226-&emsp;&emsp;
-*Split Before and after (Useful for Videos).*  
-  
-&emsp;__Parameters (1):__
-* &emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **6**&emsp;[R left]&emsp;[G left]&emsp;[B left]&emsp;[R right]&emsp;[G right]&emsp;[B right]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[red ]&emsp;[green ]&emsp;[blue ]  
-***
-# ART
-&nbsp;
-### ![Image265](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/265.jpg)&emsp;CARTOONIZE
--265-&emsp;&emsp;
-*Miorsoft CartoonizeMe V2 Effect.*  
-Effect like Miorsoft CartoonizeMe V2 ( https://miorsoft.github.io/Site/CartoonizeMe/index.html ).  
-  
-&emsp;__Parameters (1):__
-* Iterations     :&emsp;Default [2 Iter]
-  * 1 Iter
-  * 2 Iter
-  * 3 Iter
-  * 4 Iter
-  * 5 Iter
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image211](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/211.jpg)&emsp;FRACTALIZE
--211-&emsp;&emsp;
-*Experimental picture to fractal.*  
-  
-&emsp;__Parameters (3):__
-* Real&emsp;(From -200 to 200)&emsp;Default -78
-* Imm.&emsp;(From -200 to 200)&emsp;Default -12
-* Randomize &emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **3**&emsp;[R ]&emsp;[G ]&emsp;[B ]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R ]&emsp;[G ]&emsp;[B ]  
-&nbsp;
-### ![Image121](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/121.jpg)&emsp;MOSAIC
--121-&emsp;&emsp;
-*WIP.*  
-  
-&emsp;__Parameters (2):__
-* Tile Size&emsp;(From 7 to 50)&emsp;Default 9
-* Voronoi&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image202](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/202.jpg)&emsp;NNART
--202-&emsp;&emsp;
-*Experimental Neural network reconstruction  (SLOW!).*  
-  
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image159](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/159.jpg)&emsp;OILPAINT
--159-&emsp;&emsp;
-*Oil Painting classic effect.*  
-  
-&emsp;__Parameters (2):__
-* Radius&emsp;(Integer)&emsp;Default 4
-* Fast Mode&emsp;(ON/OFF)&emsp;Default ON
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image160](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/160.jpg)&emsp;OILPAINT3
--160-&emsp;&emsp;
-*Oil Painting classic effect (3Channels).*  
-  
-&emsp;__Parameters (2):__
-* Radius&emsp;(Integer)&emsp;Default 4
-* Fast Mode&emsp;(ON/OFF)&emsp;Default ON
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image044](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/044.jpg)&emsp;PENCIL
--044-&emsp;&emsp;
-*Pencil Drawing    (Still Developing).*  
-  
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image122](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/122.jpg)&emsp;PHOTOMOSAIC
--122-&emsp;&emsp;
-*WIP DO NOT USE !!!! Tile Photo Mosaic Artwork   (WIP).*  
-  
-&emsp;__Parameters (5):__
-* Folder Path&emsp;Default 0
-* Tile Size&emsp;(From 8 to 40)&emsp;Default 8
-*    :&emsp;Default [As Source]
-  * As Source
-  * 4:3
-  * 3:4
-* Tile Placement mode   :&emsp;Default [Standard]
-  * Standard
-  * Brick
-  * Circle
-* OutPut Size&emsp;(From 200 to 5000)&emsp;Default 200
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image063](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/063.jpg)&emsp;PIXELATE
--063-&emsp;&emsp;
-*Pixelate.*  
-Just a simple Pixelate filter (including gap).  
-  
-&emsp;__Parameters (2):__
-* Dot Size&emsp;(From 1 to 32)&emsp;Default 8
-* Gap Size&emsp;(From 0 to 16)&emsp;Default 0
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image241](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/241.jpg)&emsp;PUZZLE
--241-&emsp;&emsp;
-*Jigsaw Puzzle.*  
-Thanks to Olaf Schmidt.  
-  
-&emsp;__Parameters (1):__
-* N Pieces&emsp;(Integer)&emsp;Default 6
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image223](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/223.jpg)&emsp;Q-BERTIFY
--223-&emsp;&emsp;
-*Q-Bert effect.*  
-  
-&emsp;__Parameters (2):__
-* Block Size&emsp;(From 5 to 50)&emsp;Default 20
-* Just hexagons&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **3**&emsp;[R ]&emsp;[G ]&emsp;[B ]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[red ]&emsp;[green ]&emsp;[blue ]  
-&nbsp;
-### ![Image213](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/213.jpg)&emsp;STIPPLE2
--213-&emsp;&emsp;
-*Stipple effect. WIP. To use only with video frames.*  
-  
-
-
-Inputs: **1**&emsp;[In ]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out ]  
-&nbsp;
-### ![Image210](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/210.jpg)&emsp;STIPPLING
--210-&emsp;&emsp;
-*Stippling (static) based on Poisson disc distribution.*  
-  
-&emsp;__Parameters (6):__
-* Dot Size&emsp;(From 25 to 100)&emsp;Default 25
-* 'White' Distance&emsp;(From 10 to 50)&emsp;Default 25
-* Contrast&emsp;(From 100 to 400)&emsp;Default 100
-* 'White' Threshold&emsp;(From 800 to 1000)&emsp;Default 1000
-* Black background&emsp;(ON/OFF)&emsp;Default OFF
-* Display N Points&emsp;(ON/OFF)&emsp;Default ON
-
-
-Inputs: **1**&emsp;[In ]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out ]  
-&nbsp;
-### ![Image245](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/245.jpg)&emsp;STIPPLING2
--245-&emsp;&emsp;
-*Stippling (voronoi based). Very good !.*  
-Basically this algorithm adds and removes points according to their density (Darkness) of area. Movement of the points is done by iterating the computation of the Voronoi diagram.  
-  
-&emsp;__Parameters (2):__
-* Dot Size&emsp;(From 25 to 100)&emsp;Default 30
-* Previous State&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **1**&emsp;[In ]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out ]  
 
 
 <details open>
-<summary> (Expand/Collapse)
+<summary> Update 0.3.2980 (27-May-2020)</summary>
+  
 
-**See more ...**
-</summary>
+[Modules]
+  - NEW: VRLC : Variable Radius Local Contrast (Replaced LCv2 Module).
+  - NEW: VRLC3: Variable Radius Local Contrast (3 Channels).
+  - NEW: Cartoonize: Miorsoft CartoonizeMe V2 Effect. (Replaced CartV2 Module).
+  - NEW: Rotate: Basic Rotate and Zoom.
+  - NEW: SMH:  Shadows Midtones and Highlights Tweak.
+  - NEW: SMH3: Shadows Midtones and Highlights Tweak (3 Channels)
+  - NrmlzdVec: Added "Low Values Desaturation" Option
+  - Borders: Renamed to Vignette.
 
-Here you can see an example of the Effect.
-
-![IMAGE](https://lh3.googleusercontent.com/1VeeQ7WyhXNSOAL8UWnp3IhoftEXXSHzUcsjrvI8VqbVAZ0MAOSTgZwhnAr0U7SEOkzO2V8juL0wee2mZUmIsdbcUH2-VY147LYkBzdiYufFVSPn6ORiKierUxRvJLz32KA72_uiFjkzlVLeCATHFyFpvhXKGvZp4k_LpT8Ts7aLzTLuHaK67t8UrVBCdwSYQcBQSXERKwcMC8RDUzd76gHyNHuHU98UfpMeiBIOnidgyyydeu3mbQL2FUrkZgzaJqX-Ivbbj_r-6XqtzWAZAgZJgM1fmOMeUnItcuK2Lp_VcFpXgC39nIBu7v_o89b45Ixs1y5FFGWvPep4NhSufAlVILNhK8g0kfoXK7cdmGBCqyOYVAVFOtiaZzmH4XJp8LAZHfvUtGr4aF7BD5pxEmMsg83HReuCjUGs23ZZlV65UDP1fV7yFkGjCkW4UpMYEpoZnnwe5PxmVYPaLfqaJMiKG6gePoqkm3MmFicg2qdvvZJfb9Q78_dnVICBXWDdvQR_k6URZ76b7-BjYFHTyaFhvBt-H7jfNJ9XwVu1rCQiJJtUnF7H6JI7hH38SMz0-j4aQCCv8qkV0sfIwRV6IXeDEPbGBygGsxfglgZJj4Um0AVFTWZTYaPuay0D-smBf4TqYSqNmUpJZpdVnAtcX4f71_aUsMWtbM_eYsSMXaRA-j4o1Kufyqh5u3_tJYLBfRmZUKIVCkhgMVkItPwwi2mrfObIE-nTVWbCG-izRhTfBvSj=w991-h656-no)
-
-![IMAGE](https://lh3.googleusercontent.com/1cwFuJz8Mb0-if6zFG6kQEYv2c7X7itfTFnP62GtyQHJqq2qru9s5VCUMsOshv7OpfIIqlFlftNKMz6tXGWHc0Ow0SDVDw99kq-67nPseYnIsmlX9O1KlB5lLpQc-5hTxoXN09u3zXDYKuQMD_DiGx7ipu8uikg1Fh895T9dTq7UNIZ6jOlMn4WrHY7MH6iTJN2p5B4V-T5W1HOAVRaIV78jdtCo5-QiYkdUYP6Nsg2oyah58ja3s2TiZxD35C7XnvNdhkJLp2FYOhH0bBd4na1oQ_pvOknWOdjzh3XEqVn1vFlX778RGpvYRfziuUvxqnKX384cnvM8zYeaddLTBVQizCdYT5fdespOfy32Uk95hYK7LTv5_GkEie_vc8DXcXJ1Nob39uQMd8C3pvWGpk2Y7ocofzeEeXHgd4vQwM5usDSeUnaLCn9KGTk9uNiMMJGQQ3kcfSP7lAKOvKTpcwvnnkW4ROLc97fx9iiDC9PYNC0fwlL29bxTYro4JU9bxezMfrWHW-U4YHBUBZfcaiAF_NoMOY8p_Iv34zawfpO8veW5M7Pc4A4wu5zhlyUk9BrKayVieNfuLsTk-z20ZZ4uqOWaOJg7W3or9PtFu_OEvCCPITJ9fvBf4FDej_CdrcL6q2awunpCVHWCU_f7-wxlVTTNzlYnnYplmOK2zGsPOp5sQyz8fCNhvAEN-tQZy0Hzppm6B4eZR2IPPL7fDS1c8wNIhNGVAuwStcv4ISvv6AzF=w726-h656-no)
-
+[Other]
+  - Added "Lock Image Zoom" to Lock Image size when Zooming UI with CNTRL-MouseWheel.
+  - vbRichClient: Newest Version 5.0.76
+  - Minor Improvements on Custom-MsgBox and Auto-Arrange.
+  
 </details>
-
   
-&nbsp;
-### ![Image175](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/175.jpg)&emsp;VORONOI
--175-&emsp;&emsp;
-*Experimental Voronoi Tassellation.*  
-  
-&emsp;__Parameters (1):__
-* Density &emsp;(From 25 to 1000)&emsp;Default 100
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image261](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/261.jpg)&emsp;XBIRO
--261-&emsp;&emsp;
-*Aristic Biro.*  
-  
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image191](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/191.jpg)&emsp;XCHORD
--191-&emsp;&emsp;
-*'Chord Effect'.*  
-Petros Vrellis Chord Effect   .  
-  
-&emsp;__Parameters (7):__
-* Passes Density&emsp;(From 50 to 150)&emsp;Default 120
-* N of Nails&emsp;(From 180 to 540)&emsp;Default 360
-* Precision     :&emsp;Default [Medium]
-  * Fast
-  * Medium
-  * Exact (Slow)
-* Shape     :&emsp;Default [Circle]
-  * Circle
-  * Ellipse
-  * Rect
-  * (4)Square
-  * 5 Side
-  * 6 Side
-  * 7 Side
-  * 8 Side
-  * 9 Side
-  * 10 Side
-  * 11 Side
-  * 12 Side
-* Contrast&emsp;(From 20 to 180)&emsp;Default 100
-* String Thickness&emsp;(From 10 to 150)&emsp;Default 12
-* Output TXT&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image260](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/260.jpg)&emsp;XCHORDEX
--260-&emsp;&emsp;
-*WIP (Do Not use) 'Color Chord Effect'.*  
-Color Petros Vrellis Chord Effect   .  
-  
-&emsp;__Parameters (7):__
-* Passes Density&emsp;(From 50 to 150)&emsp;Default 120
-* N of Nails&emsp;(From 180 to 540)&emsp;Default 360
-* Precision     :&emsp;Default [Medium]
-  * Fast
-  * Medium
-  * Exact (Slow)
-* Shape     :&emsp;Default [Circle]
-  * Circle
-  * Ellipse
-  * Rect
-  * (4)Square
-  * 5 Side
-  * 6 Side
-  * 7 Side
-  * 8 Side
-  * 9 Side
-  * 10 Side
-  * 11 Side
-  * 12 Side
-* Contrast&emsp;(From 20 to 180)&emsp;Default 100
-* String Thickness&emsp;(From 10 to 150)&emsp;Default 12
-* Output TXT&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]  
-&nbsp;
-### ![Image237](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/237.jpg)&emsp;XFRACT
--237-&emsp;&emsp;
-*Do NOT Use WIP!!!.*  
-  
-
-
-Inputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]  
-&nbsp;
-### ![Image100](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/100.jpg)&emsp;XMESH
--100-&emsp;&emsp;
-*Creates a Mesh by selecting the most relevant points and drawing them according to proximity.*  
-  
-&emsp;__Parameters (1):__
-* N Points&emsp;(From 1000 to 10000)&emsp;Default 1000
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image193](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/193.jpg)&emsp;XPAINTER
--193-&emsp;&emsp;
-*Painter Effect.*  
-  
-&emsp;__Parameters (2):__
-* Tool     :&emsp;Default [Brush]
-  * Brush
-  * Felt-tip pen
-* Opacity&emsp;(From 10 to 100)&emsp;Default 55
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image238](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/238.jpg)&emsp;XPAINTER2
--238-&emsp;&emsp;
-*Painter Effect (2nd).*  
-  
-&emsp;__Parameters (2):__
-* Coarse Length&emsp;(From 3 to 20)&emsp;Default 6
-* Fine Length&emsp;(From 6 to 20)&emsp;Default 10
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
 
 
 <details open>
-<summary> (Expand/Collapse)
+<summary> Update 0.3.2850 (12-Apr-2020)</summary>
+  
 
-**See more ...**
-</summary>
+[Modules]
+  - New: xBrio: Experimental Biro effect.
+  - FLOWPaint; FLOWPaint3: Added 'Spiky' option.
+  - PNGout: Now works with "Save Before and After" option.
 
-Here you can see some images created using __xPAINTER2 00__ project.
-
-![IMAGE](https://lh3.googleusercontent.com/kD5p0lMzcdtIa2AdTtZbXH9T42zl7p9TUV49HE4qyNo0lqImB7DsbnB7ZGQoy_bDJjKBp1zCvD5v7gTO6iRvAwFs51CLlRfZE3qM6jLmZVm3NAM2XJNG9lY7Fn9QuIn9B2u_tAh21xmDtV-ZrLHmv7ypq7GTfkH-xyu29UxKRCxpMnluCNvqJ7-9K-fneV6W-fSxuXQUsSxwKUmqylX551sQjl8L_Dw0HYxTsp0o5fX18YPXrr_eBLATVRdcfJErU_8nJPBIyZMcBrGWzkhe11V6eZ5J1f8dWgvcFeKGjjM1nBOc2-uP5jqzGKI5jjJU2Iq0n70icw0bUjys0OgeH2A65RrAgCnINDArgIS6XEsu3BzwNVFGdNC7nIvAu8ha05DT1MvE3Zz3sIEVeuDs0HTZpW0YUQtFq_se_wHJRrTtenf7ANE0Idmc1CbziOMgj0rb_zrtLjckxuwUuFkqGAarPk0TBgWxVCorVTwPuHeyKqgINPAOY9w2YuHBEvAZmTGriNRjIl8ZhCApkcg7C3s3uXqn9No82xfbMC1cBcAMunPIQr5p8RXnXb5XlSqcFsvOanO2Q9_j9-cvJxVIWhCuZVRf4p5O-toDtLpT_Z7fG4nhObKHh-uoWd_D_HIpj_F3LGBpO9buzD6NnllznTNVe_0vzn_OFQC9giaD4YB4DgT0hVAWwuA-Lsw-WRe5UxIouR4ric7Q7Nd4Q5-RjX_jvz6AZCuZlNi-65WisESd__6r=w1024-h579-no)
-
-![IMAGE](https://lh3.googleusercontent.com/ptTFPRzSHlUKgi2_GMTVTU9QrRG21u_vAabFbJi_LkvOFpVMR1X9NOPHvhkG6QOUc2_afVVws1jCZKTaulSqgl5dgcSwXjv6d9jhnPSHigdDmAmrYkyupSD8fkqCDpwhgpaNL-qny5XN6PVNxexZzreHC5ActsRyI9Zyf18CKhZrdOi1M_4_FuBBbsjpiD8LzaE0-dy-oDBi4h2Wt2wrPTFTMP-V7D-SfDuDgQQTf2n-4tkSE9BGyGXusdfJHIgOv54ZEBIVEg7X57lW0ofIlGCQaz1xCexWlaGaMrdW3mrwtee8cmWLKK9C3SgO47B0L7QVPBDc5SpgHYbaGJ0EEtGhKmiwZnys49OqFlgJCVkmEIO6iyVC_SFVcLZMHgsdQTYidKgb6YjlnQqHrvp3rni2m6RtoBWo4SLlZ-Kx5ojOg6YfunUlI6jTuFU_UiZ0pMfkiAhHr7WxQ0hJBHhDHzmmqHNChf_CZC8Tw2SYuPFDTn61jhfbO2NOIoi1SM3BuPI_WuvRggIJf4kW5MLLO-0WTZQ3JS4K9mybJ3GQVe5E8-NsVsa7DmV011YkIcm1RxwuZ6ZFFht-7fleBcWls7wgVIpbV03c18EgeQp2HVrtHUrHWGtDddfZ7wUILSs-zUDR4tPX4808zzodlb151BQ_s4QFYSs6isyXYjIharGcbY7PMMyvndwoSOcokkxhsCOmuxrqH_Eyu-IbXD0A5rRuCPzfJ2a3oZqv1Je37T8LosvU=w549-h656-no)
-
+[Other]
+  - Added "online-Help" button on Form FX selector.
+  - Small changes to Kmeans modules.
+  
 </details>
+  
+
+
+<details open>
+<summary> Update 0.3.2795 (21-Feb-2020)</summary>
+  
+
+[Modules]
+  - New: FLOWPaint:  Compute ETF and paint along it (Similar to BilaOA)
+  - New: FLOWPaint3: Compute ETF for each of the 3 channels and paint along them. (Similar to BilaOA3)
+  - New: TinyPlanet: Simple TinyPlanet effect.
+  - New: Script11: Experimental VB6-Script processing for 1 inp 1 out channel.
+  - New: Script33: Experimental VB6-Script processing for 3 inps 3 outs channels.
+  - stdDEV: Added "Scaled Radius" and "Circle Shaped" options.
+  - DoG: Bug fix (R-Ratio) update 0.3.1264 (28-Sep-2018)
+
+[Other]
+  - vbRichClient: Newest Version 5.0.74.
+  - Cleanup unused Module Output Memory.
+  - Increased max Photo Size.
+  - Backend UI optimizations.
+  
+</details>
+  
+
+
+<details open>
+<summary> Update 0.3.2726 (03-Feb-2020)</summary>
+  
+
+[Modules]
+  - FastEPS; FastEPS3: Added Gaussian Range Weight
+
+[Other]
+  - Small fixes (CenterOn)
+  
+</details>
+  
+
+
+<details open>
+<summary> Update 0.3.2705 (05-Dec-2019)</summary>
+  
+
+[Modules]
+  - New: Falloff: Nice Curve (can be S-Shaped).
+  - New: Falloff3: Nice Curve (can be S-Shaped) (3 channels).
+  - BLUR; BLUR3: Added 'Scaled Radius' option.
+  - MIX3; Added 'global mean' and 'Glb Gray BT601'
+  - KuwANISO: Improved.
+
+[Other]
+  - Faster Startup: Avoid writing (icons) contents to Disk.
+  - UI: blinking disconnected inputs.
+  
+</details>
+  
+
+
+<details open>
+<summary> Update 0.3.2671 (22-Nov-2019)</summary>
+  
+
+[Modules]
+  - New: Drawtext: Basic text on image.
+  - New: Nrmlzd.vec: Vector Normalization.
+  - New: Kuwahara3: 3 Channels Kuwahara.
+  - New: BilaOA3: Orientation Aligned Bilateral Filter on 3 channels.
+  - Kuwahara: Added various Sectors-Modes.
+  - KuwANISO: New algorithm. (WIP)
+  - DoGbyF and BilaOA: faster.
+  - Mix2; Mix2x3 added Vivid Light.
+  - Quantize: Added various Uniform Soft Staircase.
+  - PNGout: renamed to PNGoutA.
+  - New: PNGOut: Save as PNG without the Alpha input Channel.
+
+[Other]
+  - Internal Changes: SaveProject function.
+  - Modules and other minimal UI changes.
+  - Lock UI while filtering projects List.
+  - Slight change on Lab2RGB color space conversion.
+  - Implemented Stretch Project-flow to Window Size (Not applied).
+  
+</details>
+  
+
+
+<details open>
+<summary> Update 0.3.2553 (20-oct-2019)</summary>
+  
+
+[Modules]
+  - New: xPencil2: Artistic pencil draw.
+  - TiltShift: Added Circular and elliptical Shapes.
+  - xBiro: Renamed to xScribble
+
+[Other]
+  - Added Category Filter to FX-selector.
+  - ReStyle of Activation Form.
+  - Small performance improvements for BilaOA and GUI
+  
+</details>
+  
+
+
+<details open>
+<summary> Update 0.3.2500 (18-Sep-2019)</summary>
+  
+
+[Modules]
+  - Stippling2: Speed and aesthetic improvements.
+  - NEW: WhiteBal.: WhiteBalance using GrayWorld assumption.
+
+[Other]
+  - Improved "Auto Arrange" algorithm.
+  - Added some CueBannerText(s)
+  - Fix watermark error on demo version.
+  
+</details>
+  
+
+
+<details open>
+<summary> Update 0.3.2255 (20-Aug-2019)</summary>
+  
+
+[Modules]
+  - New: Stippling2: Voronoi based stippling. Good but slow.
+  - New: xPainter2: Painter Effect V2.
+  - New: JigSaw Puzzle (thanks to Olaf Schmidt)
+  - New: Saturation: Saturation separately in R G B channels.
+  - New: Skin: Skin tone adjust (WIP)
+  - New: Straighten: Auto Straighten
+  - New: Droste: Experimental Droste  Effect (WIP).
+  - New: SoftThrsh3: Soft Thresholding (3 Channels)
+  - Q-Bertify: Added "just hexagon" option (Hexagonal pixelate)
+  - Voronoi: Modified algorithm (similar to Stippling2)
+
+[Other]
+  - Vertical Scrollbars sizes DPI aware.
+  - vbRichClient: Newest Version 5.0.69
+  
+</details>
+  
+
+
+<details open>
+<summary> Update 0.3.2000 (28-May-2019)</summary>
+  
+
+[Modules]
+  - New: MarchingS: Marching Squares abstraction.
+  - New: Median3: Median Filter on 3 channels.
+  - New: Sphere: From flat to sphere effect (thanks to Olaf Schmidt).
+  - Median: Faster Algorithm.
+  - xChord: Extended output text filename.
+  - LocalHEii: revisited
+
+[Other]
+  - Restyle of a parameter setting widget.
+  
+</details>
+  
+
+
+<details open>
+<summary> Update 0.3.1805 (30-Mar-2019)</summary>
+  
+
+[Modules]
+  - New: Abs3: Absolute values (3 channels).
+  - BlurCirc;BlurCirc3 renamed to ShapeBlur(3) and extended with quite fast implementation of
+other shapes like Triangle Square Pentagon Hexagon Line Star Moon Heart Eye.
+  - Suppress-Node renamed to SoftThrsh.
+
+[Other]
+  - Downloading Project-Thumbs from https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Thumbs
++Optimization
+  
+</details>
+  
+
+
+<details open>
+<summary> Update 0.3.1780 (19-Mar-2019)</summary>
+  
+
+[Modules]
+
+[Other]
+  - Fixed possible crash on program exit while downloading Project-Thumbs.
+  
+</details>
+  
+
+
+<details open>
+<summary> Update 0.3.1777 (18-Mar-2019)</summary>
+  
+
+[Modules]
+  - NEW: Gain;Gain3: Inigo Quilez gain function
+  - NEW: LocalGain;LocalGain3: Local Inigo Quilez gain function
+  - NEW: BlurCirc;BlurCirc3:   Circle Blur
+  - NEW: Clamp3: Clamp values between a range (3 channels)
+  - NEW: vSplit: Video split before-after (WIP)
+  - FLOW: Revisited.
+  - BLUR;BLUR3: Implementation of 'moving-average' Algorithm (Thanks TheTrick & Mikle)
+  - FastEPS;FastEPS3: New Parameter: Range Difference Mode (Linear;Squared)
+  - FastEPS;FastEPS3: Small speed gain.
+  - Normalize3: Option new mean as source (New mean = -1) now is per channel instead of global.
+  - Mix2x3: Added clamp outputs 0-1 Option.
+  - Mean: Added Alpha Trimmed Mean.
+
+[Other]
+  - Save about 50MBytes ZIP file by downloading project-thumbs preview on Project-mouse-over.
+  - Speed gain thanks to Jacob Roman's "Faux"DoEvents. (by using GetQueueStatus)
+  - Use of Pade Approximant for Cos and Sin functions.
+  - On first run ask for desktop-shortcut creation.
+  - Changes on Widget FileList
+  - vbRC5BaseDlls folder merged to BIN folder.
+  
+</details>
+  
+
+
+<details open>
+<summary> Update 0.3.1600 (20-Dec-2018)</summary>
+  
+
+[Modules]
+  - NEW: FastEPS: Fast edge preserve smoothing filter.
+  - NEW: FastEPS3: 3 channles Fast edge preserve smoothing filter.
+  - NEW: Stippling: Poission Disc Distribution Stippling effect.
+  - NEW: Fractalize: Experimental Picture to fractal effect
+  - NEW: Stipple2: New video Stipple algorithm.
+  - NEW: Mix2W: Mix 2 channels by 2 weights (same way as Mix3w)
+  - NEW: Clamp: Clamp Values between a custom Range.
+  - NEW: ABS: Absoulte Value.
+  - NEW: FLOW2: New Edge tangent Flow algorithm.
+  - NEW: Q-Bertify: Q-Bert blocks
+  - NEW: DCT and IDCT: Pure Discrete cosine transform (and inverse).
+  - NEW: Corner: SUSAN Corners Detection.
+  - NEW: RGB>LCH;LCH>RGB: Added Cie Lch colorspace conversion.
+  - RGB>HSL;HSL>RGB: Added HCL colorspace conversion.(experimental)
+  - ToneMap; ToneMap3: Added NoHalo(FastEPS) Option.
+  - Bilateral: New FAST algorithm option.
+  - BilaOAEX: 'Per level-Bilateral' option with fast algorithm.
+  - DogByF: (Flow Based Difference of Gaussian) Faster algorithm.
+  - Stipple: Faster algorithm.
+  - xChord: Improvements.
+  - Mosaic: New Algorithm (still incomplete)
+  - Sauvola: Bug Fix.
+
+[Other]
+  - Added toggle Projects-Sorting-Mode by Clicking 'Load Project'-Label.
+  - Faster Tanh and Exp function. (approximated)
+  - Removed Displayed TXT file extension from Project List Names.
+  - Removed toggle Fullscreen.
+  
+</details>
+  
+
+
+
+<details open>
+<summary> Update 0.3.1264 (28-Sep-2018)</summary>
+  
+
+[Modules]
+  - NEW: Lens: Camera lens distorsion
+  - NEW: Magnifiers: Magnifier Glass (Hotspot)
+  - xChord: Improved algorithm.
+  - Bilateral: Polynomial: Experimental fast algorithm.
+  - Normalize; Normalize3: Added New Variance proportionality option.
+  - DoG: Added "Ratio" parameter.
+  - xChord: Improved algorithm.
+
+[Other]
+  - Filter-Project-Checkbox caption and tooltip update after closing the module-selection-window.
+  
+</details>
+  
+
+
+<details open>
+<summary> Update 0.3.1153 (01-ago-2018)</summary>
+  
+
+[Modules]
+  - Blur; Blur3; Fast Mode
+  - ToneMap; ToneMap3; LocalMap; DoG; Noise2; PlasticWrap; -Faster (because of Internal faster Blur)
+  - PlastWrap: Changed 'Details' parameter (Now proportional to image size)
+  - RGB2HCY and HCY2RGB: reviewed colorspaces conversion algorithm
+  - EDGES: Reviewed algorithm
+
+[Other]
+  - Added 'Add FX-Node Selector' Window
+  - Added Projects-Thumbs Preview. +50 MBytes
+  - Renaming 'Node' to 'Module'
+  
+</details>
+  
+
+
+<details open>
+<summary> Update 0.3.1114 (03-jul-2018)</summary>
+  
+
+[Modules]
+
+[Other]
+  - Mousewheel support on Picker Valueinput and Slider
+  - Mousewheel fix on "Add FX-Node"
+  - Second Click's issue solved on "Add FX-Node"
+  - Load Project on FileList Keyboard up/down Arrows (ScrollIndexChange)
+  
+</details>
+  
+
+
+<details open>
+<summary> Update 0.3.1102 (25-jun-2018)</summary>
+  
+
+[Modules]
+  - NEW: SmoothMM: Smooth Min/Max
+
+[Other]
+  - Bug fix on check for updates
+  
+</details>
+  
+
+
+<details open>
+<summary> Update 0.3.1100 (24-jun-2018)</summary>
+  
+
+[Modules]
+  - NEW: ColorContrast: Make Lighter choosen hue and darker complementary hue (inspired by Luminar)
+
+[Other]
+  - Auto Adapt screen zoom to current screen DPI
+  - Animated connections on Module click
+  - Icon minor change
+  
+</details>
+  
+
+
+<details open>
+<summary> Update 0.3.1073 (06-jun-2018)</summary>
+  
+
+[Modules]
+  - New: Mix3W: Mix 3 channels by 3 weights
+  - New: Technicolor: 2-Strip & 3-Strip Techincolor effect.
+  - MIX2: New option to clamp output between 0-1
+  - Pow; Pow3: Option to manage negative input this way: out = Sgn(in)*Abs(in)^Pow
+  - SNN; SNN3: Algorithm review.
+
+[Other]
+  - vbRichClient: Newest Version 5.0.66
+  - Bug Fix: Crash on DropDownList Click
+  
+</details>
+  
+
+
+<details open>
+<summary> Update 0.3.1040 (20-Apr-2018)</summary>
+  
+
+[Modules]
+  - New: FormulaRGB: 3 Output Formulas having 3 inputs.
+  - New: NNart: Experimental Neural Network Reconstruction.
+  - New: QuantGNG3: Experimental Growing Neural Gas Quantizer.
+  - Formula; Formula2; Formula3: A lot faster performance and new inputbox.
+  - RGBscreen: Revisited to look more like a CRT Screen.
+
+[Other]
+  - Bug fix on Save Project with "Project Filter" Activated
+  
+</details>
+  
+
+
+<details open>
+<summary> Update 0.3.910 (26-Mar-2018)</summary>
+  
+
+[Modules]
+  - New: Mean : Arithmetic Harmonic Contraharmonic and Geometric mean
+  - New: Mean3: Arithmetic Harmonic Contraharmonic and Geometric mean (3 channel)
+  - New: Invert3: Invert 3 channels out=(1-In)
+  - New: vMotion: Video Motion Blur
+  - Mix3: Added Gray HSP and PS-like
+  - ADD & ADD3 added clamp 0-1 option
+  - Ramp: Small bug fix
+  - POW: Small bug fix
+
+[Other]
+  - Auto check for Updates.
+  - Save "Resize mode" on Settings.ini
+  - Custom message box
+  - Module Setting's Auto Apply (Removed "Apply" button)
+  - Dark gray GUI
+  
+</details>
+  
+
+
+<details open>
+<summary> Update 0.3.834 (01-Mar-2018)</summary>
+  
+
+[Modules]
+
+[Other]
+  - Removed update (download latest version)
+  - New "Flat" faster GUI
+  
+</details>
+  
+
+
+<details open>
+<summary> Update 0.3.783 (21-Feb-2018)</summary>
+  
+
+[Modules]
+  - NEW: CAIR: Content Aware Image Resize.
+  - NEW: Plastic: Plastic Wrap Effect.
+  - NEW: Crop: Crop Top-Bottom Left-Right
+  - NEW: xPainter: experimental 'Painter effect'
+  - NEW: xBiro: experimental 'curve effect'
+  - NEW: xChord: experimental 'chord effect'
+  - NEW: Sauvola: Sauvola thresholding
+  - Render3: Allow different sizes between input triplets.
+  - RGBtweak Renamed to ADD3
+  - xPOIS: Added 'Source' background
+
+[Other]
+  - Download latest version if available (click "u" button)
+  - Import project from Picture: Small bug fix (getProjectAsString)
+  - Custom Checkbox and DropDown: Right click for Default Value
+  - Project Description: Allowed all chars but "
+
+
+
+Update 0.3.580 (18-Dec-2017)
+[Modules]
+-NEW: Stretch;Stretch3: Histogram Stretch.
+-NEW: ToneMap,ToneMap3: Tone Mapping for 1 and 3 channels.
+-Blur;Blur3: Added BOX blur Algo.
+-StdDEV;stdDEV3 (Standard Deviation): Really a lot Faster
+-LocalHEii: Little faster
+-VRCLAHE: Algo retouch
+-BilaOAEX: Pyramids without cairo
+-Normalize;Normalize3: Now output range can be not clamped 0-1
+-MtBlur;MtBlur3: small bug fix
+-Ramp: Bug fix on RepatMode:Standard (Left-Right;Up-Down)
+-RGB>HSL;HSL>RGB: Added HSV colorspace conversion.
+[Other] 
+-Sound: Added checkbox to turn 
+ready output" sound on/off.
+  - GUI: Little restyles
+lighter Modules and draw speedup.
+  
+</details>
+  
+
+
+<details open>
+<summary> Update 0.3.462 (15-Sep-2017)</summary>
+  
+
+[Modules]
+  - New: CubicBezier: Cubic Bezier through 2 given points transform.
+  - New: LocalHE3: Local Histogram Equalization (CLAHE) on 3 channels at one time.
+  - ThrBlur; ThrBlur3: Optimization (Do not recreate Poisson Disks)
+  - VRLCN: New variance computation algo.
+
+[Other]
+  - FLOW: Improved Smooth Algo
+  - CannyEdge: Little improvement
+  - Kmean123D: New algorithm for initial centroids selection: (Kmean++)
+  - Updated vbRichClient's vbRC5BaseDlls
+  - PoissonDisk: Applyed Box Muller Transform Distribution
+  - PopUp Messages: Little Fix
+  - Fonts: some tweaks
+  - Modules tooltip: better (removed newlines)
+  - Zoom: Smoother
+  
+</details>
+  
+
+
+<details open>
+<summary> Update 0.3.400 (05-Apr-2017)</summary>
+  
+
+[Modules]
+  - INPUT2 added Alpha-Channel Module output.
+  - New INPUTA: Main Input Photo RGB+Alpha Channel
+  - New PowEx3: Extended Pow (3 channels)
+  - New DCTEqu: Discrete Cosine Transform Equalizer
+  - New Normalize: Reset Mean and Variance
+  - New Normalize3: Reset Mean and Variance
+  - New LocalNorm.: Local Reset Mean and Variance
+  - New ClrMatrix: 3x3 Color Matrix
+  - New RGB>CMYK Colorspace conversion
+  - New CMYK>RGB Colorspace conversion
+  - New Palettize: Single Channel to RGB palette using Cosine function.
+  - New Suppress: Cut values between a threshold
+  - New Voronoi: Voronoi Tassellation
+  - New Extent Extent3 & Extent4: Extent/Matting Canvas
+  - Kmean123D: Optimization (Damping)
+  - KuwAniso: Fixing and speed Improvement.
+  - StdDEV & StdDEV3: Improvements
+  - Faster ThrBLUR ThrBLUR3 and Bilateral:added Uniform Poisson Disk space-kernel (for big radii)
+  - Mix3: New Mixmodes: Min;Max;Gray Desaturation;Gray BT.601;Gray BT.709; Gray BT.2020;Abs Greater;Abs Smaller
+  - Mix2: New mixmodes: SmoothMin;SmoothMax;Abs Greater;Abs Smaller
+  - xPois: Improvements
+
+[Other]
+  - Some Icons restyles
+  - Bug fix of autoconnect (on no-connections project)
+  - Bug fix on 5x5 sobel kernel (FLOW)
+  - Small Bug fix on ProgressBar (1../20)
+  - Faster Startup (Delay "CC" creation to when it's needed)
+  - Widget TextUpDown little restyle
+  - Updated vbRichClient's vbWidgets
+  - Added Load GIF and SVG formats
+  - DoubleClick Editor to Switch FullScreen mode (On/Off)
+  - Modules tooltips: Added Input/Output Pins description.
+  - Added WindowHandle to LoadImage Dialog (Form.hWnd)
+  
+</details>
+  
+
+
+
+<details open>
+<summary> Update 0.3.226 (14-Nov-2016)</summary>
+  
+
+[Modules]
+  - New Split: Split Channel in 2 halfs (useful for stereo images)
+  - New Split3: Split 3channels image in 2 halfs (useful for stereo images)
+  - New POW3: Power of 3 Channels (Like Pow)
+  - New SpinBLUR: Spin Blur
+  - New SpinBLUR3: Spin Blur 3 channels
+  - New RGB>Yxy: RGB to Yxy colorspace conversion
+  - New Yxy>RGB: Yxy to RGB colorspace conversion
+  - New HeatMap: Grayscale to HeatMap(rgb)
+  - New Sorting: Pixel Sorting effect.
+  - New Solarize: Classic Solarization Filter
+  - New Solarize3: Classic Solarization Filter
+  - New OilPaint: Classic OilPainting
+  - New OilPaint3: Classic OilPainting (RGB)
+  - New Chroma: Chromaticty colorspace conversion
+  - New LocalTHR: Local Threshold Binarization
+  - New LocalOTSU: Experimental Local Otsu
+  - New Noise2: 3 Levels noise
+  - DoG: Picture borders fix (Call 2 Blurs instead of in-built blurs)
+  - HSL: Colorspace conversion added: Darel Rex Finley "HSP"
+  - StdDEV; TODO StdDEV3: Revisited
+
+[Other]
+  - Small bug fix of "Keep same Zoom factor at Program Restart" in some systems.
+  - Allow more than 3 outputs for Modules (max 6)
+  - Fix missing "Background" Folder in Package(s)
+  - New PopUp-Message Widget.
+  - Small Interface restyles
+  
+</details>
+  
+
+
+
+
+
+<details open>
+<summary> Update 0.3.60 (12-Sept-2016)</summary>
+  
+
+[Modules]
+  - New RENDER: Draw 2nd channel (Foreground) to the 1st Input (Background) at a given position and size
+  - New RENDER3: Draw 2nd triplet of inputs (Foreground) to the 1st triplet (Background) at a given position and size
+  - New RENDERex: Draw 2nd channel (Foreground) to the 1st Input (Background) at given 4 Corners position
+  - New RENDER3ex: Draw 2nd triplet of inputs (Foreground) to the 1st triplet (Background) at given 4 Corners position
+  - New MAP: Map input range to a new range given by NewMin and NewMax (Using Input Min & Max Values)
+  - New MAP3: Like Map for 3 Channels
+  - New THINNING: ZhangSuen Thinning
+  - New BLUR3: Gaussian Blur 3 Channles
+  - New CURVE9: Simple 9Points Spline Curve transformation (X at every 1/8)
+  - New MUL3: Multiply 3 Channels by 3 given values expressed as percentage
+  - New LocalMAP: Similar to Map but Locally. WIP!
+  - OTSU: from 2 Levels (Monochrome) to Multilevels (Max 5)
+
+[Other]
+  - DPI-Aware GUI (to Zoom Use MouseWheel+CNTRL)
+  - While Zooming keep Module-Parameters-Container at same screen position
+  - Keep same Zoom factor at Program Restart (Settings.ini - File)
+  - Option to see every Module Output by clicking it
+  - Experimental auto-connect Modules on New Module MouseUp-event
+  - Auto Set Default Parameters Values when adding new Module
+  - Module Parameters tweaker: Diplay more than 6 parameters
+  - LocalHE2: Changes (Mainly ClipLevel parameter scale)
+  - BLUR: Bug fix (Picture Borders) and optimization
+  - ACE: Revisited
+  - VRACE: Revisited
+  - Portable Self-Extractor Executable Version (Full/Lite)
+  - Use of CopyMemory (Faster Inter-Modules Data transfer. Faster Module that have N of Iterations param.)
+  - UC TextUpDown allows negative values
+  - Use More Standard MousePointers
+  - New "Support" Folder
+  
+</details>
+  
+
+<details open>
+<summary> Update 0.2.1675 (18-Jul-2016)</summary>
+  
+
+[Modules]
+  - NEW ACE: Adaptive Contrast Enhancement
+  - NEW VRACE: Variable Radius Adaptive Contrast Enhancement
+  - NEW CannyEdge: Canny Edge Detector
+  - NEW OTSU: Otsu monochrome thresholder
+  - NEW EDGE: Edge by using magnituede of 5x5 Sobel operator
+  - NEW Stereo: Stereo Ananglyph (Create a Stereo Anaglyph image form 2 input images)
+
+[Other]
+  - No more use of Cairo internal CalcArc function.
+  
+</details>
+  
+
+
+
+<details open>
+<summary> Update 0.2.1652 (05-Jul-2016)</summary>
+  
+
+[Modules]
+  - NEW LocalHE2: Local Histogram Equalization V2 (CLAHE): works on each pixel.
+
+[Other]
+  - New DropDownList to select Output Filename Prefix/Postfix based on current used Project.
+  - Small Bug fix & optimization of HISTO Equ. HistoMATCH LocalHE VRCLAHE
+  
+</details>
+  
+
+
 
+<details open>
+<summary> Update 0.2.1615 (24-May-2016)</summary>
   
-&nbsp;
-### ![Image104](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/104.jpg)&emsp;XPENCIL
--104-&emsp;&emsp;
-*Experimental Pencil.*  
-  
-
-
-Inputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]  
-&nbsp;
-### ![Image248](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/248.jpg)&emsp;XPENCIL2
--248-&emsp;&emsp;
-*Artistic Pencil effect.*  
-  
-&emsp;__Parameters (3):__
-* Edges&emsp;(From 500 to 1000)&emsp;Default 900
-* BackGround&emsp;(From 0 to 1000)&emsp;Default 333
-* BG Mode   :&emsp;Default [Algo 1]
-  * Algo 1
-  * Algo 2
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image105](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/105.jpg)&emsp;XPOIS
--105-&emsp;&emsp;
-*Experimental Pois Art.*  
-  
-&emsp;__Parameters (3):__
-* Max Radius   &emsp;(From 20 to 99)&emsp;Default 20
-* BackGround:&emsp;Default [Gray]
-  * Gray
-  * White
-  * Black
-  * Source
-* Fill Gaps:&emsp;Default [Low x1]
-  * Low x1
-  * Medium x2
-  * High x4
-  * SuperHigh x8
-
-
-Inputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]  
-&nbsp;
-### ![Image192](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/192.jpg)&emsp;XSCRIBBLE
--192-&emsp;&emsp;
-*'Messy curves draw effect'.*  
-  
-&emsp;__Parameters (7):__
-* Density&emsp;(From 5 to 300)&emsp;Default 100
-* Length&emsp;(From 10 to 200)&emsp;Default 100
-* 'Curveness'&emsp;(From 10 to 400)&emsp;Default 100
-* Noise&emsp;(From 0 to 100)&emsp;Default 0
-* Pressure&emsp;(From 10 to 100)&emsp;Default 35
-* Random seed&emsp;(ON/OFF)&emsp;Default OFF
-* Background     :&emsp;Default [white]
-  * white
-  * black
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image077](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/077.jpg)&emsp;XSKETCH
--077-&emsp;&emsp;
-*Sketch style Abstraction on RGB channels.*  
-  
-&emsp;__Parameters (5):__
-* Edge Darkness&emsp;(From -100 to 100)&emsp;Default 0
-* bkgrnd Darkness&emsp;(From -100 to 100)&emsp;Default 0
-* BackGround&emsp;(ON/OFF)&emsp;Default OFF
-* bkgrnd Angle&emsp;(From 0 to 100)&emsp;Default 0
-* BackGround Density     :&emsp;Default [3-Sparse1]
-  * 2-Normal
-  * 3-Sparse1
-  * 4-Sparse2
-  * 1-Dense
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image101](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/101.jpg)&emsp;XSTROKES
--101-&emsp;&emsp;
-*Experimental Art-Draw Strokes.*  
-  
-&emsp;__Parameters (5):__
-* Density   &emsp;(From 20 to 1000)&emsp;Default 20
-* 'Curvature'&emsp;(From 20 to 500)&emsp;Default 20
-* Pressure (Alpha)&emsp;(From 10 to 100)&emsp;Default 10
-* BackGround:&emsp;Default [White]
-  * White
-  * Black
-* PenSize&emsp;(From 1 to 100)&emsp;Default 1
-
-
-Inputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]  
-&nbsp;
-### ![Image212](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/212.jpg)&emsp;ZDEFORM
--212-&emsp;&emsp;
-*Experimental deformation.*  
-  
-&emsp;__Parameters (3):__
-* pre-Blur&emsp;(From 2 to 200)&emsp;Default 33
-* Steps&emsp;(From 1 to 50)&emsp;Default 20
-* mode      :&emsp;Default [+S-C]
-  * +S-C
-  * -S+C
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image215](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/215.jpg)&emsp;ZMOTION
--215-&emsp;&emsp;
-*Experimental Motion.*  
-  
-&emsp;__Parameters (5):__
-* Density  &emsp;(From 4 to 32)&emsp;Default 16
-* FlowSmooth  &emsp;(From 10 to 60)&emsp;Default 20
-* Max Life  &emsp;(From 40 to 160)&emsp;Default 80
-* Spread  &emsp;(From 0 to 20)&emsp;Default 10
-* &emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-***
-# HISTOGRAM
-&nbsp;
-### ![Image015](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/015.jpg)&emsp;HISTOEQU
--015-&emsp;&emsp;
-*HISTOGRAM Equalization. (CLHE - Contrast Limited Histogram Equalization).*  
-Perform a Contrast Limited Histogram Equalization. Parameter Extremes Cut means how much (in 1/1000) of histogram low and high values to ignore.  
-  
-&emsp;__Parameters (2):__
-* Max Slope&emsp;(From 0 to 100)&emsp;Default 25
-* Extremes Cut&emsp;(From 0 to 200)&emsp;Default 5
-
-
-Inputs: **1**&emsp;[Input]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Output]  
-&nbsp;
-### ![Image064](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/064.jpg)&emsp;HISTOMATCH
--064-&emsp;&emsp;
-*Histogram Matching - Change Input1 to match Input2 Histogram.*  
-http://paulbourke.net/texture_colour/equalisation/.  
-  
-
-
-Inputs: **2**&emsp;[Reference]&emsp;[Target (Histogram)]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image045](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/045.jpg)&emsp;LOCALHE
--045-&emsp;&emsp;
-*Local Histogram Equalization   (CLAHE - Contrast Limited Adaptive Histogram Equalization).*  
-Perform Contrast Limited Histogram Equalization using only Pixels neigboorhood.  
-  
-&emsp;__Parameters (6):__
-* Radius  &emsp;(Integer)&emsp;Default 1
-* Step (<=R)&emsp;(Integer)&emsp;Default 1
-* Max Slope&emsp;(From 0 to 200)&emsp;Default 10
-* Blend %&emsp;(From 0 to 100)&emsp;Default 10
-* Circle Shaped&emsp;(ON/OFF)&emsp;Default OFF
-* Extremes Cut&emsp;(From 0 to 200)&emsp;Default 5
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image184](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/184.jpg)&emsp;LOCALHE3
--184-&emsp;&emsp;
-*3 channels Local Histogram Equalization   (CLAHE - Contrast Limited Adaptive Histogram Equalization).*  
-Perform Contrast Limited Histogram Equalization using only Pixels neigboorhood.  
-  
-&emsp;__Parameters (6):__
-* Radius  &emsp;(Integer)&emsp;Default 1
-* Step (<=R)&emsp;(Integer)&emsp;Default 1
-* Max Slope&emsp;(From 0 to 200)&emsp;Default 10
-* Blend %&emsp;(From 0 to 100)&emsp;Default 10
-* Circle Shaped&emsp;(ON/OFF)&emsp;Default OFF
-* Extremes Cut&emsp;(From 0 to 200)&emsp;Default 5
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image129](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/129.jpg)&emsp;LOCALHEII
--129-&emsp;&emsp;
-*Local Histogram Equalization[2]   (CLAHE - Contrast Limited Adaptive Histogram Equalization) for each pixel.*  
-Perform Contrast Limited Histogram Equalization using only Pixels neigboorhood window for each pixel.  
-  
-&emsp;__Parameters (3):__
-* Radius  &emsp;(Integer)&emsp;Default 1
-* Clip Level&emsp;(From 100 to 3000)&emsp;Default 1
-* Blend %&emsp;(From 0 to 100)&emsp;Default 0
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image185](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/185.jpg)&emsp;STRETCH
--185-&emsp;&emsp;
-*Histogram Contrast Stretch.*  
-  
-&emsp;__Parameters (1):__
-* Extremes Cut&emsp;(From 0 to 200)&emsp;Default 5
-
-
-Inputs: **1**&emsp;[Inp ]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out ]  
-&nbsp;
-### ![Image186](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/186.jpg)&emsp;STRETCH3
--186-&emsp;&emsp;
-*Histogram Contrast Stretch (3 channels).*  
-  
-&emsp;__Parameters (1):__
-* Extremes Cut&emsp;(From 0 to 200)&emsp;Default 5
-
-
-Inputs: **3**&emsp;[Inp1 ]&emsp;[Inp2 ]&emsp;[Inp3 ]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[Out1 ]&emsp;[Out2 ]&emsp;[Out3 ]  
-***
-# CONTRAST
-&nbsp;
-### ![Image133](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/133.jpg)&emsp;ACE
--133-&emsp;&emsp;
-*Adaptive Contrast Enhancement.*  
-Adaptive Contrast Enhancement (Advanced Version of LCN: Local Contrast Normalization)   .  
-  
-&emsp;__Parameters (5):__
-* Window Radius&emsp;(Integer)&emsp;Default 10
-* MIN Gain %&emsp;(From 0 to 200)&emsp;Default 100
-* MAX Gain %&emsp;(From 100 to 1000)&emsp;Default 250
-* Local Gain&emsp;(From 0 to 500)&emsp;Default 100
-* Source%&emsp;(From 0 to 100)&emsp;Default 100
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image021](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/021.jpg)&emsp;ADVLC
--021-&emsp;&emsp;
-*Advanced Local Contrast (Still developing.. ).*  
-  
-&emsp;__Parameters (3):__
-* Radius&emsp;(Integer)&emsp;Default 2
-* Amount&emsp;(From 1 to 800)&emsp;Default 150
-* Limit&emsp;(From 10 to 50)&emsp;Default 10
-
-
-Inputs: **1**&emsp;[Input]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Output]  
-&nbsp;
-### ![Image206](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/206.jpg)&emsp;COLORCONTRAST
--206-&emsp;&emsp;
-*Color Contrast:   Make Lighter choosen hue and darker complementary hue (inspired by Luminar).*  
-  
-&emsp;__Parameters (4):__
-* Amount &emsp;(From 0 to 1000)&emsp;Default 500
-* Hue &emsp;(From 0 to 1000)&emsp;Default 0
-* Brightness &emsp;(From -1000 to 1000)&emsp;Default 0
-* Contrast &emsp;(From -1000 to 1000)&emsp;Default 0
-
-
-Inputs: **3**&emsp;[R ]&emsp;[G ]&emsp;[B ]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R ]&emsp;[G ]&emsp;[B ]  
-&nbsp;
-### ![Image099](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/099.jpg)&emsp;LCN
--099-&emsp;&emsp;
-*(Local) Contrast Normalization  - Set Radius to 0 to do a Global Contrast Normalization.*  
-  
-&emsp;__Parameters (4):__
-* Radius&emsp;(From 0 to 100)&emsp;Default 1
-* 'Source' vs Half&emsp;(From 0 to 100)&emsp;Default 1
-* Norm Strength&emsp;(From 25 to 300)&emsp;Default 100
-* SQR: Attenuate low constrast regions
-Linear: Standard, enphasize low constrast regions         :&emsp;Default [Linear]
-  * Square Root
-  * Linear
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image012](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/012.jpg)&emsp;LCONTRAST
--012-&emsp;&emsp;
-*Set Radius.*  
-Deprecated : Use VRLC instead. .  
-  
-&emsp;__Parameters (1):__
-* Radius&emsp;(Integer)&emsp;Default 5
-
-
-Inputs: **1**&emsp;[Input]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Output]  
-&nbsp;
-### ![Image114](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/114.jpg)&emsp;VRACE
--114-&emsp;&emsp;
-*Variable Radius Adaptive Contrast Enhancement.*  
-Variable Radius Adaptive Contrast Enhancement (Very similar to VRLCN: Variable Radius Local Contrast Normalization)   .  
-  
-&emsp;__Parameters (6):__
-* Max Radius&emsp;(From 1 to 100)&emsp;Default 20
-* MIN Gain %&emsp;(From 0 to 200)&emsp;Default 100
-* MAX Gain %&emsp;(From 100 to 1000)&emsp;Default 250
-* Local Gain&emsp;(From 0 to 500)&emsp;Default 200
-* Source%&emsp;(From 0 to 100)&emsp;Default 100
-* Radius Sensitivity&emsp;(From -100 to 100)&emsp;Default 0
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image032](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/032.jpg)&emsp;VRCLAHE
--032-&emsp;&emsp;
-*Variable Radius CLAHE (a sort of Fake HDR) - Very slow, since for each pixel is done a Contrast Limited Histogram Equalization using its pixel neighbour window.*  
-This perform for each pixel a Contrast Limited Histogram Equalization using its pixel neighbour window.  The pixel Radius to use is choosen automatically  .  
-  
-&emsp;__Parameters (2):__
-* Max Contrast&emsp;(From 20 to 100)&emsp;Default 20
-* Max Radius&emsp;(From 20 to 80)&emsp;Default 20
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image022](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/022.jpg)&emsp;VRLC
--022-&emsp;&emsp;
-*Variable Radius Local Contrast.*  
-Very Good Local Contrast. Can be used for a sorf of FakeHDR.  
-  
-&emsp;__Parameters (7):__
-* Max Radius&emsp;(Integer)&emsp;Default 80
-* Stength&emsp;(From 1 to 400)&emsp;Default 100
-* Hi-Low Boost&emsp;(From 0 to 100)&emsp;Default 0
-* Coarseness&emsp;(From 18 to 100)&emsp;Default 60
-* 0.5 Based&emsp;(From 0 to 100)&emsp;Default 0
-* % R Increment&emsp;(From 101 to 130)&emsp;Default 120
-* Kernel     :&emsp;Default [Flat (Faster)]
-  * Flat (Faster)
-  * Gaussian
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image266](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/266.jpg)&emsp;VRLC3
--266-&emsp;&emsp;
-*Variable Radius Local Contrast (3 Channels).*  
-Very Good Local Contrast. Can be used for a sorf of FakeHDR.  
-  
-&emsp;__Parameters (7):__
-* Max Radius&emsp;(Integer)&emsp;Default 80
-* Stength&emsp;(From 1 to 400)&emsp;Default 100
-* Hi-Low Boost&emsp;(From 0 to 100)&emsp;Default 0
-* Coarseness&emsp;(From 18 to 100)&emsp;Default 60
-* 0.5 Based&emsp;(From 0 to 100)&emsp;Default 0
-* % R Increment&emsp;(From 101 to 130)&emsp;Default 120
-* Kernel     :&emsp;Default [Flat (Faster)]
-  * Flat (Faster)
-  * Gaussian
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image093](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/093.jpg)&emsp;VRLCN
--093-&emsp;&emsp;
-*Variable Radius Local Contrast Normalization (WIP).*  
-  
-&emsp;__Parameters (5):__
-* Max Radius&emsp;(From 1 to 100)&emsp;Default 1
-* 'Source' vs Half&emsp;(From 0 to 100)&emsp;Default 1
-* Norm Strength&emsp;(From 50 to 300)&emsp;Default 100
-* SQR: Attenuate low constrast regions
-Linear: Standard, enphasize low constrast regions         :&emsp;Default [Linear]
-  * Square Root
-  * Linear
-* Radius Sensitivity&emsp;(From -100 to 100)&emsp;Default 0
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-***
-# MAPPING
-&nbsp;
-### ![Image183](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/183.jpg)&emsp;CUBICBEZIER
--183-&emsp;&emsp;
-*CubicBezier through 2 given points.*  
-  
-&emsp;__Parameters (4):__
-* X1 / 100&emsp;(Integer)&emsp;Default 25
-* Y1 / 100&emsp;(Integer)&emsp;Default 50
-* X2 / 100&emsp;(Integer)&emsp;Default 75
-* Y2 / 100&emsp;(Integer)&emsp;Default 50
-
-
-Inputs: **1**&emsp;[Inp ]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out ]  
-&nbsp;
-### ![Image062](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/062.jpg)&emsp;CURVE
--062-&emsp;&emsp;
-*Simple 5Points Spline Curve transformation (X at every 1/4).*  
-Map input according to a 5Points Spline Curve. The points X are fixed: 0, 0.25, 0.5, 0.75, 1. For each of them set the corrisponding output (Y).  
-  
-&emsp;__Parameters (5):__
-* 000&emsp;(From 0 to 100)&emsp;Default 0
-* 025&emsp;(From 0 to 100)&emsp;Default 25
-* 050&emsp;(From 0 to 100)&emsp;Default 50
-* 075&emsp;(From 0 to 100)&emsp;Default 75
-* 100&emsp;(From 0 to 100)&emsp;Default 100
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image144](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/144.jpg)&emsp;CURVE9
--144-&emsp;&emsp;
-*Simple 9Points Spline Curve transformation (X at every 1/8).*  
-Map input according to a 9Points Spline Curve. The points X are fixed: 0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1. For each of them set the corrisponding output (Y).  
-  
-&emsp;__Parameters (9):__
-* 0/8 (000)&emsp;(From 0 to 1000)&emsp;Default 0
-* 1/8 (125)&emsp;(From 0 to 1000)&emsp;Default 125
-* 2/8 (250)&emsp;(From 0 to 1000)&emsp;Default 250
-* 3/8 (375)&emsp;(From 0 to 1000)&emsp;Default 375
-* 4/8 (500)&emsp;(From 0 to 1000)&emsp;Default 500
-* 5/8 (625)&emsp;(From 0 to 1000)&emsp;Default 625
-* 6/8 (750)&emsp;(From 0 to 1000)&emsp;Default 750
-* 7/8 (875)&emsp;(From 0 to 1000)&emsp;Default 875
-* 8/8 (1000)&emsp;(From 0 to 1000)&emsp;Default 1000
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image088](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/088.jpg)&emsp;GAMMA
--088-&emsp;&emsp;
-*Forward / Inverse Gamma Correction.*  
-  
-&emsp;__Parameters (1):__
-* Correction     :&emsp;Default [Inverse]
-  * Forward
-  * Inverse
-
-
-Inputs: **1**&emsp;[Input]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Output]  
-&nbsp;
-### ![Image089](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/089.jpg)&emsp;GAMMA3
--089-&emsp;&emsp;
-*RGB Forward / Inverse Gamma Correction.*  
-  
-&emsp;__Parameters (1):__
-* Correction     :&emsp;Default [Inverse]
-  * Forward
-  * Inverse
-
-
-Inputs: **3**&emsp;[inR]&emsp;[inG]&emsp;[inB]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[outR]&emsp;[outG]&emsp;[outB]  
-&nbsp;
-### ![Image136](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/136.jpg)&emsp;LOCALMAP
--136-&emsp;&emsp;
-*Local Map range using Input Min and Max range values mapped to New Min and New Max Values.   [0 - 100] = NORMALIZE     (Output not Clamped).*  
-Useful to 'Stretch': NewMin=0 NewMax=100, to raw Contrast: NewMin=-20 NewMax=120, to Invert: NewMin=100 NewMax=0  or other things... .  
-  
-&emsp;__Parameters (4):__
-* Window Radius&emsp;(Integer)&emsp;Default 5
-* New MIN&emsp;(From -100 to 200)&emsp;Default 0
-* New MAX&emsp;(From -100 to 200)&emsp;Default 100
-* Max Contrast&emsp;(From 10 to 200)&emsp;Default 20
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image167](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/167.jpg)&emsp;LOCALNORM
--167-&emsp;&emsp;
-*Change Local mean and variance to defined values.*  
-  
-&emsp;__Parameters (6):__
-* Radius &emsp;(Integer)&emsp;Default 20
-* New mean &emsp;(From -1 to 1000)&emsp;Default 500
-* New Variance &emsp;(From 1 to 1000)&emsp;Default 100
-* Limit &emsp;(From 0 to 500)&emsp;Default 18
-* Source &emsp;(From 0 to 100)&emsp;Default 0
-* Quality    :&emsp;Default [medium]
-  * medium
-  * high
-  * higher
-  * low
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image135](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/135.jpg)&emsp;MAP
--135-&emsp;&emsp;
-*Map range using Input Min-Max range values mapped to New Min and New Max Values.   [0 - 100] = NORMALIZE   (Output not Clamped).*  
-Useful to 'Stretch': NewMin=0 NewMax=100, to raw Contrast: NewMin=-20 NewMax=120, to Invert: NewMin=100 NewMax=0  or other things... .  
-  
-&emsp;__Parameters (2):__
-* New MIN&emsp;(From -100 to 200)&emsp;Default 0
-* New MAX&emsp;(From -100 to 200)&emsp;Default 100
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image139](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/139.jpg)&emsp;MAP3
--139-&emsp;&emsp;
-*Map range using Input Min and Max range values mapped to New Min and New Max Values.    [0 - 100] = NORMALIZE    (Output not Clamped).*  
-Useful to 'Stretch': NewMin=0 NewMax=100, to raw Contrast: NewMin=-20 NewMax=120, to Invert: NewMin=100 NewMax=0  or other things... .  
-  
-&emsp;__Parameters (2):__
-* New MIN&emsp;(From -100 to 200)&emsp;Default 0
-* New MAX&emsp;(From -100 to 200)&emsp;Default 100
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image165](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/165.jpg)&emsp;NORMALIZE
--165-&emsp;&emsp;
-*Image Normalization: Change global mean and variance to defined values.*  
-  
-&emsp;__Parameters (4):__
-* New mean &emsp;(From -1 to 1000)&emsp;Default 500
-* New Variance &emsp;(From -1 to 1000)&emsp;Default 100
-* Do Not Clamp &emsp;(ON/OFF)&emsp;Default OFF
-* Prop. Variance &emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image166](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/166.jpg)&emsp;NORMALIZE3
--166-&emsp;&emsp;
-*Image Normalization: Change 3Channels global mean and variance to defined values.*  
-  
-&emsp;__Parameters (4):__
-* New mean &emsp;(From -1 to 1000)&emsp;Default 500
-* New Variance &emsp;(From -1 to 1000)&emsp;Default 100
-* Do Not Clamp &emsp;(ON/OFF)&emsp;Default OFF
-* Prop. Variance &emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **3**&emsp;[in1]&emsp;[in2]&emsp;[in3]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[out1]&emsp;[out2]&emsp;[out3]  
-&nbsp;
-### ![Image250](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/250.jpg)&emsp;NRMLZDVEC
--250-&emsp;&emsp;
-*'Vector' Normalization.*  
-Make input vector to have a length of 1 (with same direction).  .  
-  
-&emsp;__Parameters (2):__
-* Origin :&emsp;Default [Origin 0 0 0]
-  * Origin 0 0 0
-  * Origin 0.5 0.5 0.5
-* Low values Desatur.&emsp;(From 0 to 100)&emsp;Default 0
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-
-
-As said this take the 3 inputs value and normalize them like a 3D Vector.
-So each pixel 'vector' will be of length equal to 1.  
-
-![](https://latex.codecogs.com/png.latex?\large%20length={\sqrt{r^2+g^2+b^2}} )  
-![](https://latex.codecogs.com/png.latex?\large%20r'=\frac{r}{length}=\frac{r}{\sqrt{r^2+g^2+b^2}}  ) 
-
-This is very similar to the [CHROMA](#CHROMA) module.
-
-
-  
-&nbsp;
-### ![Image263](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/263.jpg)&emsp;SMH
--263-&emsp;&emsp;
-*Shadows Midtones and Highlights single channel.*  
-Single channel Shadows Midtones and Highlights Tweak.  
-  
-&emsp;__Parameters (3):__
-* Shadows &emsp;(From -100 to 100)&emsp;Default 0
-* Midtones &emsp;(From -100 to 100)&emsp;Default 0
-* Highlights&emsp;(From -100 to 100)&emsp;Default 0
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image264](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/264.jpg)&emsp;SMH3
--264-&emsp;&emsp;
-*Shadows Midtones and Highlights RGB.*  
-Shadows Midtones and Highlights Tweak.  
-  
-&emsp;__Parameters (4):__
-* Shadows &emsp;(From -100 to 100)&emsp;Default 0
-* Midtones &emsp;(From -100 to 100)&emsp;Default 0
-* Highlights&emsp;(From -100 to 100)&emsp;Default 0
-* Lum. Preserve&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image188](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/188.jpg)&emsp;TONEMAP
--188-&emsp;&emsp;
-*Tone Mapping Single channel (Use ToneMap3 for all RGB channels).*  
-This reduces the global contrast and increases the local contrast    .  
-  
-&emsp;__Parameters (4):__
-* Blur&emsp;(From 1 to 100)&emsp;Default 20
-* Power&emsp;(From 1 to 100)&emsp;Default 30
-* Blur Mode     :&emsp;Default [NoHalo(FastEPS)]
-  * Standard
-  * Threshold(0.5)
-  * NoHalo(FastEPS)
-* pre stretch&emsp;(ON/OFF)&emsp;Default ON
-
-
-Inputs: **1**&emsp;[Inp]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image187](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/187.jpg)&emsp;TONEMAP3
--187-&emsp;&emsp;
-*Tone Mapping (3 channels).*  
-This reduces the global contrast and increases the local contrast    .  
-  
-&emsp;__Parameters (5):__
-* Blur&emsp;(From 1 to 100)&emsp;Default 20
-* Power&emsp;(From 1 to 100)&emsp;Default 30
-* Blur Mode     :&emsp;Default [NoHalo(FastEPS)]
-  * Standard
-  * Threshold(0.5)
-  * NoHalo(FastEPS)
-* Desaturation&emsp;(From 0 to 100)&emsp;Default 0
-* pre stretch&emsp;(ON/OFF)&emsp;Default ON
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image246](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/246.jpg)&emsp;WHITEBAL
--246-&emsp;&emsp;
-*WhiteBalance using Gray-World assumption.*  
-The Gray World Assumption is a white balance method that assumes that your scene, on average, is a neutral gray. 
-So it Moves a and b of CieLab colorspace so that their averages stay at middle values (Gray).  
-  
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-***
-# MATH
-&nbsp;
-### ![Image219](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/219.jpg)&emsp;ABS
--219-&emsp;&emsp;
-*Absoulte Values.*  
-  
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image233](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/233.jpg)&emsp;ABS3
--233-&emsp;&emsp;
-*Absoulte Values (3 channels).*  
-  
-
-
-Inputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]  
-&nbsp;
-### ![Image085](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/085.jpg)&emsp;ADD
--085-&emsp;&emsp;
-*Add a constant Value to Input.*  
-  
-&emsp;__Parameters (2):__
-* value&emsp;(From -100 to 100)&emsp;Default 0
-* Do Clamp 0-1&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **1**&emsp;[Input]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Output]  
-&nbsp;
-### ![Image029](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/029.jpg)&emsp;ADD3
--029-&emsp;&emsp;
-*Add/Sub RGB Values  (it can be used even with other channels types).*  
-An easy way to tweak RGB(or 3 channels) by specifing values to add/subtract.  
-  
-&emsp;__Parameters (4):__
-* RED / Ch1&emsp;(From -100 to 100)&emsp;Default 0
-* GREEN / Ch2&emsp;(From -100 to 100)&emsp;Default 0
-* BLUE / Ch3&emsp;(From -100 to 100)&emsp;Default 0
-* Do Clamp 0-1&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **3**&emsp;[red ]&emsp;[green ]&emsp;[blue ]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R ]&emsp;[G ]&emsp;[B ]  
-&nbsp;
-### ![Image214](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/214.jpg)&emsp;CLAMP
--214-&emsp;&emsp;
-*Clamp between 2 values.*  
-  
-&emsp;__Parameters (3):__
-* value FROM      &emsp;(Integer)&emsp;Default 0
-* value TO      &emsp;(Integer)&emsp;Default 1000
-* Outside &emsp;(From -1 to 1000)&emsp;Default -1
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image052](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/052.jpg)&emsp;CLAMP01
--052-&emsp;&emsp;
-*Clamp channel values between 0 and 1 - The Outputs of some modules can be outside of 0-1 range.*  
-  
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image220](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/220.jpg)&emsp;CLAMP3
--220-&emsp;&emsp;
-*Clamp between 2 values (3 Channels).*  
-  
-&emsp;__Parameters (3):__
-* value FROM      &emsp;(Integer)&emsp;Default 0
-* value TO      &emsp;(Integer)&emsp;Default 1000
-* Outside &emsp;(From -1 to 1000)&emsp;Default -1
-
-
-Inputs: **3**&emsp;[I1]&emsp;[I2]&emsp;[I3]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[O1]&emsp;[O2]&emsp;[O3]  
-&nbsp;
-### ![Image168](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/168.jpg)&emsp;COLORMATRIX
--168-&emsp;&emsp;
-*Color Matrix.*  
-  
-&emsp;__Parameters (10):__
-* Red > Red &emsp;(From 0 to 1000)&emsp;Default 1000
-* Red > Green &emsp;(From 0 to 1000)&emsp;Default 0
-* Red > Blu &emsp;(From 0 to 1000)&emsp;Default 0
-* Green > Red &emsp;(From 0 to 1000)&emsp;Default 0
-* Green > Green &emsp;(From 0 to 1000)&emsp;Default 1000
-* Green > Blu &emsp;(From 0 to 1000)&emsp;Default 0
-* Blu > Red &emsp;(From 0 to 1000)&emsp;Default 0
-* Blu > Green &emsp;(From 0 to 1000)&emsp;Default 0
-* Blu > Blu &emsp;(From 0 to 1000)&emsp;Default 1000
-* Normalize :&emsp;Default [None]
-  * None
-  * Input
-  * Output
-  * Both
-
-
-Inputs: **3**&emsp;[in1]&emsp;[in2]&emsp;[in3]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[out1]&emsp;[out2]&emsp;[out3]  
-&nbsp;
-### ![Image224](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/224.jpg)&emsp;DCT
--224-&emsp;&emsp;
-*Pure Discrete Cosine Transform.*  
-  
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image046](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/046.jpg)&emsp;EXP-LOG
--046-&emsp;&emsp;
-*Perform Exp() or Log() function. More precisely: EXP=(Exp(X)-1)/(Exp(1)-1), LOG=Log(X*(Exp(1)-1)+1).*  
-  
-&emsp;__Parameters (1):__
-* Exp or Log   :&emsp;Default [Exp]
-  * Exp
-  * Log
-
-
-Inputs: **1**&emsp;[X]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Y]  
-&nbsp;
-### ![Image254](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/254.jpg)&emsp;FALLOFF
--254-&emsp;&emsp;
-*Similar to Power but with a nicer curve.  Can have S shape like PowerEX and Gain. (to be used as Contrast).*  
-Falloff  y= x / ( (2^-k-1) * (1-x) + 1 ) .  
-  
-&emsp;__Parameters (4):__
-* Power&emsp;(From -500 to 500)&emsp;Default 0
-* ' S '  Shaped&emsp;(ON/OFF)&emsp;Default OFF
-* pass through&emsp;(From 1 to 99)&emsp;Default 50
-* Through Mean&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-
-
-![](https://latex.codecogs.com/png.latex?\large%20y=\frac{x}{(2^{-k}-1)*(1-x)+1} ) 
-
-[Graph](https://www.desmos.com/calculator/uwf8p3fght)  
-&nbsp;
-### ![Image255](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/255.jpg)&emsp;FALLOFF3
--255-&emsp;&emsp;
-*Similar to Power but with a nicer curve.  Can have S shape like PowerEX and Gain. (to be used as Contrast).*  
-Falloff  y= x / ( (2^-k-1) * (1-x) + 1 ) .  
-  
-&emsp;__Parameters (4):__
-* Power&emsp;(From -500 to 500)&emsp;Default 0
-* ' S '  Shaped&emsp;(ON/OFF)&emsp;Default OFF
-* pass through&emsp;(From 1 to 99)&emsp;Default 50
-* Through Mean&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image076](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/076.jpg)&emsp;FORMULA
--076-&emsp;&emsp;
-*Formula - Custom Formula ...*  
-  
-&emsp;__Parameters (1):__
-* Formula&emsp;Default 0
-
-
-Inputs: **1**&emsp;[X]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image079](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/079.jpg)&emsp;FORMULA2
--079-&emsp;&emsp;
-*Formula2 - 2 inputs Custom Formula ...*  
-  
-&emsp;__Parameters (1):__
-* Formula&emsp;Default 0
-
-
-Inputs: **2**&emsp;[Inp1 [X] ]&emsp;[Inp2 [X2] ]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image080](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/080.jpg)&emsp;FORMULA3
--080-&emsp;&emsp;
-*Formula3 - 3 inputs Custom Formula ...*  
-  
-&emsp;__Parameters (1):__
-* Formula&emsp;Default 0
-
-
-Inputs: **3**&emsp;[Inp1 [X] ]&emsp;[Inp2 [X2] ]&emsp;[Inp3 [X3] ]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image203](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/203.jpg)&emsp;FORMURGB
--203-&emsp;&emsp;
-*FormulaRGB - 3 inputs 3 Outputs Custom Formulas.*  
-  
-&emsp;__Parameters (3):__
-* Formula&emsp;Default 0
-* Formula&emsp;Default 0
-* Formula&emsp;Default 0
-
-
-Inputs: **3**&emsp;[Inp1 [R] ]&emsp;[Inp2 [G] ]&emsp;[Inp3 [B] ]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[Out [R]]&emsp;[Out [G]]&emsp;[Out [B]]  
-&nbsp;
-### ![Image227](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/227.jpg)&emsp;GAIN
--227-&emsp;&emsp;
-*Inigo Quilez Gain.*  
-Similar to PowEX.  Remapping the unit interval into the unit interval by expanding the sides and compressing the center.
- This was a common function in RSL tutorials (the Renderman Shading Language). k=1 is the identity curve, k<1 produces the classic gain() shape, and k>1 produces "s" shaped curces. The curves are symmetric (and inverse) for k=a and k=1/a.  
-  
-&emsp;__Parameters (3):__
-* Power&emsp;(Integer)&emsp;Default 100
-* pass through&emsp;(From 1 to 99)&emsp;Default 50
-* Through Mean&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-
-
-This works so:  
-_**k**_ is the power and _**h**_ is the center (pass through)
-
-`if X < h`  
-![](https://latex.codecogs.com/png.latex?\large%20y=h*\left(\frac{1}{h}*x\right)^k ) 
-
-`if X >= h`  
-![](https://latex.codecogs.com/png.latex?\large%20y=1-(1-h)*\left(\frac{1}{(1-h)}*(1-x)\right)^k) 
-
-The function always pass through point x = y = h
-
-You can play with the graph of this function here: https://www.desmos.com/calculator/paecaxbh4v  
-&nbsp;
-### ![Image228](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/228.jpg)&emsp;GAIN3
--228-&emsp;&emsp;
-*Inigo Quilez Gain (3 Channels).*  
-Remapping the unit interval into the unit interval by expanding the sides and compressing the center.
- This was a common function in RSL tutorials (the Renderman Shading Language). k=1 is the identity curve, k<1 produces the classic gain() shape, and k>1 produces "s" shaped curces. The curves are symmetric (and inverse) for k=a and k=1/a.  
-  
-&emsp;__Parameters (3):__
-* Power&emsp;(Integer)&emsp;Default 100
-* pass through&emsp;(From 1 to 99)&emsp;Default 50
-* Through Mean&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]  
-
-
-Works the same as [GAIN](#GAIN) but on 3 channels.  
-  
-&nbsp;
-### ![Image225](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/225.jpg)&emsp;IDCT
--225-&emsp;&emsp;
-*Pure Inverse Discrete Cosine Transform.*  
-  
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image008](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/008.jpg)&emsp;INVERT
--008-&emsp;&emsp;
-*Invert a channel: Output = 1 - Input.*  
-Just invert the input.  (Output = 1 - input , Eg : out = 1 - 0.2 = 0.8 ).  
-  
-&emsp;__Parameters (1):__
-* ByPass&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **1**&emsp;[Input]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Output]  
-&nbsp;
-### ![Image200](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/200.jpg)&emsp;INVERT3
--200-&emsp;&emsp;
-*Invert 3 channels: Output = 1 - Input.*  
-Just invert the input.  (Output = 1 - input , Eg : out = 1 - 0.2 = 0.8 ).  
-  
-&emsp;__Parameters (1):__
-* ByPass&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image229](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/229.jpg)&emsp;LOCALGAIN
--229-&emsp;&emsp;
-*Local (Inigo Quilez) Gain.*  
-  
-&emsp;__Parameters (2):__
-* Power&emsp;(Integer)&emsp;Default 100
-* Local Size&emsp;(From 1 to 100)&emsp;Default 25
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-
-
-Works the same as [GAIN](#GAIN) but 'locally'.
-  
-&nbsp;
-### ![Image230](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/230.jpg)&emsp;LOCALGAIN3
--230-&emsp;&emsp;
-*Local (Inigo Quilez) Gain   (3 Channels).*  
-  
-&emsp;__Parameters (2):__
-* Power&emsp;(Integer)&emsp;Default 100
-* Local Size&emsp;(From 1 to 100)&emsp;Default 25
-
-
-Inputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]  
-
-
-Works the same as [GAIN](#GAIN) but 'locally' on 3 channels.
-  
-&nbsp;
-### ![Image198](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/198.jpg)&emsp;MEAN
--198-&emsp;&emsp;
-*Arithmetic Harmonic Contraharmonic and Geometric mean.*  
-    .  
-  
-&emsp;__Parameters (4):__
-* Radius&emsp;(Integer)&emsp;Default 5
-* Select mode      :&emsp;Default [Arithmetic]
-  * Arithmetic
-  * Harmonic
-  * Geometric
-  * Contraharmonic
-  * AlphaTrimmed
-* Round&emsp;(ON/OFF)&emsp;Default OFF
-* Alpha trim&emsp;(From 1 to 48)&emsp;Default 20
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image199](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/199.jpg)&emsp;MEAN3
--199-&emsp;&emsp;
-*Arithmetic Harmonic Contraharmonic and Geometric mean.*  
-    .  
-  
-&emsp;__Parameters (3):__
-* Radius&emsp;(Integer)&emsp;Default 5
-* Select mode      :&emsp;Default [Arithmetic]
-  * Arithmetic
-  * Harmonic
-  * Geometric
-  * Contraharmonic
-* Round&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image005](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/005.jpg)&emsp;MUL
--005-&emsp;&emsp;
-*multiply by a Value (base 0.5 means an X shift by -0.5).*  
-This simply multiply the input by a given value. The Value is expressed in % , so 200 means multiply by 2.  
-  
-&emsp;__Parameters (2):__
-* Value/100 &emsp;(Integer)&emsp;Default 100
-* Based 0.5&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **1**&emsp;[X]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Y]  
-&nbsp;
-### ![Image145](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/145.jpg)&emsp;MUL3
--145-&emsp;&emsp;
-*multiply 3 channels by a Value (base 0.5 means an X shift by -0.5).*  
-This simply multiply the 3 input by 3 given values. The Values are expressed in % , so 200 means multiply by 2.  
-  
-&emsp;__Parameters (4):__
-* Ch1 Mul by XXX% &emsp;(Integer)&emsp;Default 100
-* Ch2 Mul by XXX% &emsp;(Integer)&emsp;Default 100
-* Ch3 Mul by XXX% &emsp;(Integer)&emsp;Default 100
-* Based 0.5&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **3**&emsp;[X1]&emsp;[X2]&emsp;[X3]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[Y1]&emsp;[Y2]&emsp;[Y3]  
-&nbsp;
-### ![Image031](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/031.jpg)&emsp;POW
--031-&emsp;&emsp;
-*Standard Power.*  
-Standard Power. It can be used for forward/inverse Gamma correction. Or, using it with Saturation channel, saturate/desaturate in a manner similar to other softwares known clarity filter.  
-  
-&emsp;__Parameters (2):__
-* Value/100 &emsp;(Integer)&emsp;Default 100
-* Negative Inputs&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image146](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/146.jpg)&emsp;POW3
--146-&emsp;&emsp;
-*Standard Power on 3 Channels.*  
-Standard Power. It can be used for forward/inverse Gamma correction. Or, using it with Saturation channel, saturate/desaturate in a manner similar to other softwares known clarity filter.  
-  
-&emsp;__Parameters (2):__
-* Value/100 &emsp;(Integer)&emsp;Default 100
-* Negative Inputs&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]  
-&nbsp;
-### ![Image004](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/004.jpg)&emsp;POWEX
--004-&emsp;&emsp;
-*high values decrease contrast, Low Values Increase Contrast - Special Kind of Power function (see PDF).*  
-This special Kind of power work so: It divide the input in Above 0.5 or mean and Below 0.5 or mean.
-Then each part is consider as in a range 0-1 and the Power applied to Lower Part is the Inverse of the Power applied to higher part.
-It is very useful to Increase values above 0.5/mean and decrease the values below this value.
-Look PDF for a graph of this function.  
-  
-&emsp;__Parameters (2):__
-* Based on Mean&emsp;(ON/OFF)&emsp;Default OFF
-* Value/100 &emsp;(Integer)&emsp;Default 100
-
-
-Inputs: **1**&emsp;[X]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Y]  
-
-
-You can play with the graph of this function here: https://www.desmos.com/calculator/tltqysz0aa  
-&nbsp;
-### ![Image171](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/171.jpg)&emsp;POWEX3
--171-&emsp;&emsp;
-*high values decrease contrast, Low Values Increase Contrast - Special Kind of Power function (see PDF).*  
-This special Kind of power work so: It divide the input in Above 0.5 or mean and Below 0.5 or mean.
-Then each part is consider as in a range 0-1 and the Power applied to Lower Part is the Inverse of the Power applied to higher part.
-It is very useful to Increase values above 0.5/mean and decrease the values below this value.
-Look PDF for a graph of this function.  
-  
-&emsp;__Parameters (2):__
-* Mean point:&emsp;Default [Per channel means]
-  * 0.5
-  * Global Mean
-  * Per channel means
-* Value/100 &emsp;(Integer)&emsp;Default 100
-
-
-Inputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]  
-
-
-You can play with the graph of this function here: https://www.desmos.com/calculator/tltqysz0aa  
-&nbsp;
-### ![Image258](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/258.jpg)&emsp;SCRIPT11
--258-&emsp;&emsp;
-*Custom VB6 Script (1 Channel).*  
-Here you can perform full custom effect using VB6 Script using 1 input and 1 output channel.  
-  
-&emsp;__Parameters (6):__
-* Text&emsp;Default 0
-* Param 1&emsp;(From -1000 to 1000)&emsp;Default 0
-* Param 2&emsp;(From -1000 to 1000)&emsp;Default 0
-* Param 3&emsp;(From -1000 to 1000)&emsp;Default 0
-* Param 4&emsp;(From -1000 to 1000)&emsp;Default 0
-* Param 5&emsp;(From -1000 to 1000)&emsp;Default 0
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image259](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/259.jpg)&emsp;SCRIPT33
--259-&emsp;&emsp;
-*Custom VB6 Script (3 Channel).*  
-Here you can perform full custom effect using VB6 Script using 3 input and 3 output channels.
-You can use it even for only 1 output since outputs can be disconnected.  
-  
-&emsp;__Parameters (6):__
-* Text&emsp;Default 0
-* Param 1&emsp;(From -1000 to 1000)&emsp;Default 0
-* Param 2&emsp;(From -1000 to 1000)&emsp;Default 0
-* Param 3&emsp;(From -1000 to 1000)&emsp;Default 0
-* Param 4&emsp;(From -1000 to 1000)&emsp;Default 0
-* Param 5&emsp;(From -1000 to 1000)&emsp;Default 0
-
-
-Inputs: **3**&emsp;[C1]&emsp;[C2]&emsp;[C3]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[C1]&emsp;[C2]&emsp;[C3]  
-&nbsp;
-### ![Image207](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/207.jpg)&emsp;SMOOTHMM
--207-&emsp;&emsp;
-*Smooth Min/Max.*  
-  
-&emsp;__Parameters (1):__
-* min <-> max &emsp;(From -200 to 200)&emsp;Default -10
-
-
-Inputs: **2**&emsp;[1 ]&emsp;[2 ]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out ]  
-&nbsp;
-### ![Image033](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/033.jpg)&emsp;SMOOTHSTP
--033-&emsp;&emsp;
-*Smooth Step (Threshold).*  
-Perform smoothStep look  C/C++ example at https://en.wikipedia.org/wiki/Smoothstep.
-(It can be used as threshold).  
-  
-&emsp;__Parameters (2):__
-* To&emsp;(From 0 to 1000)&emsp;Default 750
-* From&emsp;(From 0 to 1000)&emsp;Default 250
-
-
-Inputs: **1**&emsp;[X]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Y]  
-&nbsp;
-### ![Image102](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/102.jpg)&emsp;STDDEV
--102-&emsp;&emsp;
-*Standard Deviation.*  
-  
-&emsp;__Parameters (5):__
-* Radius&emsp;(Integer)&emsp;Default 5
-* Mul Factor   &emsp;(From 10 to 100)&emsp;Default 1
-* Output Invert&emsp;(ON/OFF)&emsp;Default OFF
-* Scaled Radius &emsp;(ON/OFF)&emsp;Default OFF
-* Circle Shaped &emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image103](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/103.jpg)&emsp;STDDEV3
--103-&emsp;&emsp;
-*Standard Deviation 3.*  
-  
-&emsp;__Parameters (3):__
-* Radius&emsp;(Integer)&emsp;Default 5
-* Mul Factor   &emsp;(From 10 to 100)&emsp;Default 1
-* Output Invert&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]  
-&nbsp;
-### ![Image010](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/010.jpg)&emsp;VALUE
--010-&emsp;&emsp;
-*A constant Value (No input, only 1 output).*  
-Just a constant value (a flat surface).  
-  
-&emsp;__Parameters (1):__
-* Constant Value /100 &emsp;(Integer)&emsp;Default 100
-
-
-Inputs: **0**&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Constant]  
-&nbsp;
-### ![Image126](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/126.jpg)&emsp;VALUE3
--126-&emsp;&emsp;
-*3 constant Values (No input, only 3 outputs).*  
-Just 3 constant values (3 flat surfaces).  
-  
-&emsp;__Parameters (5):__
-* Constant Value /100 &emsp;(Integer)&emsp;Default 100
-* Constant Value /100 &emsp;(Integer)&emsp;Default 100
-* Constant Value /100 &emsp;(Integer)&emsp;Default 100
-* Use below List&emsp;(ON/OFF)&emsp;Default OFF
-* Color List      :&emsp;Default [aliceblue]
-  * aliceblue
-  * antiquewhite
-  * aqua
-  * aquamarine
-  * azure
-  * beige
-  * bisque
-  * black
-  * blanchedalmond
-  * blue
-  * blueviolet
-  * brown
-  * burlywood
-  * cadetblue
-  * chartreuse
-  * chocolate
-  * coral
-  * cornflowerblue
-  * cornsilk
-  * crimson
-  * cyan
-  * darkblue
-  * darkcyan
-  * darkgoldenrod
-  * darkgray
-  * darkgreen
-  * darkgrey
-  * darkkhaki
-  * darkmagenta
-  * darkolivegreen
-  * darkorange
-  * darkorchid
-  * darkred
-  * darksalmon
-  * darkseagreen
-  * darkslateblue
-  * darkslategray
-  * darkslategrey
-  * darkturquoise
-  * darkviolet
-  * deeppink
-  * deepskyblue
-  * dimgray
-  * dimgrey
-  * dodgerblue
-  * firebrick
-  * floralwhite
-  * forestgreen
-  * fuchsia
-  * gainsboro
-  * ghostwhite
-  * gold
-  * goldenrod
-  * gray
-  * green
-  * greenyellow
-  * grey
-  * honeydew
-  * hotpink
-  * indianred
-  * indigo
-  * ivory
-  * khaki
-  * lavender
-  * lavenderblush
-  * lawngreen
-  * lemonchiffon
-  * lightblue
-  * lightcoral
-  * lightcyan
-  * lightgoldenrodyellow
-  * lightgray
-  * lightgreen
-  * lightgrey
-  * lightpink
-  * lightsalmon
-  * lightseagreen
-  * lightskyblue
-  * lightslategray
-  * lightslategrey
-  * lightsteelblue
-  * lightyellow
-  * lime
-  * limegreen
-  * linen
-  * magenta
-  * maroon
-  * mediumaquamarine
-  * mediumblue
-  * mediumorchid
-  * mediumpurple
-  * mediumseagreen
-  * mediumslateblue
-  * mediumspringgreen
-  * mediumturquoise
-  * mediumvioletred
-  * midnightblue
-  * mintcream
-  * mistyrose
-  * moccasin
-  * navajowhite
-  * navy
-  * oldlace
-  * olive
-  * olivedrab
-  * orange
-  * orangered
-  * orchid
-  * palegoldenrod
-  * palegreen
-  * palevioletred
-  * papayawhip
-  * peachpuff
-  * peru
-  * pink
-  * plum
-  * powderblue
-  * purple
-  * red
-  * rosybrown
-  * royalblue
-  * saddlebrown
-  * salmon
-  * sandybrown
-  * seagreen
-  * seashell
-  * sienna
-  * silver
-  * skyblue
-  * slateblue
-  * slategray
-  * slategrey
-  * snow
-  * springgreen
-  * steelblue
-  * tan
-  * teal
-  * thistle
-  * tomato
-  * turquoise
-  * violet
-  * wheat
-  * white
-  * whitesmoke
-  * yellow
-  * yellowgreen
-
-
-Inputs: **0**&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[K 1]&emsp;[K 2]&emsp;[K 3]  
-***
-# QUANTIZATION
-&nbsp;
-### ![Image016](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/016.jpg)&emsp;K-MEAN1D
--016-&emsp;&emsp;
-*Set N of Clusters.*  
-Perform a K-Mean clusterization. Initial clusters are choosen in a way (not random) to have always the same output.  
-  
-&emsp;__Parameters (1):__
-* Clusters&emsp;(Integer)&emsp;Default 2
-
-
-Inputs: **1**&emsp;[Input]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Output]  
-&nbsp;
-### ![Image017](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/017.jpg)&emsp;K-MEAN2D
--017-&emsp;&emsp;
-*Set N of Clusters.*  
-Perform a 2D K-Mean clusterization. Initial clusters are choosen in a way (not random) to have always the same output.  
-  
-&emsp;__Parameters (1):__
-* Clusters&emsp;(Integer)&emsp;Default 2
-
-
-Inputs: **2**&emsp;[Input 1]&emsp;[Input 2]&emsp;&emsp;&emsp;
-Outputs: **2**&emsp;[Output 1]&emsp;[Output 2]  
-&nbsp;
-### ![Image018](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/018.jpg)&emsp;K-MEAN3D
--018-&emsp;&emsp;
-*Set N of Clusters.*  
-Perform a 3D K-Mean clusterization. Initial clusters are choosen in a way (not random) to have always the same output.  
-  
-&emsp;__Parameters (1):__
-* Clusters&emsp;(Integer)&emsp;Default 2
-
-
-Inputs: **3**&emsp;[Input 1]&emsp;[Input 2]&emsp;[Input 3]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[Output 1]&emsp;[Output 2]&emsp;[Output 3]  
-&nbsp;
-### ![Image190](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/190.jpg)&emsp;QUANTGNG3
--190-&emsp;&emsp;
-*Growning Neural Gas Quantization.*  
-  
-&emsp;__Parameters (1):__
-* Levels&emsp;(Integer)&emsp;Default 2
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image078](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/078.jpg)&emsp;QUANTIZE
--078-&emsp;&emsp;
-*Simple quantization.*  
-  
-&emsp;__Parameters (2):__
-* N of segments (min=2)&emsp;(Integer)&emsp;Default 2
-* Method     :&emsp;Default [Histogram Based]
-  * Uniform
-  * Histogram Based
-  * U Soft Sin
-  * U Soft Stair 1
-  * U Soft Stair 2
-  * U Soft Stair 4
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-***
-# UNCATEGORIZED
-&nbsp;
-### ![Image059](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/059.jpg)&emsp;8COLORS
--059-&emsp;&emsp;
-*Retro 8Colors style.*  
-  
-&emsp;__Parameters (2):__
-* Dot Size&emsp;(From 1 to 32)&emsp;Default 50
-* Gap Size&emsp;(From 0 to 16)&emsp;Default 50
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image081](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/081.jpg)&emsp;BCS
--081-&emsp;&emsp;
-*Brightness Contrast Saturation  (RGB).*  
-  
-&emsp;__Parameters (3):__
-* Brightness&emsp;(From -100 to 100)&emsp;Default 0
-* Contrast&emsp;(From -100 to 100)&emsp;Default 0
-* Saturation&emsp;(From -100 to 200)&emsp;Default 0
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image130](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/130.jpg)&emsp;CANNYEDGE
--130-&emsp;&emsp;
-*Canny Edge Detector (WIP).*  
-Standard Canny Edge Detector .  
-  
-&emsp;__Parameters (4):__
-* Blur &emsp;(From 0 to 1000)&emsp;Default 0
-* LOW Threshold&emsp;(From 0 to 1000)&emsp;Default 0
-* high Threshold&emsp;(From 0 to 1000)&emsp;Default 0
-* Invert&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image173](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/173.jpg)&emsp;CORNERS
--173-&emsp;&emsp;
-*SUSAN corners detection.*  
-  
-&emsp;__Parameters (2):__
-* Algorithm:&emsp;Default [SUSAN]
-  * SUSAN
-* Diff.Threshold &emsp;(From 1 to 99)&emsp;Default 10
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image024](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/024.jpg)&emsp;DCT-BP
--024-&emsp;&emsp;
-*EXPERIMENTAL Discrete Cosine Transform Band Pass.*  
-This is an interesting experimental  Discrete Cosine Transform Band Pass/cut. It can be used to extract only some ''Frequencies'' from the input.  
-  
-&emsp;__Parameters (6):__
-* Pass Band or Cut Band:&emsp;Default [Pass]
-  * Pass
-  * Cut
-* Peak&emsp;(From 0 to 1000)&emsp;Default 500
-* Low&emsp;(From -1 to 1000)&emsp;Default 0
-* High&emsp;(From 0 to 1001)&emsp;Default 700
-* Base Mode 
-
-KEEP BASE = No overall luminance change 
-NO BASE = Positve and negative output values 
-HALF = Halftone Overall luminance value 
-:&emsp;Default [Keep Base]
-  * Keep Base
-  * No Base
-  * 0.5 (Half)
-* Amplify&emsp;(From 100 to 400)&emsp;Default 200
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image164](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/164.jpg)&emsp;DCTEQU
--164-&emsp;&emsp;
-*Discrete Cosine Transform Equalizer.*  
-  
-&emsp;__Parameters (10):__
-* 0/8 (000)&emsp;(From 0 to 2000)&emsp;Default 1000
-* 1/8 (125)&emsp;(From 0 to 2000)&emsp;Default 1000
-* 2/8 (250)&emsp;(From 0 to 2000)&emsp;Default 1000
-* 3/8 (375)&emsp;(From 0 to 2000)&emsp;Default 1000
-* 4/8 (500)&emsp;(From 0 to 2000)&emsp;Default 1000
-* 5/8 (625)&emsp;(From 0 to 2000)&emsp;Default 1000
-* 6/8 (750)&emsp;(From 0 to 2000)&emsp;Default 1000
-* 7/8 (875)&emsp;(From 0 to 2000)&emsp;Default 1000
-* 8/8 (1000)&emsp;(From 0 to 2000)&emsp;Default 1000
-* Keep Base&emsp;(ON/OFF)&emsp;Default ON
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image082](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/082.jpg)&emsp;DCTFX
--082-&emsp;&emsp;
-*EXPERIMENTAL Discrete Cosine Transform FX.*  
-  
-&emsp;__Parameters (1):__
-* Angle&emsp;(From -25 to 25)&emsp;Default 0
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image097](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/097.jpg)&emsp;DIFFUSION
--097-&emsp;&emsp;
-*Iso/Anisotropic Diffusion.*  
-  
-&emsp;__Parameters (4):__
-* Radius &emsp;(Integer)&emsp;Default 1
-* Resistence&emsp;(From 1 to 500)&emsp;Default 1
-* Extra Iterations&emsp;(Integer)&emsp;Default 0
-* Anisotropy Mode     :&emsp;Default [Simplified]
-  * None
-  * Simplified
-  * Advanced(E)
-  * Advanced(B)
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image147](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/147.jpg)&emsp;DISPARITY
--147-&emsp;&emsp;
-*Disparity Map WIP.*  
-  
-&emsp;__Parameters (1):__
-* Radius&emsp;(Integer)&emsp;Default 4
-
-
-Inputs: **2**&emsp;[1]&emsp;[2]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image035](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/035.jpg)&emsp;DISTORTION
--035-&emsp;&emsp;
-*DISTORT, a set of spatial Deform algorithm (Rotate Too).*  
-Wide range of distortion functions. .  
-  
-&emsp;__Parameters (5):__
-* Deform Mode  (# = N of Parameters used)   :&emsp;Default [FishEye]
-  * Pinch
-  * FishEye
-  * Sin Radial
-  * Radius to Power #
-  * Sin Cartesian
-  * Sqr Cartesian
-  * ArcSin Cartesian
-  * (1-ar^2) Cart.#
-  * LENS #
-  * Log # #
-  * 3rd Ord.Poly.###
-  * WideAngle #
-  * Rotate #
-  * Swirl1 #
-  * Swirl2 #
-* Param1&emsp;(From 1 to 200)&emsp;Default 50
-* Param2&emsp;(From 1 to 100)&emsp;Default 50
-* Param3&emsp;(From 1 to 100)&emsp;Default 50
-* Antialiased&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image030](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/030.jpg)&emsp;DITHERING
--030-&emsp;&emsp;
-*Error Diffusion Dithering.*  
-Error Diffusion Dithering.  
-  
-&emsp;__Parameters (1):__
-* Dither Algorithm:&emsp;Default [jarvis]
-  * floyd-steinberg
-  * jarvis
-  * stucki
-  * atkinson
-  * sierra
-  * RobertoMior
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image028](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/028.jpg)&emsp;DOG
--028-&emsp;&emsp;
-*Difference of Gaussians  (R2=R*2).*  
-Perform the Difference of Gaussians. This is an approximation of the Laplacian of Gaussian. It detect Edges.  
-  
-&emsp;__Parameters (6):__
-* Radius&emsp;(Integer)&emsp;Default 2
-* multiply Output&emsp;(From 100 to 5000)&emsp;Default 100
-* Output Part:&emsp;Default [Both (+0.5)]
-  * Both (+0.5)
-  * Positive
-  * Negative
-  * ABS
-  * Both (+/-)
-* R Cents&emsp;(From 0 to 99)&emsp;Default 0
-* Invert output&emsp;(ON/OFF)&emsp;Default OFF
-* R Ratio%&emsp;(From 110 to 1000)&emsp;Default 200
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image036](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/036.jpg)&emsp;DOGBYF
--036-&emsp;&emsp;
-*Flow based DoG (Difference of Gaussians).*  
-Flow Based Difference of gaussians. Similar to DoG, but more coherent with pixels flow angles. Also called 'Coherent Line Drawing'.  
-  
-&emsp;__Parameters (6):__
-* Radius&emsp;(Integer)&emsp;Default 3
-* R Cents&emsp;(From 0 to 99)&emsp;Default 0
-* Length Mul&emsp;(From 100 to 999)&emsp;Default 100
-* multiply Output&emsp;(From 100 to 5000)&emsp;Default 300
-* Output Part:&emsp;Default [Both (+0.5)]
-  * Both (+0.5)
-  * Positive
-  * Negative
-  * ABS
-  * Both (+/-)
-* Invert output&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image243](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/243.jpg)&emsp;DROSTE
--243-&emsp;&emsp;
-*WIP! Effect of a picture recursively appearing within itself, in a place where a similar picture would realistically be expected to appear.*  
-  
-&emsp;__Parameters (2):__
-* Ratio %&emsp;(From 110 to 1000)&emsp;Default 200
-* Zero Angle&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image131](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/131.jpg)&emsp;EDGES
--131-&emsp;&emsp;
-*Edges detector (Sobel Magnitude).*  
-Detect edges usging 5x5 sobel magnitude.  
-  
-&emsp;__Parameters (3):__
-* Blur &emsp;(From 0 to 5000)&emsp;Default 0
-* Invert&emsp;(ON/OFF)&emsp;Default OFF
-* Do Not Strecth&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image092](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/092.jpg)&emsp;EXPER1
--092-&emsp;&emsp;
-*DO NOT USE!!! WIP.*  
-  
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[out]&emsp;[]&emsp;[]  
-&nbsp;
-### ![Image023](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/023.jpg)&emsp;FAKEHDR
--023-&emsp;&emsp;
-*HDR tone Mapping. VERY SLOW. Deprecated. Instead use 'tonemap' module.*  
-This is a simple fake HDR. I suggest to use ''Incremental Radius'' Setting (Better quality and no need to use parameters Radius and Extra Iterations).  
-  
-&emsp;__Parameters (6):__
-* Radius&emsp;(Integer)&emsp;Default 2
-* Range&emsp;(From 0 to 200)&emsp;Default 50
-* Extra Iterations &emsp;(Integer)&emsp;Default 0
-* Amount&emsp;(From 0 to 800)&emsp;Default 100
-* Flatness&emsp;(From 0 to 800)&emsp;Default 100
-* Radius Mode
--Fixed: All params are used
--Incremental: Radius and Iterations are Unused  :&emsp;Default [Fixed Radius]
-  * Fixed Radius
-  * Incremental Radius
-
-
-Inputs: **1**&emsp;[Input]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Output]  
-&nbsp;
-### ![Image098](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/098.jpg)&emsp;FAKEHDR2
--098-&emsp;&emsp;
-*Fake HDR2 Experimental  DEPRECATED:  use 'tonemap' module instread.*  
-  
-&emsp;__Parameters (3):__
-* Max Radius&emsp;(From 1 to 100)&emsp;Default 1
-* Strength&emsp;(From 1 to 100)&emsp;Default 1
-* BASE&emsp;(From 1 to 100)&emsp;Default 1
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image109](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/109.jpg)&emsp;FAKEHDR3
--109-&emsp;&emsp;
-*Fake Hdr Durand (Known as ToneMap Durand)  DEPRECATED:  use 'tonemap' module instread.*  
-  
-&emsp;__Parameters (2):__
-* Strenght&emsp;(From 1 to 100)&emsp;Default 10
-* Base&emsp;(From 0 to 100)&emsp;Default 50
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image106](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/106.jpg)&emsp;FFTTEST
--106-&emsp;&emsp;
-*EXPERIMENTAL fft Not Ready!.*  
-  
-&emsp;__Parameters (1):__
-* Rad 2^...   &emsp;(From 1 to 8)&emsp;Default 1
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image069](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/069.jpg)&emsp;FLIP
--069-&emsp;&emsp;
-*Horizontal Vertical & Both Flip/Mirror.*  
-  
-&emsp;__Parameters (1):__
-* Flip Mode    :&emsp;Default [Vertical]
-  * Horizontal
-  * Vertical
-  * Both
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image070](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/070.jpg)&emsp;FLIP3
--070-&emsp;&emsp;
-*Horizontal Vertical & Both Flip/Mirror.*  
-  
-&emsp;__Parameters (1):__
-* Flip Mode    :&emsp;Default [Vertical]
-  * Horizontal
-  * Vertical
-  * Both
-
-
-Inputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]  
-&nbsp;
-### ![Image172](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/172.jpg)&emsp;FLOW2
--172-&emsp;&emsp;
-*Calc Gradient Flow - Outputs 1-Magnitude, 2-Angle (Range 0-1).*  
-This compute for the given input the Angle and Magnitude of the pixels Flow. .  
-  
-&emsp;__Parameters (1):__
-* Smooth Kernel&emsp;(Integer)&emsp;Default 5
-
-
-Inputs: **1**&emsp;[Input]&emsp;&emsp;&emsp;
-Outputs: **2**&emsp;[Magnitude]&emsp;[Angle]  
-&nbsp;
-### ![Image196](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/196.jpg)&emsp;FLOWEX
--196-&emsp;&emsp;
-*EXPERIMENTAL DO NOT USE ! Extended FLOW.*  
-  
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **4**&emsp;[Mag]&emsp;[Ang]&emsp;[Dx]&emsp;[Dy]  
-&nbsp;
-### ![Image072](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/072.jpg)&emsp;GLASS
--072-&emsp;&emsp;
-*Glass effect (1 Channel).*  
-  
-&emsp;__Parameters (3):__
-* Size  &emsp;(Integer)&emsp;Default 1
-* Style     :&emsp;Default [Diamond]
-  * Square
-  * Diamond
-  * Diamond2
-  * Diamond3
-* Antialiased &emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image073](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/073.jpg)&emsp;GLASS3
--073-&emsp;&emsp;
-*Glass effect (3 Channels).*  
-  
-&emsp;__Parameters (3):__
-* Size  &emsp;(Integer)&emsp;Default 1
-* Style     :&emsp;Default [Diamond]
-  * Square
-  * Diamond
-  * Diamond2
-  * Diamond3
-* Antialiased &emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]  
-&nbsp;
-### ![Image048](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/048.jpg)&emsp;GLOW
--048-&emsp;&emsp;
-*Glow Effect [Look projects 'Glow Constructed...' ] (also colled specular Bloom).*  
-  
-&emsp;__Parameters (3):__
-* Radius  &emsp;(Integer)&emsp;Default 1
-* Amount&emsp;(From 25 to 200)&emsp;Default 25
-* Threshold&emsp;(From 50 to 100)&emsp;Default 0
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image086](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/086.jpg)&emsp;HALFTONE
--086-&emsp;&emsp;
-*Halftone.*  
-  
-&emsp;__Parameters (3):__
-* Size&emsp;(From 30 to 150)&emsp;Default 0
-* Dot Mode     :&emsp;Default [White Rounded]
-  * Black Rounded
-  * White Rounded
-  * Black Box
-  * Box 2
-  * Leaf
-* Angle&emsp;(From 0 to 180)&emsp;Default 0
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image053](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/053.jpg)&emsp;HATCHING
--053-&emsp;&emsp;
-*Hatching-Stipple  - Still developing.*  
-  
-&emsp;__Parameters (3):__
-* Size &emsp;(From 40 to 100)&emsp;Default 60
-* Iterations &emsp;(From 1 to 200)&emsp;Default 50
-* Previous State&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image120](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/120.jpg)&emsp;HAZE
--120-&emsp;&emsp;
-*Create Haze.*  
-  
-&emsp;__Parameters (5):__
-*  RED  &emsp;(From 0 to 255)&emsp;Default 0
-*  GREEN  &emsp;(From 0 to 255)&emsp;Default 0
-*  BLUE  &emsp;(From 0 to 255)&emsp;Default 0
-* Slope&emsp;(From -100 to 100)&emsp;Default 0
-* Distance&emsp;(From -100 to 100)&emsp;Default 0
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image158](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/158.jpg)&emsp;HEATMAP
--158-&emsp;&emsp;
-*Garyscale to HeatMap.*  
-  
-
-
-Inputs: **1**&emsp;[Gray]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image074](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/074.jpg)&emsp;HMAPD
--074-&emsp;&emsp;
-*Height Map Deform. Deform by Heightmap (4th input as heightmap).*  
-Look at HMD07Self.txt, HMD07Self2.txt Flow-projects.  
-  
-&emsp;__Parameters (2):__
-* Amount  &emsp;(Integer)&emsp;Default 1
-* Antialiased &emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **4**&emsp;[1]&emsp;[2]&emsp;[3]&emsp;[HeightMap]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]  
-&nbsp;
-### ![Image049](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/049.jpg)&emsp;LCD-DISP
--049-&emsp;&emsp;
-*LCD Display Effect.*  
-Old calculator LCD display effect...  
-  
-&emsp;__Parameters (2):__
-* Dot Size (8)&emsp;(Integer)&emsp;Default 8
-* Threshold&emsp;(From 0 to 100)&emsp;Default 50
-
-
-Inputs: **3**&emsp;[In]&emsp;[]&emsp;[]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[Out]&emsp;[]&emsp;[]  
-&nbsp;
-### ![Image124](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/124.jpg)&emsp;MORPHO
--124-&emsp;&emsp;
-*Morphology.*  
-  
-&emsp;__Parameters (3):__
-* Morphology operation    :&emsp;Default [Erosion]
-  * Erosion
-  * Dilation
-  * Opening
-  * Closing
-* Radius&emsp;(From 0 to 25)&emsp;Default 0
-* Extra Iterations&emsp;(Integer)&emsp;Default 0
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image038](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/038.jpg)&emsp;NOISE
--038-&emsp;&emsp;
-*NOISE - Fractional Brownian Motion.*  
-  
-&emsp;__Parameters (1):__
-* Frequency&emsp;(From 5 to 3000)&emsp;Default 100
-
-
-Inputs: **0**&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image116](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/116.jpg)&emsp;NOISE2
--116-&emsp;&emsp;
-*Noise 2nd -  Generate Noise tweaking 3 layers parameter.*  
-  
-&emsp;__Parameters (8):__
-* Frequency&emsp;(From 0 to 99)&emsp;Default 85
-* Amplitude&emsp;(From 0 to 100)&emsp;Default 100
-* Frequency&emsp;(From 0 to 99)&emsp;Default 85
-* Amplitude&emsp;(From 0 to 100)&emsp;Default 50
-* Frequency&emsp;(From 0 to 99)&emsp;Default 90
-* Amplitude&emsp;(From 0 to 100)&emsp;Default 0
-* Presence&emsp;(From 1 to 100)&emsp;Default 100
-* Reseed&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **0**&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image039](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/039.jpg)&emsp;NOISER
--039-&emsp;&emsp;
-*Spatial Deform by Noise (Fractional Brownian Motion).*  
-  
-&emsp;__Parameters (4):__
-* X Frequency&emsp;(From 5 to 100)&emsp;Default 100
-* Y Frequency&emsp;(From 5 to 100)&emsp;Default 100
-* X Amount&emsp;(From 0 to 100)&emsp;Default 10
-* Y Amount&emsp;(From 0 to 100)&emsp;Default 10
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image083](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/083.jpg)&emsp;OFFSET
--083-&emsp;&emsp;
-*Horizontal Vertical Offset.*  
-  
-&emsp;__Parameters (3):__
-* Offset Mode     :&emsp;Default [Pixels]
-  * Percentage
-  * Pixels
-* Horizontal&emsp;(From -50 to 50)&emsp;Default 0
-* Vertical&emsp;(From -50 to 50)&emsp;Default 0
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image084](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/084.jpg)&emsp;OFFSET3
--084-&emsp;&emsp;
-*Horizontal vertical Offset.*  
-  
-&emsp;__Parameters (3):__
-* Offset Mode     :&emsp;Default [Pixels]
-  * Percentage
-  * Pixels
-* Horizontal&emsp;(From -50 to 50)&emsp;Default 0
-* Vertical&emsp;(From -50 to 50)&emsp;Default 0
-
-
-Inputs: **3**&emsp;[in1]&emsp;[in2]&emsp;[in3]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[out1]&emsp;[out2]&emsp;[out3]  
-&nbsp;
-### ![Image177](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/177.jpg)&emsp;PALETTIZE
--177-&emsp;&emsp;
-*Single channel to RGB Palette using Cos functions.*  
-  
-&emsp;__Parameters (10):__
-* RED Amp. &emsp;(From 0 to 100)&emsp;Default 50
-* RED Freq. &emsp;(From 0 to 400)&emsp;Default 100
-* RED Phase &emsp;(From -100 to 100)&emsp;Default 0
-* GREEN Amp. &emsp;(From 0 to 100)&emsp;Default 50
-* GREEN Freq. &emsp;(From 0 to 400)&emsp;Default 100
-* GREEN Phase &emsp;(From -100 to 100)&emsp;Default 0
-* BLUE Amp. &emsp;(From 0 to 100)&emsp;Default 50
-* BLUE Freq. &emsp;(From 0 to 400)&emsp;Default 100
-* BLUE Phase &emsp;(From -100 to 100)&emsp;Default 0
-* Base Value      :&emsp;Default [0.5]
-  * 0.5
-  * Zero
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image037](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/037.jpg)&emsp;PYRAMIDD
--037-&emsp;&emsp;
-*Pyramid Based Level-Details Enhancement / Reduction.*  
-Decompose the image in Laplacian pyramid. It has 4 levels: Fine (/2)(/2)(/2), Medium (/2)(/2) , Coarse (/2) and Base (1).
-So we can Increase/Decrease Details.  
-  
-&emsp;__Parameters (5):__
-* Fine&emsp;(From 1 to 1000)&emsp;Default 100
-* Medium&emsp;(From 1 to 1000)&emsp;Default 100
-* Coarse&emsp;(From 1 to 1000)&emsp;Default 100
-* BASE&emsp;(From 0 to 100)&emsp;Default 50
-* Threshold&emsp;(From 0 to 100)&emsp;Default 50
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image040](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/040.jpg)&emsp;PYRAMRGB
--040-&emsp;&emsp;
-*Pyramid Based Level-Details Enhancement / Reduction.*  
-Like Pyramid but using 3 Channels.  
-  
-&emsp;__Parameters (5):__
-* Fine&emsp;(From 1 to 1000)&emsp;Default 100
-* Medium&emsp;(From 1 to 1000)&emsp;Default 100
-* Coarse&emsp;(From 1 to 1000)&emsp;Default 100
-* BASE&emsp;(From 0 to 100)&emsp;Default 50
-* Threshold&emsp;(From 0 to 100)&emsp;Default 50
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image071](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/071.jpg)&emsp;RAMP
--071-&emsp;&emsp;
-*Gradient Ramp.*  
-Wide range of Gradient functions.  
-  
-&emsp;__Parameters (4):__
-* Ranp Mode    :&emsp;Default [Right-Left]
-  * Left-Right
-  * Right-Left
-  * Up-Down
-  * Down-Up
-  * Cone Up
-  * Cone Down
-  * Pyramid Up
-  * Pyramid Down
-  * Auger Right
-  *  Auger Left
-* Repeat&emsp;(Integer)&emsp;Default 1
-* Repeat Mode    :&emsp;Default [Countinous]
-  * Standard
-  * Countinous
-* Shape Mode    :&emsp;Default [Linear]
-  * Linear
-  * Sin90
-  * Sin180
-  * Cubic
-  * Sqr
-  * Pow2
-
-
-Inputs: **0**&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image138](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/138.jpg)&emsp;RENDER
--138-&emsp;&emsp;
-*Draw 2nd channel (Foreground) to the 1st Input (Background) at a given position and size.*  
-  
-&emsp;__Parameters (6):__
-* Choose Unit: ThousandthPart or Pixels unit      :&emsp;Default [ThousandthPart]
-  * ThousandthPart
-  * Pixels
-* Dest. X   &emsp;(Integer)&emsp;Default 0
-* Dest. Y   &emsp;(Integer)&emsp;Default 0
-* Dest. Width   &emsp;(Integer)&emsp;Default 0
-* Dest. Height  &emsp;(Integer)&emsp;Default 0
-* Where to apply inversion      :&emsp;Default [No Inversion]
-  * No Inversion
-  * Background
-  * Foreground
-
-
-Inputs: **2**&emsp;[BKgrnd]&emsp;[FRgrnd]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image137](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/137.jpg)&emsp;RENDER3
--137-&emsp;&emsp;
-*Draw 2nd triplet of inputs (Foreground) to the 1st triplet (Background) at a given position and size.*  
-  
-&emsp;__Parameters (6):__
-* Choose Unit: ThousandthPart or Pixels unit      :&emsp;Default [ThousandthPart]
-  * ThousandthPart
-  * Pixels
-* Dest. X   &emsp;(Integer)&emsp;Default 0
-* Dest. Y   &emsp;(Integer)&emsp;Default 0
-* Dest. Width&emsp;(Integer)&emsp;Default 0
-* Dest. Height&emsp;(Integer)&emsp;Default 0
-* Where to apply inversion      :&emsp;Default [No Inversion]
-  * No Inversion
-  * Background
-  * Foreground
-
-
-Inputs: **6**&emsp;[BKgrnd red]&emsp;[BKgrnd green]&emsp;[BKgrnd blue]&emsp;[FRgrnd red]&emsp;[FRgrnd green]&emsp;[FRgrnd blue]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]  
-&nbsp;
-### ![Image143](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/143.jpg)&emsp;RENDER3EX
--143-&emsp;&emsp;
-*Draw 2nd triplet of inputs (Foreground) to the 1st triplet (Background) at given 4 CORNERS position.*  
-  
-&emsp;__Parameters (10):__
-* Choose Unit: ThousandthPart or Pixels unit      :&emsp;Default [ThousandthPart]
-  * ThousandthPart
-  * Pixels
-* Dest. X1   &emsp;(Integer)&emsp;Default 250
-* Dest. Y1   &emsp;(Integer)&emsp;Default 250
-* Dest. X2   &emsp;(Integer)&emsp;Default 750
-* Dest. Y2   &emsp;(Integer)&emsp;Default 300
-* Dest. X3   &emsp;(Integer)&emsp;Default 750
-* Dest. Y3   &emsp;(Integer)&emsp;Default 700
-* Dest. X4   &emsp;(Integer)&emsp;Default 250
-* Dest. Y4   &emsp;(Integer)&emsp;Default 750
-* Where to apply inversion      :&emsp;Default [No Inversion]
-  * No Inversion
-  * Background
-  * Foreground
-
-
-Inputs: **6**&emsp;[BKgrnd red]&emsp;[BKgrnd green]&emsp;[BKgrnd blue]&emsp;[FRgrnd red]&emsp;[FRgrnd green]&emsp;[FRgrnd blue]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]  
-&nbsp;
-### ![Image142](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/142.jpg)&emsp;RENDEREX
--142-&emsp;&emsp;
-*Draw 2nd channel (Foreground) to the 1st Input (Background) at given 4 CORNERS position.*  
-  
-&emsp;__Parameters (10):__
-* Choose Unit: ThousandthPart or Pixels unit      :&emsp;Default [ThousandthPart]
-  * ThousandthPart
-  * Pixels
-* Dest. X1   &emsp;(Integer)&emsp;Default 250
-* Dest. Y1   &emsp;(Integer)&emsp;Default 250
-* Dest. X2   &emsp;(Integer)&emsp;Default 750
-* Dest. Y2   &emsp;(Integer)&emsp;Default 300
-* Dest. X3   &emsp;(Integer)&emsp;Default 750
-* Dest. Y3   &emsp;(Integer)&emsp;Default 700
-* Dest. X4   &emsp;(Integer)&emsp;Default 250
-* Dest. Y4   &emsp;(Integer)&emsp;Default 750
-* Where to apply inversion      :&emsp;Default [No Inversion]
-  * No Inversion
-  * Background
-  * Foreground
-
-
-Inputs: **2**&emsp;[BKgrnd]&emsp;[FRgrnd]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image050](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/050.jpg)&emsp;RGBSCREEN
--050-&emsp;&emsp;
-*RGB screen effect NOT Ready|.*  
-A sort of RGB split... NOT READY!!!.  
-  
-
-
-Inputs: **3**&emsp;[In]&emsp;[]&emsp;[]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[Out]&emsp;[]&emsp;[]  
-&nbsp;
-### ![Image242](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/242.jpg)&emsp;SATURATION
--242-&emsp;&emsp;
-*Adjust a color saturation separately in each color (R G B).*  
-  
-&emsp;__Parameters (3):__
-* Red %&emsp;(From -200 to 200)&emsp;Default 100
-* Green %&emsp;(From -200 to 200)&emsp;Default 100
-* Blu %&emsp;(From -200 to 200)&emsp;Default 100
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image058](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/058.jpg)&emsp;SCRATCHES
--058-&emsp;&emsp;
-*Scratches. to Simulate old film.*  
-  
-&emsp;__Parameters (2):__
-* Amount&emsp;(From 1 to 100)&emsp;Default 0
-* Density&emsp;(From 50 to 1000)&emsp;Default 0
-
-
-Inputs: **0**&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image056](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/056.jpg)&emsp;SEPIA
--056-&emsp;&emsp;
-*Sepia - Vintage.*  
-  
-
-
-Inputs: **3**&emsp;[In]&emsp;[]&emsp;[]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[Out]&emsp;[]&emsp;[]  
-&nbsp;
-### ![Image057](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/057.jpg)&emsp;SEPIAGRAY
--057-&emsp;&emsp;
-*Sepia - Vintage Starting from GrayScale Image.*  
-  
-&emsp;__Parameters (1):__
-* Blend Mode    :&emsp;Default [Overlay]
-  * Standard
-  * Overlay
-  * Screen
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[Red Out]&emsp;[Green Out]&emsp;[Blue Out]  
-&nbsp;
-### ![Image042](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/042.jpg)&emsp;SHIFT
--042-&emsp;&emsp;
-*'Shift' left/right - Very useful to HUE shift.*  
-Shift value to left or right (1/1000). Think about values placed into a wheel. EG shift 200 = 0.2 (Values results: 0.1 => 0.3, 0.5 => 0.7, 0.9 => 0.1).  
-  
-&emsp;__Parameters (1):__
-* Value&emsp;(From -500 to 500)&emsp;Default 0
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image014](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/014.jpg)&emsp;SHOCK
--014-&emsp;&emsp;
-*Shock filter ...  Still Developing.*  
-  
-&emsp;__Parameters (2):__
-* Length&emsp;(Integer)&emsp;Default 1
-* Extra Iterations&emsp;(Integer)&emsp;Default 0
-
-
-Inputs: **1**&emsp;[Input]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Output]  
-&nbsp;
-### ![Image123](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/123.jpg)&emsp;SKELETON
--123-&emsp;&emsp;
-*'Skeletonize'.*  
-  
-&emsp;__Parameters (1):__
-* Threshold&emsp;(From 1 to 99)&emsp;Default 1
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image156](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/156.jpg)&emsp;SOLARIZE
--156-&emsp;&emsp;
-*Classic Solarize effect (1 channel).*  
-      .  
-  
-&emsp;__Parameters (2):__
-* Percentage&emsp;(From 1 to 100)&emsp;Default 50
-* Threshold&emsp;(From 0 to 100)&emsp;Default 50
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image157](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/157.jpg)&emsp;SOLARIZE3
--157-&emsp;&emsp;
-*Classic Solarize effect (3 channels).*  
-  
-&emsp;__Parameters (4):__
-* Percentage&emsp;(From 1 to 100)&emsp;Default 50
-* T 1&emsp;(From 0 to 100)&emsp;Default 50
-* T 2&emsp;(From 0 to 100)&emsp;Default 50
-* T 3&emsp;(From 1 to 100)&emsp;Default 50
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image155](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/155.jpg)&emsp;SORTING
--155-&emsp;&emsp;
-*Pixel Sorting.*  
-  
-&emsp;__Parameters (3):__
-* Threshold&emsp;(From 0 to 100)&emsp;Default 50
-*      :&emsp;Default [Up]
-  * Up
-  *  Down
-* Each channel&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image148](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/148.jpg)&emsp;SPLIT
--148-&emsp;&emsp;
-*Vertical/Horizontal Half Split (Useful for Stereo Images).*  
-  
-&emsp;__Parameters (1):__
-* Mode  :&emsp;Default [Verical]
-  * Verical
-  * Horizontal
-
-
-Inputs: **1**&emsp;[1]&emsp;&emsp;&emsp;
-Outputs: **2**&emsp;[1st half]&emsp;[2nd half]  
-&nbsp;
-### ![Image149](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/149.jpg)&emsp;SPLIT3
--149-&emsp;&emsp;
-*Vertical/Horizontal Half Split (Useful for Stereo Images).*  
-  
-&emsp;__Parameters (1):__
-* Mode  :&emsp;Default [Verical]
-  * Verical
-  * Horizontal
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **6**&emsp;[R1]&emsp;[G1]&emsp;[B1]&emsp;[R2]&emsp;[G2]&emsp;[B2]  
-&nbsp;
-### ![Image134](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/134.jpg)&emsp;STEREO
--134-&emsp;&emsp;
-*Stereo Anaglyph.*  
-Create 3D image visible with glasses with Red filter over Left eye and Cyan filter over Right.  .  
-  
-&emsp;__Parameters (1):__
-* Stereo Anaglyph Algorithm:      :&emsp;Default [True]
-  * True
-  * Gray
-  * Color
-  * HalfColor
-  * Optimized
-
-
-Inputs: **6**&emsp;[Left Red]&emsp;[Left Green]&emsp;[Left Blue]&emsp;[Right Red]&emsp;[Right Green]&emsp;[Right Blue]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[Red]&emsp;[Green]&emsp;[Blue]  
-&nbsp;
-### ![Image051](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/051.jpg)&emsp;STIPPLE
--051-&emsp;&emsp;
-*Stipple effect. Most for Videos. For static Stippling use 'Stippling' module.*  
-  
-&emsp;__Parameters (3):__
-* Dot Size &emsp;(From 40 to 100)&emsp;Default 60
-* Iterations &emsp;(From 1 to 200)&emsp;Default 50
-* Previous State&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image118](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/118.jpg)&emsp;TEMPER
--118-&emsp;&emsp;
-*Temperature and tint.*  
-  
-&emsp;__Parameters (2):__
-* Temperature&emsp;(From -1000 to 1000)&emsp;Default 0
-* Tint&emsp;(From -100 to 100)&emsp;Default 0
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image141](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/141.jpg)&emsp;THINNING
--141-&emsp;&emsp;
-*Zhang Suen Thinning (Usually it't better to apply Otsu thresholding before) [Similar to Skeleton-Module].*  
-      .  
-  
-&emsp;__Parameters (1):__
-* Invert Input&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image178](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/178.jpg)&emsp;TILEFY
--178-&emsp;&emsp;
-*Create a texture repetition  DO NOT USE !!! (WRONG).*  
-Create a texture repetition    .  
-  
-&emsp;__Parameters (1):__
-* N Repeat&emsp;(From 2 to 200)&emsp;Default 20
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[B]&emsp;[]&emsp;[]  
-&nbsp;
-### ![Image087](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/087.jpg)&emsp;TRACE
--087-&emsp;&emsp;
-*Trace WIP - Still developing!.*  
-  
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image019](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/019.jpg)&emsp;USM
--019-&emsp;&emsp;
-*Unsharp Mask.*  
-The classic unsharp mask filter.  
-  
-&emsp;__Parameters (3):__
-* Radius&emsp;(Integer)&emsp;Default 2
-* Amount&emsp;(From 1 to 300)&emsp;Default 150
-* Threshold&emsp;(From 0 to 100)&emsp;Default 0
-
-
-Inputs: **1**&emsp;[Input]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Output]  
-&nbsp;
-### ![Image117](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/117.jpg)&emsp;VIBRANCE
--117-&emsp;&emsp;
-*Vibrance.*  
-  
-&emsp;__Parameters (1):__
-* Amount&emsp;(From -500 to 500)&emsp;Default 0
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image034](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/034.jpg)&emsp;VIGNETTE
--034-&emsp;&emsp;
-*Darker Borders /  Vignetting.*  
-A nice kind of Borders/Vignetting. It can be smoothed and Black/White.  
-  
-&emsp;__Parameters (3):__
-* Inner&emsp;(From 1 to 100)&emsp;Default 60
-* Outer&emsp;(From 1 to 200)&emsp;Default 80
-* Choose type  :&emsp;Default [White]
-  * Black
-  * White
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
-&nbsp;
-### ![Image247](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/247.jpg)&emsp;VOPTICALFLOW
--247-&emsp;&emsp;
-*Experimental Video frames optical flow (WIP).*  
-  
-
-
-Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
-### ![Image075](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/075.jpg)&emsp;WATERMAP
--075-&emsp;&emsp;
-*Water Height Map , to use as input for HMD (HeightMap Deformer).*  
-  
-&emsp;__Parameters (4):__
-* Water Mode    :&emsp;Default [Pool]
-  * Pool
-* Pre Iterations  &emsp;(Integer)&emsp;Default 0
-* Rain Density&emsp;(Integer)&emsp;Default 1
-* Speed(For Video Frames)&emsp;(Integer)&emsp;Default 1
-
-
-Inputs: **0**&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[Out]  
+
+[Modules]
+  - NEW MIX2 x3: Mix 6 channels 2 by 2 same way as MIX2
+  - NEW VALUE3 : 3 Constant Values (in 1 Module)
+  - NEW BLEND  : Mix the first-channel with the 2nd-channel by an amount given by 3th Input
+  - NEW BLEND3 : Mix the 3-first-channels with the 2nd-3-channels by an amount given by 7th Input
+
+[Other]
+  - New Button: Delete Project.
+  - If Module N-Inputs is greater that 3 draw it with bigger height.
+  - Minor UI restyle
+  - Small Bug Fix (Removed Screenshot)
+  
+</details>
+  
+
+
+
+<details open>
+<summary> Update 0.2.1600 (01-May-2016)</summary>
+  
+
+[Modules]
+  - NEW Morpho: Morphological Erosion;Dialtion;Opening;Closing
+  - NEW Skeleton: Morphological Skeleton
+
+[Other]
+  - Use MouseWheel to zoom in/out (Keep mouse Left-Button pressed)
+  - Use MouseWheel-Button Down to reset zoom to 1
+  - New Project Preview thumbnails.
+  - New Save Project Dialog.
+  - Small bug in Save Before & After
+  - Small bug of Progress Bars
+  - Small bug on Save Project
+  
+</details>
+  
+
+
+
+<details open>
+<summary> Update 0.2.1547 (01-Apr-2016)</summary>
+  
+
+[Modules]
+  - NEW TEMP.: Temperature
+  - NEW VIBRANCE: Vibrance
+  - NEW CHROMAK: Chromakey blend
+  - NEW HAZE: Fake Haze effect
+
+[Other]
+  - Modules and Global ProgressBar
+  
+</details>
+  
+
+
+
+<details open>
+<summary> Update 0.2.1506 (07-Mar-2016)</summary>
+  
+
+[Modules]
+  - NEW "HUE Harm": HUE Harmonizer
+
+[Other]
+  - "Save Before & After" Check Button; to save both INPUT and OUTPUT in the same Picture.
+  
+</details>
+  
+
+
+
+<details open>
+<summary> Update 0.2.1500 (21-Feb-2016)</summary>
+  
+
+[Modules]
+  - VRLCN:   Changed weight of last Parameter (Radius Selection Sensitivity)
+  - BILAOA:  Changed way of flow-Smooth ((2nd way))
+  - RGB>YUV: Added YIQ colorspace conversion.
+  - NEW "PNG out": Save Output as PNG.
+
+[Other]
+  - New Program Icon
+  
+</details>
+  
+
+
+
+<details open>
+<summary> Update 0.2.1467 (07-Jan-2016)</summary>
+  
+
+[Modules]
+  - NEW BilaOA: Oriented-Aligned Bilateral Filter
+  - NEW ZMBLUR: Zoom Blur 1 channel
+  - NEW ZMBLUR3: Zoom Blur 3 channels
+  - NEW MTBLUR: Motion Blur 1 channel
+  - NEW MTBLUR3: Motion Blur 3 channels
+  - MIX2 (Blend): 6 New mix modes:
+Linear Dodge
+Linear Burn
+Linear Light
+Pin Light
+Abs Diff.
+Exclusion
+and Swap Inputs option
+  - VRLCN: Improvements and more parameters
+  - FLOW: New 5x5 Dx/Dy Kernels
+
+[Other]
+  - Bugs fix: StdDEV/StdDEV3
+  
+</details>
+  
+
+
+<details open>
+<summary> Update 0.2.1400 (21-Dec-2015)</summary>
+  
+
+[Modules]
+  - NEW ThrBLUR: - Threshold BLUR
+  - NEW ThrBLUR3: - Threshold BLUR 3 channels
+  - GLOW: New Algorithm
+
+[Other]
+  - BugFix: RGB>HSL Bug fix (Quasimondo)
+  - BugFix: AutoArrange
+  - Basic Error-Handler implementation
+  
+</details>
+  
+
+
+
+<details open>
+<summary> Update 0.2.1354 (08-Dec-2015)</summary>
+  
+
+[Modules]
+  - NEW Mesh: Straight line draw by salient points.
+  - NEW STROKES: Art-Draw Strokes
+  - NEW POIS: Art-Draw Pois
+  - NEW STDDev: Standard Deviation
+  - NEW STDDev3: Standard Deviation (3 Channels)
+  - NEW LCN: Local contrast normalization (WIP)
+  - VRLCN: Little improvements
+
+[Other]
+  - *** Bilateral: Bug fix on "fast-mode on" *** (Was Causin Crash!)
+  - Added "Activation-Key-Request Form".
+  - Added Projects-Filter by Constructor Selection.
+  - Overall speed improvement.
+  
+</details>
+  
+
+
+
+<details open>
+<summary> Update 0.2.1265 (09-NOV-2015)</summary>
+  
+
+[Modules]
+  - NEW Diffusion: Iso/Anisotropic Diffusion.
+  - VRLCN: Little improvements
+
+[Other]
+  - Bilateral: Removed "orientation based"
+  - Improved Internal Memory Management
+  
+</details>
+  
+
+
+
+<details open>
+<summary> Update 0.2.1222 (27-Oct-2015)</summary>
+  
+
+[Modules]
+  - NEW VRLCN: Variable Radius Local Contrast Normalization (WIP)
+  - NEW RGB>YUV ; RGB>YCbCr Colorspace conversion
+  - NEW YUV>RGB ; YCbCr>RGB   "
+  - GLOW: Improved (test it with Glow.txt Projects)
+  - FLOW: Step back to previous Smooth-algorithm [Before 0.2.1103 15-Sep-2015]
+
+[Other]
+  - CheckBox; ComboList: Apparence
+  - Main BackGround: Dark Colored
+  - About 300Kbytes lighter EXE
+  
+</details>
+  
+
+
+
+<details open>
+<summary> Update 0.2.1162 (10-Oct-2015)</summary>
+  
+
+[Modules]
+  - NEW Gamma ;and Gamma3 : Forward Inverse Gamma Correction
+  - NEW Halftone :  Oriented Round/Squared dots Half toning
+  - NEW RGB>XYZ Colorspace conversion
+  - NEW XYZ>RGB Colorspace conversion
+  - HSL : New Standard RGB<->HSL colorspace conversion
+
+[Other]
+  - Smaller Watermark font-text
+  - Icons on Fx-Selector / Constructor
+  
+</details>
+  
+
+
+
+<details open>
+<summary> Update 0.2.1103 (15-Sep-2015)</summary>
+  
+
+[Modules]
+  - NEW BCS :  Brightness Constrast Saturation (RGB)
+  - NEW DCT BP: Discrete Cosine Transform Band Pass (experimental)
+  - NEW DCT fx: Discrete Cosine Transform FX (experimental)
+  - NEW Formula2 : 2 Variables custom Formula
+  - NEW Formula3 : 3 Variables custom Formula
+  - NEW Offset :  Horizontal-Verical Offset
+  - NEW ADD : New Module Add. so no need to use [Value]&[Mix2]
+
+[Other]
+  - Cntrl-C  and Cntrl-V to copy and paste Parameters value from one Module to another (of the same type)
+  - PAINT: Added Smoothed parameter
+  - RAMP: Added shape option
+  - FLOW: New Smooth algorithm
+  - GUI: Little Smaller Modules
+  - Bug Fix FLIP3 : Both
+  - Bug Fix RAMP
+  
+</details>
+  
+
+
+
+<details open>
+<summary> Update 0.2.998 (19-Aug-2015)</summary>
+  
+
+[Modules]
+  - NEW Formula - Editable Custom Formula
+  - NEW Sketch - Sketch style abstraction
+  - NEW HMD - Height Map Deformer. Deform by Input Height Map
+  - NEW WATERMAP - Simulation of raindrops (Experimental)
+  - NEW GLASS -  Glass Tiles (1 ch and 3 ch)
+  - NEW QUANTIZE - Uniform  and Histogram Based
+
+[Other]
+  - New RAMP/gradient settings: Repeat  and RepeatMode
+  - Invert - Added ByPass option.
+  - CheckBox - Fixed bug: Sometimes (old projects) unchangeable..
+  - Size2x  and SizeHalf: Customizable Kernels : (15851)(0.2-5-9.6-5-0.2) (1.5-5-7-5-1.5)
+  
+</details>
+  
+
+
+
+<details open>
+<summary> Update 0.2.919 (31-jul-2015)</summary>
+  
+
+[Modules]
+  - NEW RGB>HSL - Colorspace conversion according to Quasimondo.com
+  - NEW HSL>RGB - 	"
+  - NEW SNN (1D) - Symmeric Nearest Neighour Smoothing filter
+  - NEW SNN (RGB)	- "
+  - NEW FLIP  - Verical Horizontal & Both Filp
+  - NEW FLIP3 - 3channels Verical Horizontal & Both Filp
+  - NEW RAMP - Gradient Ramp:Left-Right;Right-Left;Up-Down;Down-Up;Cone Up;Cone Down;Pyramid Up;Pyramid Down;Auger Right; Auger Left
+  - Little larger Font of "Fx Selector"
+  
+</details>
+  
+
+
+
+<details open>
+<summary> Update 0.2.890 (23-jul-2015)</summary>
+  
+
+[Modules]
+  - NEW HistoMATCH - Histogram Match (Histogram Match - Change Input1 to match Input2 Histogram)
+  - NEW Pixelate - Pixelate
+  - FLOW: changed Sobel weights
+  - Bug fixed when trying to add a new connection (MouseUp-Event)
+  - Faster Interface
+  
+</details>
+  
+
+
+
+<details open>
+<summary> Update 0.2.865 (20-jul-2015)</summary>
+  
+
+[Modules]
+  - NEW Input2 (Secondary Input Picture)
+  - NEW Tilt-Shift - Fake Miniature
+  - NEW Curve: Simple 5Points Spline Curve transformation (X at every 1/4)
+  - Improved Size2X; SizeHalf (15851)
+
+[Other]
+  - Improved Histogram Eq. and Local HE.
+  
+</details>
+  
+
+
+
+<details open>
+<summary> Update 0.2.822 (21-jun-2015)</summary>
+  
+
+[Modules]
+  - NEW Sepia (from RGB)
+  - NEW Sepia (from GrayScale)
+  - NEW Scratches
+  - NEW 8-Colors
+
+[Other]
+  - A lot faster "Local HE"
+  - Improved Noise-Module
+  - Improved Histogram Eq. and Local HE.
+  
+</details>
+  
+
+
+
+<details open>
+<summary> Update 0.2.770 (14-jun-2015)</summary>
+  
+
+[Modules]
+  - Changed Stipple
+  - Little change on LCDDisplay (color)
+
+[Other:]
+  - New check-switch parameters look
+  - Added Mix2 (Blend) modes: Dissolve;Screen(Dodge);Overlay;Hard Light;Soft Light (Cairo);Color Dodge and Color Burn
+  - Little bug fix on Histogram Eq. and Local HE.
+  
+</details>
+  
+
+
+
+<details open>
+<summary> Update 0.2.669 (5-jun-2015)</summary>
+  
+
+[Modules]
+  - New Median
+  - New LCD-Display
+  - New Glow (Still developing)
+  - New Exp-Log functions
+  - New STIPPLE
+
+[Other:]
+  - Distortion: Now Rotate without Skew
+  - Finished Local HE
+  
+</details>
+  
+
+
+
+<details open>
+<summary> Update 0.2.555 (28-may-2015)</summary>
+  
+
+[Modules]
+  - New RGBtweaker Module
+  - New Standard POW Module
+  - New Local HE (Histogram Equalization)
+  - New Anisotropic Kwuahara (Still developing)
+  - New "Pencil Drawing" (Still developing)
+
+[Other:]
+  - Improved Kwuahara
+  - Bug Fix on MUL (base 0.5)
+  
+</details>
+  
+
+
+
+<details open>
+<summary> Update 0.2.471 (20-may-2015)</summary>
+  
+
+[New Module Effects:]
+  - Pyramid RGB (Pyramid Based Level-Details enhancement/reduction)
+  - Noise Deformer (Spatial deform by Noise)
+  - Kuwahara filter (Single channel)
+
+[Other:]
+  - Click blackboard for screenshot (Saved on Screenshots Folder)
+  - a little faster FakeHDR
+  - Fixed a bug on "DoG Flow"
+  - Changed RGB wheights of HCY-colorspace (CCIR 601)
+  
+</details>
+  
+
+
+
+<details open>
+<summary> Update 0.2.399 (14-may-2015)</summary>
+  
+
+[New Module Effects:]
+  - FDoG (DoG along Flow)
+  - PYRAMID - Pyramid Based Level-Details enhancement/reduction
+  - Noise (Fractional Brownian Motion)
+
+[Other:]
+  - Fine Blur Radius (cents)
+  - Improved DoG
+  
+</details>
+  
+
+
+
+<details open>
+<summary> Update 0.2.319 (6-may-2015)</summary>
+  
+
+[New Module Effects:]
+  - DoG (Difference of Gaussians) - Good for Countours
+  - DoG: Fine Radius Tuning: Now R Value can be floating point; Not only integer. (Usefull for small radius)
+  - Dithering - Error Diffusion Dithering Floyd-Steinberg; Sierra and others
+  - Distorsion - Fisheye ; Pinch; Lens; WideAngle and others
+  - Black Borders - Vignetting
+  - SmoothStep -
+
+[Other:]
+  - Full Portable: No Dlls registration Needed
+  - Module Selector: -Sorted List; -Just click List to ADD new Module
+  - Performances
+  
+</details>
+  
+
+
+
+<details open>
+<summary> Update 0.2.161 (2-may-2015)</summary>
+  
+  - Module parameters tweaking
+  - New Module parameter tweaker (custom vbwidgets-controls)
+  - Fixed Swapped Red and Blue in Input & Output Modules.
+  
+</details>
+  
+
+
+
+<details open>
+<summary> Update 0.2.140 (30-Apr-2015)</summary>
+  
+  - "uninstaller"
+  - "Star Here" auto run with Administrator privileges
+  
+</details>
+  
+
+
+<details open>
+<summary> Update 0.2.132 (28-Apr-2015)</summary>
+  
+  - Modules new Look
+  - Resizeable main Panel
+  - kernels creation: once per size when needed (instead of all sizes at startup)
+  - Fixed Error 67 (too many files)
+  - Mouse Icons (Expermiental)
+  
+</details>
+  
+
+<details open>
+<summary> Update 0.2.63 (20-Apr-2015)</summary>
+  
+  - DOWNLOAD standard
+  
+</details>
+  
+
+<details open>
+<summary> Update 0.0.866 (15-Apr-2015)</summary>
+  
+  - Dog Filter (Difference of Gaussian)
+  - Other improvements (LUTs)
+  
+</details>
+  
+
+<details open>
+<summary> Update 0.0.848 (5-Apr-2015)</summary>
+  
+  - Links with Color
+  - Fixed Fx-Selector ComboBox (No more All highlighted)
+  - Various Fix in Gaussians Shape (Blur/USM/Bilateral)
+  - Bilateral with Range-LUT
+  - Dog Filter (Difference of Gaussian) (Still Developing)
+  
+</details>
+  
+
