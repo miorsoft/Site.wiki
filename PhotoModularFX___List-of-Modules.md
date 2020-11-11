@@ -1,5 +1,5 @@
-# List of Modules&emsp;v 0.3.3042  
-10/09/2020 10:23:56  
+# List of Modules&emsp;v 0.3.3180  
+11/11/2020 20:58:47  
 
 
 ## Categories
@@ -82,7 +82,9 @@
 | [EXTENT3](#EXTENT3) | Enlarge Canvas. |
 | [EXTENT4](#EXTENT4) | Enlarge Canvas. |
 | [SIZE2X](#SIZE2X) | Resize Width and Height by 2X. |
+| [SIZE2X_3](#SIZE2X_3) | Resize Width and Height by 2X (3 Channels). |
 | [SIZEHALF](#SIZEHALF) | Resize Width and Height by Half. |
+| [SIZEHALF3](#SIZEHALF3) | Resize Width and Height by Half (3 Channels). |
 
 
 
@@ -214,9 +216,11 @@
 | [ACE](#ACE) | Adaptive Contrast Enhancement. |
 | [ADVLC](#ADVLC) | Advanced Local Contrast (Still developing.. ). |
 | [COLORCONTRAST](#COLORCONTRAST) | Color Contrast:   Make Lighter choosen hue and darker complementary hue (inspired by Luminar). |
-| [EPS2](#EPS2) | EPS2 test WIP. |
+| [FAKEHDR2](#FAKEHDR2) | Fake HDR: Adaptive Tone Mapping Algorithm.      
+Make a low dynamic range(LDR) image looks high dynamic range(HDR). |
 | [LCN](#LCN) | (Local) Contrast Normalization  - Set Radius to 0 to do a Global Contrast Normalization. |
 | [LCONTRAST](#LCONTRAST) | Set Radius. |
+| [NEWNODETEST](#NEWNODETEST) | New Node testEPS2 test WIP. |
 | [VRACE](#VRACE) | Variable Radius Adaptive Contrast Enhancement. |
 | [VRCLAHE](#VRCLAHE) | Variable Radius CLAHE (a sort of Fake HDR) - Very slow, since for each pixel is done a Contrast Limited Histogram Equalization using its pixel neighbour window. |
 | [VRLC](#VRLC) | Variable Radius Local Contrast. |
@@ -327,8 +331,7 @@
 | [DROSTE](#DROSTE) | WIP! Effect of a picture recursively appearing within itself, in a place where a similar picture would realistically be expected to appear. |
 | [EDGES](#EDGES) | Edges detector (Sobel Magnitude). |
 | [EXPER1](#EXPER1) | DO NOT USE!!! WIP. |
-| [FAKEHDR](#FAKEHDR) | HDR tone Mapping. VERY SLOW. Deprecated. Instead use 'tonemap' module. |
-| [FAKEHDR2](#FAKEHDR2) | Fake HDR2 Experimental  DEPRECATED:  use 'tonemap' module instread. |
+| [FAKEHDR](#FAKEHDR) | HDR tone Mapping. VERY SLOW!!! Deprecated!. Instead use 'tonemap' or 'FakeHDR2' modules. |
 | [FAKEHDR3](#FAKEHDR3) | Fake Hdr Durand (Known as ToneMap Durand)  DEPRECATED:  use 'tonemap' module instread. |
 | [FFTTEST](#FFTTEST) | EXPERIMENTAL fft Not Ready!. |
 | [FLIP](#FLIP) | Horizontal Vertical & Both Flip/Mirror. |
@@ -1007,32 +1010,84 @@ Outputs: **4**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;[a]
 *Resize Width and Height by 2X.*  
 Doubles width and height.  
   
-&emsp;__Parameters (1):__
-* Kernel Mode    :&emsp;Default [Light Blur (1) ]
-  * Light Blur (1) 
-  * No Blur (0.2) 
-  * More Blur (1.5)
-  * Cairo
+&emsp;__Parameters (2):__
+* Kernel Mode    :&emsp;Default [1331 OK]
+  * deprecated(1)
+  * deprecated(2)
+  * deprecated(3)
+  * deprecated(4)
+  * 1331 OK
+* Repeat (Works only with 1331):&emsp;Default [1 time]
+  * 1 time
+  * 2 times
+  * 3 Times
 
 
 Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
 Outputs: **1**&emsp;[Out]  
+&nbsp;
+### ![Image269](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/269.jpg)&emsp;SIZE2X_3
+-269-&emsp;&emsp;
+*Resize Width and Height by 2X (3 Channels).*  
+Doubles width and height.  
+  
+&emsp;__Parameters (2):__
+* Kernel Mode    :&emsp;Default [1331 OK]
+  * deprecated(1)
+  * deprecated(2)
+  * deprecated(3)
+  * deprecated(4)
+  * 1331 OK
+* Repeat (Works only with 1331):&emsp;Default [1 time]
+  * 1 time
+  * 2 times
+  * 3 Times
+
+
+Inputs: **3**&emsp;[In]&emsp;[]&emsp;[]&emsp;&emsp;&emsp;
+Outputs: **3**&emsp;[Out]&emsp;[]&emsp;[]  
 &nbsp;
 ### ![Image055](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/055.jpg)&emsp;SIZEHALF
 -055-&emsp;&emsp;
 *Resize Width and Height by Half.*  
 Halfs width and height.  
   
-&emsp;__Parameters (1):__
-* Kernel Mode    :&emsp;Default [Light Blur (1) ]
-  * Light Blur (1) 
-  * No Blur (0.2) 
-  * More Blur (1.5)
-  * Cairo
+&emsp;__Parameters (2):__
+* Kernel Mode    :&emsp;Default [1331 OK]
+  * deprecated(1)
+  * deprecated(2)
+  * deprecated(3)
+  * deprecated(4)
+  * 1331 OK
+* Repeat (Works only with 1331):&emsp;Default [1 time]
+  * 1 time
+  * 2 times
+  * 3 Times
 
 
 Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
 Outputs: **1**&emsp;[Out]  
+&nbsp;
+### ![Image270](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/270.jpg)&emsp;SIZEHALF3
+-270-&emsp;&emsp;
+*Resize Width and Height by Half (3 Channels).*  
+Halfs width and height.  
+  
+&emsp;__Parameters (2):__
+* Kernel Mode    :&emsp;Default [1331 OK]
+  * deprecated(1)
+  * deprecated(2)
+  * deprecated(3)
+  * deprecated(4)
+  * 1331 OK
+* Repeat (Works only with 1331):&emsp;Default [1 time]
+  * 1 time
+  * 2 times
+  * 3 Times
+
+
+Inputs: **3**&emsp;[In]&emsp;[]&emsp;[]&emsp;&emsp;&emsp;
+Outputs: **3**&emsp;[Out]&emsp;[]&emsp;[]  
 ***
 # THRESHOLD
 &nbsp;
@@ -1112,6 +1167,13 @@ Advanced Soft-Thresholding.
 
 Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
 Outputs: **1**&emsp;[out]  
+
+
+This effect performs the soft threshold.
+It is generally used with a center equal to 0.
+But in our case the default is 0.5.
+It suppresses low values in the neighborhood (determined by a threshold) of the central value.
+Values not included in the "center minus threshold and center plus threshold" range are brought closer to the central value by an amount equal to the threshold value.  
 &nbsp;
 ### ![Image240](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/240.jpg)&emsp;SOFTTHRSH3
 -240-&emsp;&emsp;
@@ -2533,12 +2595,16 @@ Outputs: **1**&emsp;[Output]
 Inputs: **3**&emsp;[R ]&emsp;[G ]&emsp;[B ]&emsp;&emsp;&emsp;
 Outputs: **3**&emsp;[R ]&emsp;[G ]&emsp;[B ]  
 &nbsp;
-### ![Image268](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/268.jpg)&emsp;EPS2
--268-&emsp;&emsp;
-*EPS2 test WIP.*  
+### ![Image098](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/098.jpg)&emsp;FAKEHDR2
+-098-&emsp;&emsp;
+*Fake HDR: Adaptive Tone Mapping Algorithm.      
+Make a low dynamic range(LDR) image looks high dynamic range(HDR).*  
+Quite Fast Algorithm. Effect Similar to 'ToneMap' module.  
   
-&emsp;__Parameters (1):__
-* Radius&emsp;(Integer)&emsp;Default 5
+&emsp;__Parameters (3):__
+* Coarseness&emsp;(From 5 to 100)&emsp;Default 40
+* Strength&emsp;(From 100 to 1000)&emsp;Default 100
+* What to Enhance&emsp;(From 0 to 100)&emsp;Default 50
 
 
 Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
@@ -2572,6 +2638,15 @@ Deprecated : Use VRLC instead. .
 
 Inputs: **1**&emsp;[Input]&emsp;&emsp;&emsp;
 Outputs: **1**&emsp;[Output]  
+&nbsp;
+### ![Image268](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/268.jpg)&emsp;NEWNODETEST
+-268-&emsp;&emsp;
+*New Node testEPS2 test WIP.*  
+  
+
+
+Inputs: **3**&emsp;[In]&emsp;[]&emsp;[]&emsp;&emsp;&emsp;
+Outputs: **3**&emsp;[Out]&emsp;[]&emsp;[]  
 &nbsp;
 ### ![Image114](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/114.jpg)&emsp;VRACE
 -114-&emsp;&emsp;
@@ -2887,7 +2962,7 @@ Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]
 ### ![Image188](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/188.jpg)&emsp;TONEMAP
 -188-&emsp;&emsp;
 *Tone Mapping Single channel (Use ToneMap3 for all RGB channels).*  
-This reduces the global contrast and increases the local contrast    .  
+LDR Tonemapping. This reduces the global contrast and increases the local contrast    .  
   
 &emsp;__Parameters (4):__
 * Blur&emsp;(From 1 to 100)&emsp;Default 20
@@ -2905,7 +2980,7 @@ Outputs: **1**&emsp;[Out]
 ### ![Image187](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/187.jpg)&emsp;TONEMAP3
 -187-&emsp;&emsp;
 *Tone Mapping (3 channels).*  
-This reduces the global contrast and increases the local contrast    .  
+LDR Tonemapping. This reduces the global contrast and increases the local contrast    .  
   
 &emsp;__Parameters (5):__
 * Blur&emsp;(From 1 to 100)&emsp;Default 20
@@ -3990,7 +4065,7 @@ Outputs: **3**&emsp;[out]&emsp;[]&emsp;[]
 &nbsp;
 ### ![Image023](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/023.jpg)&emsp;FAKEHDR
 -023-&emsp;&emsp;
-*HDR tone Mapping. VERY SLOW. Deprecated. Instead use 'tonemap' module.*  
+*HDR tone Mapping. VERY SLOW!!! Deprecated!. Instead use 'tonemap' or 'FakeHDR2' modules.*  
 This is a simple fake HDR. I suggest to use ''Incremental Radius'' Setting (Better quality and no need to use parameters Radius and Extra Iterations).  
   
 &emsp;__Parameters (6):__
@@ -4008,19 +4083,6 @@ This is a simple fake HDR. I suggest to use ''Incremental Radius'' Setting (Bett
 
 Inputs: **1**&emsp;[Input]&emsp;&emsp;&emsp;
 Outputs: **1**&emsp;[Output]  
-&nbsp;
-### ![Image098](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/098.jpg)&emsp;FAKEHDR2
--098-&emsp;&emsp;
-*Fake HDR2 Experimental  DEPRECATED:  use 'tonemap' module instread.*  
-  
-&emsp;__Parameters (3):__
-* Max Radius&emsp;(From 1 to 100)&emsp;Default 1
-* Strength&emsp;(From 1 to 100)&emsp;Default 1
-* BASE&emsp;(From 1 to 100)&emsp;Default 1
-
-
-Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
 &nbsp;
 ### ![Image109](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/109.jpg)&emsp;FAKEHDR3
 -109-&emsp;&emsp;
