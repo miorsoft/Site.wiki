@@ -67,6 +67,9 @@ If you encounter some problem or need more help contact the Author: reexre at gm
     3. Set the audio to use "Audio->Audio from other file". Select the MP3 audio file to use. (it is in the \VideoExtractEncode\EXTRACTED\"First chars of video name" folder, the same of the extraced frames) 
     4. Set the output dimensions. "Video->Full processing Mode". Then "Video Filters..."  -  "Add..." button - "Resize". In the "Absoulte (Pixel)" height field put the height desired. I usually put at least 720. ("Aspect Ratio" same as source). Choose your "Filter Mode" and on "Codec-friendly Sizeing" set "Multiple of 4" (or 8).
        This is very useful for various reasons, for example because even if our video has a lower resolution, if uploaded to youtube at a "fake" higher resolution, it loses less quality.
+    5. Usually is useful to save these settings, so click "File->Save Processing settings..." and save it. This setting can be reused for other Video. Note that in it is saved even the Audio file path/name, so when you reuse it for another video remeber to re-select the audio (13.3)
+
+14. Ok, now we are ready to Encode. Click "File->Save as AVI..."
 
 
 
