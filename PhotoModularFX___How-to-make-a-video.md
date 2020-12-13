@@ -61,9 +61,14 @@ If you encounter some problem or need more help contact the Author: reexre at gm
 11. Open VirtualDub
 12. Click "File->Open Video File..." , go to PhotoModularFX\OUT folder and select an elaborated frame.
 13. Setup your encoding preferences.
-    1. Select the Codec: Click "Videp->Compression..." (Customize with "Configure" Button.)
+    1. Select the Codec: Click "Video->Compression..." (Customize with "Configure" Button.)
     2. Set the FPS: Click "Video->Frame Rate...". on the [Change frame rate to] Field. Put the same value you used for Extraction.
-       I suggest to use the oprtion "Convert to" and set the value to 25-30 FPS.
+       Then I suggest to use the oprtion "Convert to" and set the value to 25-30 FPS. (EG not to loose to much quality on Video Upload)
+    3. Set the audio to use "Audio->Audio from other file". Select the MP3 audio file to use. (it is in the \VideoExtractEncode\EXTRACTED\"First chars of video name" folder, the same of the extraced frames) 
+    4. Set the output dimensions. "Video->Full processing Mode". Then "Video Filters..."  -  "Add..." button - "Resize". In the "Absoulte (Pixel)" height field put the height desired. I usually put at least 720. ("Aspect Ratio" same as source). Choose your "Filter Mode" and on "Codec-friendly Sizeing" set "Multiple of 4" (or 8).
+       This is very useful for various reasons, for example because even if our video has a lower resolution, if uploaded to youtube at a "fake" higher resolution, it loses less quality.
+
+
 
 
 
