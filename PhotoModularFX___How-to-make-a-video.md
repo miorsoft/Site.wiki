@@ -67,7 +67,7 @@ If you encounter some problem or need more help contact the Author: reexre at gm
        This is very useful for various reasons, for example because even if our video has a lower resolution, if uploaded to youtube at a "fake" higher resolution, it loses less quality.
     5. Usually it is useful to save these settings, so click "File->Save Processing settings..." and save it. This setting can be reused for other Videos. Note that inside it it is saved even the Audio file path/name, so when you reuse it for another video ("File->Load Processing settings...") remember to re-select the audio (13.3)
 
-14. Ok, now we are ready to Encode. Click "File->Save as AVI..."
+14. Ok, now we are ready to Encode. Click "File->Save as AVI..." and choose the output video file name.
 
 If you encounter some problem or need more help contact the Author: reexre at gmail dot com
 
