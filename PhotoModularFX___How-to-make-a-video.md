@@ -1,7 +1,7 @@
 First of all I suggest you download and install K-lite coded pack and use MPC (Media Player Classic) to view the videos.
 https://codecguide.com/download_kl.htm
 
-To make a video, since this program does not have automation for this purpose, it is necessary to use an external help program.
+To make a video, since this program does not have automation for this purpose, it is necessary to use one or two external help programs.
 In this regard I mainly suggest VirtualDub and a MiorSoft VideoExtractEncode program
 https://miorsoft.github.io/Site/VideoExtractEncode.zip
 
@@ -9,13 +9,13 @@ Simplifying, a video is nothing but a sequence of frames displayed at a certain 
 
 If you want to make a video, you need to process every single frame with the desired effect.
 To do this, the following steps are required:
-1) Extracting frames in images (jpg)
+1) Extracting frames images (jpg)
 2) Processing all the frames (This is done by PhotoModularFX)
-3) "Reassembly", (properly Encoding) of the (elaborate) frames into Video.
+3) "Reassembly", (properly Encoding) of the (elaborated) frames into Video.
 
 After this little smattering we begin to make our first video following these steps.
 
-### Frames Extraction
+### (1)Frames Extraction
 1. Download and unzip "VideoExtractEncode" program. 
 2. Run it. (On the left you will find Extact fields and on the Right the Encode fields)
 3. Click up left button "Click to Select Video" and Select your source Video.
@@ -29,20 +29,19 @@ After this little smattering we begin to make our first video following these st
 5. Click EXTRACT and wait. Once extraction process terminates the Folder containing the extracted frames will be opened. It's location is in VideoExtractEncode\EXTRACTED\"First chars of video name"
 
 
-### Frames Elaboration
+### (2)Frames Elaboration
 Ok, now we will run PhotoModularFX to perform elaboration on extracted frames.
 
 6. Run PhotoModularFX  
 7. Select the resize dimension (usually by Shortest side: 360,480,520,720)
 8. Choose your project.
    1. Optionally make test with some single frames.
-9.  check "ALL in last folder" to process all folders
+9.  check "ALL in last folder" to process all files in last opened folder.
 10. load a frame from Extracted ones and click Run to elaboarate all frames. Usually this process takes very long. (you can stop it by unchecking "All in last folder" while running)
 
-well, the most is done, now all that remains is to encode the elaborated frames. (placed in OUT folder)
+well, the most is done, now all that remains is to encode the elaborated frames. (placed in PhotoModularFX\OUT folder)
 
-### Frames Encoding
-
+### (3.1)Frames Encoding (Using VideoExtractEncode)
 11. Open VideoExtractEncode 
 12. Click "Select Source Folder (Frame)..." , go to PhotoModularFX\OUT folder and select an elaborated frame.
 13. Setup your encoding preferences.
@@ -56,20 +55,21 @@ well, the most is done, now all that remains is to encode the elaborated frames.
 
 If you encounter some problem or need more help contact the Author: reexre at gmail dot com
 
-### Frames Encoding (using VirtualDub)
-
+### (3.2)Frames Encoding (using VirtualDub)
 11. Open VirtualDub
 12. Click "File->Open Video File..." , go to PhotoModularFX\OUT folder and select an elaborated frame.
 13. Setup your encoding preferences.
     1. Select the Codec: Click "Video->Compression..." (Customize with "Configure" Button.)
     2. Set the FPS: Click "Video->Frame Rate...". on the [Change frame rate to] Field. Put the same value you used for Extraction.
-       Then I suggest to use the oprtion "Convert to" and set the value to 25-30 FPS. (EG not to loose to much quality on Video Upload)
+       Then I suggest to use the oprtion "Convert to" and set the value to 25-30 FPS. (EG not to loose to much quality on Video Upload to YT)
     3. Set the audio to use "Audio->Audio from other file". Select the MP3 audio file to use. (it is in the \VideoExtractEncode\EXTRACTED\"First chars of video name" folder, the same of the extraced frames) 
     4. Set the output dimensions. "Video->Full processing Mode". Then "Video Filters..."  -  "Add..." button - "Resize". In the "Absoulte (Pixel)" height field put the height desired. I usually put at least 720. ("Aspect Ratio" same as source). Choose your "Filter Mode" and on "Codec-friendly Sizeing" set "Multiple of 4" (or 8).
        This is very useful for various reasons, for example because even if our video has a lower resolution, if uploaded to youtube at a "fake" higher resolution, it loses less quality.
-    5. Usually is useful to save these settings, so click "File->Save Processing settings..." and save it. This setting can be reused for other Video. Note that in it is saved even the Audio file path/name, so when you reuse it for another video remeber to re-select the audio (13.3)
+    5. Usually it is useful to save these settings, so click "File->Save Processing settings..." and save it. This setting can be reused for other Videos. Note that inside it it is saved even the Audio file path/name, so when you reuse it for another video ("File->Load Processing settings...") remember to re-select the audio (13.3)
 
 14. Ok, now we are ready to Encode. Click "File->Save as AVI..."
+
+If you encounter some problem or need more help contact the Author: reexre at gmail dot com
 
 
 
