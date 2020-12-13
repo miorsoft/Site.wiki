@@ -56,9 +56,14 @@ well, the most is done, now all that remains is to encode the elaborated frames.
 
 If you encounter some problem or need more help contact the Author: reexre at gmail dot com
 
-### Frames Encoding (with VirtualDub)
+### Frames Encoding (using VirtualDub)
 
-
+11. Open VirtualDub
+12. Click "File->Open Video File..." , go to PhotoModularFX\OUT folder and select an elaborated frame.
+13. Setup your encoding preferences.
+    1. Select the Codec: Click "Videp->Compression..." (Customize with "Configure" Button.)
+    2. Set the FPS: Click "Video->Frame Rate...". on the [Change frame rate to] Field. Put the same value you used for Extraction.
+       I suggest to use the oprtion "Convert to" and set the value to 25-30 FPS.
 
 
 
