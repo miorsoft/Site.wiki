@@ -35,7 +35,7 @@ Ok, now we will run PhotoModularFX to perform elaboration on extracted frames.
 6. Run PhotoModularFX  
 7. Select the resize dimension (usually by Shortest side: 360,480,520,720)
 8. Choose your project.
-  1. Optionally make test with some single frames.
+   1. Optionally make test with some single frames.
 9.  check "ALL in last folder" to process all folders
 10. load a frame from Extracted ones and click Run to elaboarate all frames. Usually this process takes very long. (you can stop it by unchecking "All in last folder" while running)
 
