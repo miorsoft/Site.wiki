@@ -15,18 +15,21 @@ To do this, the following steps are required:
 
 After this little smattering we begin to make our first video following these steps.
 
+### Frames Extraction
 1. Download and unzip "VideoExtractEncode" program. 
 2. Run it. (On the left you will find Extact fields and on the Right the Encode fields)
 3. Click up left button "Click to Select Video" and Select your source Video.
 4. Setup your extraction preferences.
    1. RESIZE - Usually leave it empty. You can specify the size of extracted frames so eg "852x480"
    2. FPS - Frames per second, the number of frames you want to extract per second. (First times try it at 12, You can increase it if you want more fluidic frames transition)
-   3. START TIME -  Specify the hours:minutes:seconds of the starting time of extraction. To start from th (HH:MM:SS)
+   3. START TIME -  Specify the hours:minutes:seconds of the starting time of extraction. To start from (HH:MM:SS)
    4. DURATION - How long will be the Video ? Specify here the Video duration. Leave it 00:00:00 for full length. (Note this is NOT the End time)
    5. MP3 Quality -  Put it to 320
    6. Denoise -  Usually is better Off.
 5. Click EXTRACT and wait. Once extraction process terminates the Folder containing the extracted frames will be opened. It's location is in VideoExtractEncode\EXTRACTED\"First chars of video name"
 
+
+### Frames Elaboration
 Ok, now we will run PhotoModularFX to perform elaboration on extracted frames.
 
 6. Run PhotoModularFX  
@@ -36,7 +39,9 @@ Ok, now we will run PhotoModularFX to perform elaboration on extracted frames.
 9.  check "ALL in last folder" to process all folders
 10. load a frame from Extracted ones and click Run to elaboarate all frames. Usually this process takes very long. (you can stop it by unchecking "All in last folder" while running)
 
-well, most it is done, now all that remains is to encode the elaborated frames. (placed in OUT folder)
+well, the most is done, now all that remains is to encode the elaborated frames. (placed in OUT folder)
+
+### Frames Encoding
 
 11. Open VideoExtractEncode 
 12. Click "Select Source Folder (Frame)..." , go to PhotoModularFX\OUT folder and select an elaborated frame.
@@ -51,6 +56,7 @@ well, most it is done, now all that remains is to encode the elaborated frames. 
 
 If you encounter some problem or need more help contact the Author: reexre at gmail dot com
 
+### Frames Encoding (with VirtualDub)
 
 
 
