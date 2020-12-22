@@ -69,7 +69,8 @@ If you encounter some problem or need more help contact the Author: reexre at gm
 
 14. Ok, now we are ready to Encode. Click "File->Save as AVI..." and choose the output video file name.
 
-If you encounter some problem or need more help contact the Author: reexre at gmail dot com
+If you encounter some problem or need more help consider contacting the Author: reexre at gmail dot com
+or posting your thoughts in the [FORUM](https://github.com/miorsoft/Site/discussions)
 
 
 
