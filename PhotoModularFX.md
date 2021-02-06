@@ -4,7 +4,7 @@ It's PORTABLE (No installation needed)
 [Webpage](https://miorsoft.github.io/Site/PhotoModularFX/index.html)  
 [Download](https://miorsoft.github.io/Site/PhotoModularFX/PhotoModularFX.zip)  
 
-For any kind of feedback feel free to write in the [FORUM](https://github.com/miorsoft/Site/discussions)
+For any kind of feedback feel free to write in the [FORUM](https://github.com/miorsoft/Site/discussions) or [TELEGRAM](https://t.me/miorsoft)
   
 This project was born with the intention of creating an unconventional image editor.  
 It is full of image processing software, and, I really did not care to create one like many others.  
