@@ -1,5 +1,6 @@
-# List of Modules&emsp;v 0.3.3180  
-11/11/2020 20:58:47  
+# List of Modules&emsp;v 0.3.3265  
+09/02/2021 10:36:00  
+### For any kind of question feel free to write in the [FORUM](https://github.com/miorsoft/Site/discussions)  
 
 
 ## Categories
@@ -216,8 +217,7 @@
 | [ACE](#ACE) | Adaptive Contrast Enhancement. |
 | [ADVLC](#ADVLC) | Advanced Local Contrast (Still developing.. ). |
 | [COLORCONTRAST](#COLORCONTRAST) | Color Contrast:   Make Lighter choosen hue and darker complementary hue (inspired by Luminar). |
-| [FAKEHDR2](#FAKEHDR2) | Fake HDR: Adaptive Tone Mapping Algorithm.      
-Make a low dynamic range(LDR) image looks high dynamic range(HDR). |
+| [FAKEHDR2](#FAKEHDR2) | Fake HDR: Adaptive Tone Mapping Algorithm.      Make a low dynamic range(LDR) image looks high dynamic range(HDR). |
 | [LCN](#LCN) | (Local) Contrast Normalization  - Set Radius to 0 to do a Global Contrast Normalization. |
 | [LCONTRAST](#LCONTRAST) | Set Radius. |
 | [NEWNODETEST](#NEWNODETEST) | New Node testEPS2 test WIP. |
@@ -1197,6 +1197,7 @@ Outputs: **3**&emsp;[o1]&emsp;[o2]&emsp;[o3]
 ### ![Image096](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/096.jpg)&emsp;BILAOA
 -096-&emsp;&emsp;
 *Orientation-Aligned Bilateral Filter.*  
+This is quite slow. You can use FlowPaint instead. (A bit different but Faster).  
   
 &emsp;__Parameters (6):__
 * Radius&emsp;(Integer)&emsp;Default 4
@@ -1213,7 +1214,7 @@ Outputs: **1**&emsp;[out]
 ### ![Image253](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/253.jpg)&emsp;BILAOA3
 -253-&emsp;&emsp;
 *Orientation-Aligned Bilateral Filter  (3 channels).*  
-The same as BilaOA but on 3 Channels. The orientation is based on the computed Gray.  
+The same as BilaOA but on 3 Channels. The orientation is based on the computed Gray.     This is quite slow. You can use FlowPaint3 instead. (A bit different but Faster).  
   
 &emsp;__Parameters (6):__
 * Radius&emsp;(Integer)&emsp;Default 4
@@ -1353,7 +1354,7 @@ Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]
 ### ![Image174](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/174.jpg)&emsp;FLOWPAINT
 -174-&emsp;&emsp;
 *Compute 'Edge Tangent Flow' (ETF) and 'Paint' along direction.*  
-Similar to BilaOA (Orientation-Aligned Bilateral Filter) .  
+Similar to BilaOA (Orientation-Aligned Bilateral Filter) but Faster.  
   
 &emsp;__Parameters (6):__
 * Radius&emsp;(Integer)&emsp;Default 6
@@ -1375,7 +1376,7 @@ Outputs: **1**&emsp;[out]
 ### ![Image257](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/257.jpg)&emsp;FLOWPAINT3
 -257-&emsp;&emsp;
 *Compute 'Edge Tangent Flow' (ETF) and 'Paint' along direction.*  
-Similar to BilaOA3 (Orientation-Aligned Bilateral Filter) .  
+Similar to BilaOA3 (Orientation-Aligned Bilateral Filter) but Faster.  
   
 &emsp;__Parameters (6):__
 * Radius&emsp;(Integer)&emsp;Default 6
@@ -2597,8 +2598,7 @@ Outputs: **3**&emsp;[R ]&emsp;[G ]&emsp;[B ]
 &nbsp;
 ### ![Image098](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/098.jpg)&emsp;FAKEHDR2
 -098-&emsp;&emsp;
-*Fake HDR: Adaptive Tone Mapping Algorithm.      
-Make a low dynamic range(LDR) image looks high dynamic range(HDR).*  
+*Fake HDR: Adaptive Tone Mapping Algorithm.      Make a low dynamic range(LDR) image looks high dynamic range(HDR).*  
 Quite Fast Algorithm. Effect Similar to 'ToneMap' module.  
   
 &emsp;__Parameters (3):__
@@ -2645,8 +2645,8 @@ Outputs: **1**&emsp;[Output]
   
 
 
-Inputs: **3**&emsp;[In]&emsp;[]&emsp;[]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[Out]&emsp;[]&emsp;[]  
+Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
+Outputs: **1**&emsp;[Out]  
 &nbsp;
 ### ![Image114](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/114.jpg)&emsp;VRACE
 -114-&emsp;&emsp;
@@ -3502,6 +3502,7 @@ Outputs: **3**&emsp;[C1]&emsp;[C2]&emsp;[C3]
 ### ![Image207](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/207.jpg)&emsp;SMOOTHMM
 -207-&emsp;&emsp;
 *Smooth Min/Max.*  
+Cubic polynomial Smooth Min(Max) function.  
   
 &emsp;__Parameters (1):__
 * min <-> max &emsp;(From -200 to 200)&emsp;Default -10
