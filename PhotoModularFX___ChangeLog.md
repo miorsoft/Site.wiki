@@ -1,4 +1,26 @@
 <details>
+<summary> Update 0.3.3265 (09-feb-2021)</summary>
+  
+
+[Modules]
+  - FlowPaint; FlowPaint3: Default and 'Spiky' Algorithms performance improvement.
+  - HUE-Harm: Minimal Revision.
+  - SmoothMM: From Quadratic to Cubic polynomial Smooth.
+  - NOISE; NOISER: High performance improvements.
+  - DCT; IDCT: Some performance improvements.
+  - MIX4: Bug fix on SUM.
+  - Yxy2RGB: Bug Fix.
+
+[Other]
+  - Select and Move a Group of Modules at once. (by holding shift)
+  - Basis for Managing Modules-Groups.
+  - Bugs Fix.
+  
+</details>
+  
+
+
+<details>
 <summary> Update 0.3.3180 (11-Nov-2020)</summary>
   
 
@@ -11,7 +33,7 @@
   - xBiro: Completely New algorithm.
 
 [Other]
-  - Small Fix: Correctrly show Show App Path on Update messages.
+  - Small Fix: Correctly show Show App Path on Update messages.
   - Small Fix: Custom MsgBox Height.
   - Nicer Modules tooltip.
   - Small graphic embellishment of the module currently being processed.
