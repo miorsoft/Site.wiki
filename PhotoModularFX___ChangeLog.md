@@ -1,3 +1,23 @@
+<details open>
+<summary> Update 0.3.3403 (11-apr-2021)</summary>
+  
+
+[Modules]
+  - NEW: Dices: Fill with dices according to grayscale.
+  - NEW: SandArt: Experimental SandArt effect. Very Slow! (WIP).
+  - CannyEdge: New 'Thinning' option.
+  - Quantize: Bugs fixes.
+  - OTSU: added 6 levels option.
+  - MAP3: added 'Global MinMax' option.
+
+[Other]
+  - Basis for the effects implementation via DX-Shader.
+  - vbRichClient: Newest Version 6.0.0.7 (RC6)
+  
+</details>
+  
+
+
 <details>
 <summary> Update 0.3.3265 (09-feb-2021)</summary>
   
