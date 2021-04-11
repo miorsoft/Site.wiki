@@ -1,5 +1,5 @@
-# List of Modules&emsp;v 0.3.3265  
-09/02/2021 10:36:00  
+# List of Modules&emsp;v 0.3.3404  
+11/04/2021 18:27:57  
 ### For any kind of question feel free to write in the [FORUM](https://github.com/miorsoft/Site/discussions)  
 
 
@@ -164,6 +164,7 @@
 | Module | Description |
 | --- | --- |
 | [CARTOONIZE](#CARTOONIZE) | Miorsoft CartoonizeMe V2 Effect. |
+| [DICES](#DICES) | Dices effect. |
 | [FRACTALIZE](#FRACTALIZE) | Experimental picture to fractal. |
 | [MOSAIC](#MOSAIC) | WIP. |
 | [NNART](#NNART) | Experimental Neural network reconstruction  (SLOW!). |
@@ -174,6 +175,7 @@
 | [PIXELATE](#PIXELATE) | Pixelate. |
 | [PUZZLE](#PUZZLE) | Jigsaw Puzzle. |
 | [Q-BERTIFY](#Q-BERTIFY) | Q-Bert effect. |
+| [SANDART](#SANDART) | Experimental SandArt. Find Edges and fill. VERY VERY SLOW! (WIP). |
 | [STIPPLE2](#STIPPLE2) | Stipple effect. WIP. To use only with video frames. |
 | [STIPPLING](#STIPPLING) | Stippling (static) based on Poisson disc distribution. |
 | [STIPPLING2](#STIPPLING2) | Stippling (voronoi based). Very good !. |
@@ -329,6 +331,7 @@
 | [DOG](#DOG) | Difference of Gaussians  (R2=R*2). |
 | [DOGBYF](#DOGBYF) | Flow based DoG (Difference of Gaussians). |
 | [DROSTE](#DROSTE) | WIP! Effect of a picture recursively appearing within itself, in a place where a similar picture would realistically be expected to appear. |
+| [DXTESTNODE](#DXTESTNODE) | Test of effect performed via DX HLSL Shader. (GPU). |
 | [EDGES](#EDGES) | Edges detector (Sobel Magnitude). |
 | [EXPER1](#EXPER1) | DO NOT USE!!! WIP. |
 | [FAKEHDR](#FAKEHDR) | HDR tone Mapping. VERY SLOW!!! Deprecated!. Instead use 'tonemap' or 'FakeHDR2' modules. |
@@ -1129,6 +1132,7 @@ Outputs: **1**&emsp;[Out]
   * 3 Levels
   * 4 Levels
   * 5 Levels (Slow)
+  * 6 Levels (Slow)
 
 
 Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
@@ -1997,6 +2001,25 @@ Effect like Miorsoft CartoonizeMe V2 ( https://miorsoft.github.io/Site/Cartooniz
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
 Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
 &nbsp;
+### ![Image272](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/272.jpg)&emsp;DICES
+-272-&emsp;&emsp;
+*Dices effect.*  
+Convert image to grayscale and quantize it to 6 levels. Each one is drawn as a Dice.
+In 'OUT' folder an info file named Dices.txt is created.  
+  
+&emsp;__Parameters (3):__
+* Dice Size&emsp;(Integer)&emsp;Default 24
+* B or W:&emsp;Default [Black]
+  * White
+  * Black
+* Quantizer     :&emsp;Default [OTSU]
+  * Histogram Based
+  * OTSU
+
+
+Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
+Outputs: **1**&emsp;[Out]  
+&nbsp;
 ### ![Image211](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/211.jpg)&emsp;FRACTALIZE
 -211-&emsp;&emsp;
 *Experimental picture to fractal.*  
@@ -2121,6 +2144,30 @@ Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]
 
 Inputs: **3**&emsp;[R ]&emsp;[G ]&emsp;[B ]&emsp;&emsp;&emsp;
 Outputs: **3**&emsp;[red ]&emsp;[green ]&emsp;[blue ]  
+&nbsp;
+### ![Image271](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/271.jpg)&emsp;SANDART
+-271-&emsp;&emsp;
+*Experimental SandArt. Find Edges and fill. VERY VERY SLOW! (WIP).*  
+To test the first time select as output 'SIMPLIFIED'.
+So you can see the edges.
+Then set ouput as 'FULL' and run. 
+It will take very long. Number of iteration affects quality and speed.
+.  
+  
+&emsp;__Parameters (6):__
+* Output :&emsp;Default [SIMPLIFIED]
+  * FULL
+  * SIMPLIFIED
+  * JUST CANNY
+* Blur &emsp;(From 0 to 1000)&emsp;Default 450
+* LOW Threshold&emsp;(From 0 to 1000)&emsp;Default 50
+* high Threshold&emsp;(From 0 to 1000)&emsp;Default 100
+* Polygon Simplify&emsp;(From 5 to 100)&emsp;Default 20
+* Iterations&emsp;(Integer)&emsp;Default 10
+
+
+Inputs: **3**&emsp;[In]&emsp;[]&emsp;[]&emsp;&emsp;&emsp;
+Outputs: **3**&emsp;[Out]&emsp;[]&emsp;[]  
 &nbsp;
 ### ![Image213](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/213.jpg)&emsp;STIPPLE2
 -213-&emsp;&emsp;
@@ -2867,9 +2914,10 @@ Outputs: **1**&emsp;[Out]
 *Map range using Input Min and Max range values mapped to New Min and New Max Values.    [0 - 100] = NORMALIZE    (Output not Clamped).*  
 Useful to 'Stretch': NewMin=0 NewMax=100, to raw Contrast: NewMin=-20 NewMax=120, to Invert: NewMin=100 NewMax=0  or other things... .  
   
-&emsp;__Parameters (2):__
+&emsp;__Parameters (3):__
 * New MIN&emsp;(From -100 to 200)&emsp;Default 0
 * New MAX&emsp;(From -100 to 200)&emsp;Default 100
+* Global MinMax &emsp;(ON/OFF)&emsp;Default ON
 
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
@@ -3826,11 +3874,12 @@ Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]
 *Canny Edge Detector (WIP).*  
 Standard Canny Edge Detector .  
   
-&emsp;__Parameters (4):__
+&emsp;__Parameters (5):__
 * Blur &emsp;(From 0 to 1000)&emsp;Default 0
 * LOW Threshold&emsp;(From 0 to 1000)&emsp;Default 0
 * high Threshold&emsp;(From 0 to 1000)&emsp;Default 0
 * Invert&emsp;(ON/OFF)&emsp;Default OFF
+* Thinning&emsp;(ON/OFF)&emsp;Default OFF
 
 
 Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
@@ -4036,6 +4085,18 @@ Outputs: **1**&emsp;[Out]
 &emsp;__Parameters (2):__
 * Ratio %&emsp;(From 110 to 1000)&emsp;Default 200
 * Zero Angle&emsp;(ON/OFF)&emsp;Default OFF
+
+
+Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
+Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
+&nbsp;
+### ![Image273](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/273.jpg)&emsp;DXTESTNODE
+-273-&emsp;&emsp;
+*Test of effect performed via DX HLSL Shader. (GPU).*  
+  
+&emsp;__Parameters (2):__
+* Smooth&emsp;(From 0 to 175)&emsp;Default 25
+* Extra Iterations&emsp;(Integer)&emsp;Default 0
 
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
