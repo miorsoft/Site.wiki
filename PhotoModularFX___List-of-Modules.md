@@ -1,5 +1,5 @@
-# List of Modules&emsp;v 0.3.3404  
-11/04/2021 18:27:57  
+# List of Modules&emsp;v 0.3.3420  
+13/07/2021 11:10:03  
 ### For any kind of question feel free to write in the [FORUM](https://github.com/miorsoft/Site/discussions)  
 
 
@@ -385,7 +385,8 @@
 | [TRACE](#TRACE) | Trace WIP - Still developing!. |
 | [USM](#USM) | Unsharp Mask. |
 | [VIBRANCE](#VIBRANCE) | Vibrance. |
-| [VIGNETTE](#VIGNETTE) | Darker Borders /  Vignetting. |
+| [VIGNETTE](#VIGNETTE) | Darker Borders /  Vignetting (1 Channel). |
+| [VIGNETTE3](#VIGNETTE3) | Darker Borders /  Vignetting (3 Channels). |
 | [VOPTICALFLOW](#VOPTICALFLOW) | Experimental Video frames optical flow (WIP). |
 | [WATERMAP](#WATERMAP) | Water Height Map , to use as input for HMD (HeightMap Deformer). |
 
@@ -4879,7 +4880,7 @@ Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]
 &nbsp;
 ### ![Image034](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/034.jpg)&emsp;VIGNETTE
 -034-&emsp;&emsp;
-*Darker Borders /  Vignetting.*  
+*Darker Borders /  Vignetting (1 Channel).*  
 A nice kind of Borders/Vignetting. It can be smoothed and Black/White.  
   
 &emsp;__Parameters (3):__
@@ -4892,6 +4893,22 @@ A nice kind of Borders/Vignetting. It can be smoothed and Black/White.
 
 Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
 Outputs: **1**&emsp;[Out]  
+&nbsp;
+### ![Image274](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/274.jpg)&emsp;VIGNETTE3
+-274-&emsp;&emsp;
+*Darker Borders /  Vignetting (3 Channels).*  
+A nice kind of Borders/Vignetting. It can be smoothed and Black/White.  
+  
+&emsp;__Parameters (3):__
+* Inner&emsp;(From 1 to 100)&emsp;Default 60
+* Outer&emsp;(From 1 to 200)&emsp;Default 80
+* Choose type  :&emsp;Default [White]
+  * Black
+  * White
+
+
+Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
+Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
 &nbsp;
 ### ![Image247](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/247.jpg)&emsp;VOPTICALFLOW
 -247-&emsp;&emsp;
