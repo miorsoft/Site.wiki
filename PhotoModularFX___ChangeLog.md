@@ -1,4 +1,20 @@
-<details open>
+<details>
+<summary> Update 0.3.3420 (14-jul-2021)</summary>
+  
+
+[Modules]
+  - MAP3: Bug fix on 'Global MinMax' option.
+  - Dices: Save Text file with the name of input picture.
+
+[Other]
+  - Updater: removed vbRichClient dependency.
+  - vbRichClient: Newest Version 6.0.0.8 (RC6)
+  
+</details>
+  
+
+
+<details>
 <summary> Update 0.3.3403 (11-apr-2021)</summary>
   
 
