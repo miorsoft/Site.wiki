@@ -1,4 +1,31 @@
 <details>
+<summary> Update 0.3.3610 (10-jan-2022)</summary>
+  
+
+[Modules]
+  - NEW: FLATspace: Simplify RGB pixels cloud to a plane. (experimental)
+  - NEW: Pointillism: Simple Pointillism effect.
+  - NEW: DXtestNode: Perform effect via DX-Shader.
+  - Mosaic: Added New Algorithm.
+  - QuantGNG: Rewritten Algorithm.
+  - QUANTIZE: Added New mode: GNG (Growing neural Gas)
+  - Dices: Added GNG mode.
+  - Canny;Edges;HmapD;PlasticWrap;Mosaic;SandArt: minor changes.
+  - ShapeBlur;ShapeBlur3: Re-center Shapes (E.G.:Moon)
+  - ThrBlur;ThrBlur3: New Poisson-Disk Algorithm.
+
+[Other]
+  - Settings-Menu Basis.
+  - New theme: Neumorphism.
+  - New Option: Enable/Disable Node AutoConnect.
+  - Main Panel: Now moveable with click and drag.
+  - Manage missing d3dx9_43.dll error.
+  - vbRichClient: Newest Version 6.0.0.9 (RC6)
+  
+</details>
+  
+
+<details>
 <summary> Update 0.3.3420 (14-jul-2021)</summary>
   
 
