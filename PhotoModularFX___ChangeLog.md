@@ -1,4 +1,24 @@
 <details>
+<summary> Update 0.3.3844 (22-Jun-2022)</summary>
+  
+
+[Modules]
+  - NEW: ShiftMean; ShiftMean3: Edge preserve smothing. Similar to ThrBlur but a lot faster.
+  - FlowPaint; FlowPaint3: Better quality and algorithm performance.
+  - SoftThr;SoftThr3: Added 'Integral SmoothStep' Algo.
+  - RGB>HSL; HSL>RGB: Added HSI colorspace.
+  - MUL; MUL3: Added 'mean base'.
+  - NEW: Mean-Var: Compute mean and Variance using Disk kernel.
+
+[Other]
+  - Added Projects toggle sort mode: By Creation Time.
+  - Bug Fix: Create link click & Drag.
+  
+</details>
+  
+
+
+<details>
 <summary> Update 0.3.3610 (10-jan-2022)</summary>
   
 
@@ -15,7 +35,7 @@
   - ThrBlur;ThrBlur3: New Poisson-Disk Algorithm.
 
 [Other]
-  - Settings-Menu Basis.
+  - Settings Menu Basis.
   - New theme: Neumorphism.
   - New Option: Enable/Disable Node AutoConnect.
   - Main Panel: Now moveable with click and drag.
