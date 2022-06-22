@@ -1,5 +1,5 @@
-# List of Modules&emsp;v 0.3.3610  
-10/01/2022 18:35:09  
+# List of Modules&emsp;v 0.3.3844 
+22/06/2022 19:52:53  
 ### For any kind of question feel free to write in the [FORUM](https://github.com/miorsoft/Site/discussions)  
 
 
@@ -39,13 +39,13 @@
 | [CHROMA](#CHROMA) | Chromaticity Space, No Intensity information. (Also called Normalized RGBs). |
 | [CMYK2RGB](#CMYK2RGB) | Convert CMYK (Cyan, Magenta, Yellow, Black) colorspace to RGB. |
 | [HCY2RGB](#HCY2RGB) | Convert HCY (hue-chroma-Luma) colorspace to RGB Color space. |
-| [HSL2RGB](#HSL2RGB) | Convert HSL (Hue, Saturation, Luminance) to RGB colorspace with Standard HSL, quasimondo.com ,  'Darel Rex Finley HSP' algorithm HSV or HCL. |
+| [HSL2RGB](#HSL2RGB) | Convert HSL (Hue, Saturation, Luminance) to RGB colorspace with Standard HSL, quasimondo.com ,  'Darel Rex Finley HSP' algorithm HSV, HCL or HSI. |
 | [HSLUV2RGB](#HSLUV2RGB) | WIP Do not Use! Convert HSLuv colorspace to RGBv. |
 | [LAB2RGB](#LAB2RGB) | Convert Lab colorspace to RGB Color space. |
 | [LCH2RGB](#LCH2RGB) | Convert Cie Lch colorspace to RGB Color space. |
 | [RGB2CMYK](#RGB2CMYK) | Convert RGB colorspace to CMYK (Cyan, Magenta, Yellow, Black). |
 | [RGB2HCY](#RGB2HCY) | Convert RGB colorspace to HCY (hue-Chroma-Luma) Color space - For simplicity consider it as  HSL. |
-| [RGB2HSL](#RGB2HSL) | Convert RGB colorspace to HSL (Hue, Saturation, Luminance) with Standard HSL, quasimondo.com , 'Darel Rex Finley HSP' algorithm HSV, or HCL. |
+| [RGB2HSL](#RGB2HSL) | Convert RGB colorspace to HSL (Hue, Saturation, Luminance) with Standard HSL, quasimondo.com , 'Darel Rex Finley HSP' algorithm HSV, HCL or HSI. |
 | [RGB2HSLUV](#RGB2HSLUV) | WIP Do not Use!  Convert RGB colorspace to HSLuv. |
 | [RGB2LAB](#RGB2LAB) | Convert RGB colorspace to Lab Color space. |
 | [RGB2LCH](#RGB2LCH) | Convert RGB colorspace to Cie Lch Color space. |
@@ -121,6 +121,9 @@
 | [KUWAHARA3](#KUWAHARA3) | Non-linear smoothing filter that preserves edges (3 channels). |
 | [KUWANISO](#KUWANISO) | Anisotropic Kuwahara (WIP). |
 | [MARCHINGS](#MARCHINGS) | Experimental Marching Squares. |
+| [MEAN-VAR](#MEAN-VAR) | Compute mean and variance using Disk kernel. |
+| [MEANSHIFT](#MEANSHIFT) | MeanShift. Edge Preserve Smoothing. Use this instead of ThrBlur. |
+| [MEANSHIFT3](#MEANSHIFT3) | MeanShift. Edge Preserve Smoothing. Use this instead of ThrBlur3. |
 | [MEDIAN](#MEDIAN) | Median Filter. |
 | [MEDIAN3](#MEDIAN3) | Median Filter on 3 channels. |
 | [MTBLUR](#MTBLUR) | Motion BLUR (1 channel). |
@@ -226,6 +229,7 @@
 | [LCN](#LCN) | (Local) Contrast Normalization  - Set Radius to 0 to do a Global Contrast Normalization. |
 | [LCONTRAST](#LCONTRAST) | Set Radius. |
 | [NEWNODETEST](#NEWNODETEST) | New Node testEPS2 test WIP. |
+| [NEWNODETEST2](#NEWNODETEST2) | Testing... Do no use  WIP. |
 | [VRACE](#VRACE) | Variable Radius Adaptive Contrast Enhancement. |
 | [VRCLAHE](#VRCLAHE) | Variable Radius CLAHE (a sort of Fake HDR) - Very slow, since for each pixel is done a Contrast Limited Histogram Equalization using its pixel neighbour window. |
 | [VRLC](#VRLC) | Variable Radius Local Contrast. |
@@ -288,8 +292,8 @@
 | [LOCALGAIN3](#LOCALGAIN3) | Local (Inigo Quilez) Gain   (3 Channels). |
 | [MEAN](#MEAN) | Arithmetic Harmonic Contraharmonic and Geometric mean. |
 | [MEAN3](#MEAN3) | Arithmetic Harmonic Contraharmonic and Geometric mean. |
-| [MUL](#MUL) | multiply by a Value (base 0.5 means an X shift by -0.5). |
-| [MUL3](#MUL3) | multiply 3 channels by a Value (base 0.5 means an X shift by -0.5). |
+| [MUL](#MUL) | multiply by a Value. |
+| [MUL3](#MUL3) | multiply 3 channels by a Value. |
 | [POW](#POW) | Standard Power. |
 | [POW3](#POW3) | Standard Power on 3 Channels. |
 | [POWEX](#POWEX) | high values decrease contrast, Low Values Increase Contrast - Special Kind of Power function (see PDF). |
@@ -510,7 +514,7 @@ Outputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]
 &nbsp;
 ### ![Image066](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/066.jpg)&emsp;HSL2RGB
 -066-&emsp;&emsp;
-*Convert HSL (Hue, Saturation, Luminance) to RGB colorspace with Standard HSL, quasimondo.com ,  'Darel Rex Finley HSP' algorithm HSV or HCL.*  
+*Convert HSL (Hue, Saturation, Luminance) to RGB colorspace with Standard HSL, quasimondo.com ,  'Darel Rex Finley HSP' algorithm HSV, HCL or HSI.*  
   
 &emsp;__Parameters (1):__
 * Algorithm    :&emsp;Default [Standard(HSL)]
@@ -519,6 +523,7 @@ Outputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]
   * HSP
   * HSV
   * HCL
+  * HSI
 
 
 Inputs: **3**&emsp;[Hue]&emsp;[Saturation]&emsp;[Luma]&emsp;&emsp;&emsp;
@@ -573,7 +578,7 @@ Outputs: **3**&emsp;[Hue]&emsp;[Chroma/Saturation]&emsp;[Y Luma]
 &nbsp;
 ### ![Image065](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/065.jpg)&emsp;RGB2HSL
 -065-&emsp;&emsp;
-*Convert RGB colorspace to HSL (Hue, Saturation, Luminance) with Standard HSL, quasimondo.com , 'Darel Rex Finley HSP' algorithm HSV, or HCL.*  
+*Convert RGB colorspace to HSL (Hue, Saturation, Luminance) with Standard HSL, quasimondo.com , 'Darel Rex Finley HSP' algorithm HSV, HCL or HSI.*  
   
 &emsp;__Parameters (1):__
 * Algorithm    :&emsp;Default [Standard(HSL)]
@@ -582,6 +587,7 @@ Outputs: **3**&emsp;[Hue]&emsp;[Chroma/Saturation]&emsp;[Y Luma]
   * HSP
   * HSV
   * HCL
+  * HSI
 
 
 Inputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]&emsp;&emsp;&emsp;
@@ -904,6 +910,7 @@ Mix 3 Channels by Weighted sum and several different ways.
   * Gray PS like
   * Global Mean
   * Glb Gary BT601
+  * SmoothAbsGreater
 * A&emsp;(From 0 to 100)&emsp;Default 50
 * B&emsp;(From 0 to 100)&emsp;Default 50
 * C&emsp;(From 0 to 100)&emsp;Default 50
@@ -1043,10 +1050,10 @@ Doubles width and height.
   * deprecated(3)
   * deprecated(4)
   * 1331 OK
-* Repeat (Works only with 1331):&emsp;Default [1 time]
-  * 1 time
-  * 2 times
-  * 3 Times
+* Repeat (Works only with 1331):&emsp;Default [Repeat 1 time]
+  * Repeat 1 time
+  * Repeat 2 times
+  * Repeat 3 Times
 
 
 Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
@@ -1064,10 +1071,10 @@ Doubles width and height.
   * deprecated(3)
   * deprecated(4)
   * 1331 OK
-* Repeat (Works only with 1331):&emsp;Default [1 time]
-  * 1 time
-  * 2 times
-  * 3 Times
+* Repeat (Works only with 1331):&emsp;Default [Repeat 1 time]
+  * Repeat 1 time
+  * Repeat 2 times
+  * Repeat 3 Times
 
 
 Inputs: **3**&emsp;[In]&emsp;[]&emsp;[]&emsp;&emsp;&emsp;
@@ -1085,10 +1092,10 @@ Halfs width and height.
   * deprecated(3)
   * deprecated(4)
   * 1331 OK
-* Repeat (Works only with 1331):&emsp;Default [1 time]
-  * 1 time
-  * 2 times
-  * 3 Times
+* Repeat (Works only with 1331):&emsp;Default [Repeat 1 time]
+  * Repeat 1 time
+  * Repeat 2 times
+  * Repeat 3 Times
 
 
 Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
@@ -1106,10 +1113,10 @@ Halfs width and height.
   * deprecated(3)
   * deprecated(4)
   * 1331 OK
-* Repeat (Works only with 1331):&emsp;Default [1 time]
-  * 1 time
-  * 2 times
-  * 3 Times
+* Repeat (Works only with 1331):&emsp;Default [Repeat 1 time]
+  * Repeat 1 time
+  * Repeat 2 times
+  * Repeat 3 Times
 
 
 Inputs: **3**&emsp;[In]&emsp;[]&emsp;[]&emsp;&emsp;&emsp;
@@ -1170,9 +1177,10 @@ Advanced Soft-Thresholding.
 &emsp;__Parameters (4):__
 * Width Trsh.(lambda)&emsp;(From 1 to 1000)&emsp;Default 100
 * (X)Center &emsp;(From 0 to 1000)&emsp;Default 500
-* Cut    :&emsp;Default [Inside Thr.(def.)]
+* Cut / algo    :&emsp;Default [Inside Thr.(def.)]
   * Inside Thr.(def.)
   * Outside Thr.
+  * IntegralSmoothStep
 * Smooth &emsp;(From 0 to 100)&emsp;Default 0
 
 
@@ -1194,9 +1202,10 @@ Advanced Soft-Thresholding (3 Channels).
 &emsp;__Parameters (4):__
 * Width Trsh.(lambda)&emsp;(From 1 to 1000)&emsp;Default 100
 * (X)Center &emsp;(From 0 to 1000)&emsp;Default 500
-* Cut    :&emsp;Default [Inside Thr.(def.)]
+* Cut / algo    :&emsp;Default [Inside Thr.(def.)]
   * Inside Thr.(def.)
   * Outside Thr.
+  * IntegralSmoothStep
 * Smooth &emsp;(From 0 to 100)&emsp;Default 0
 
 
@@ -1478,6 +1487,47 @@ However, at the moment this algorithm is not working properly.
 Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
 Outputs: **1**&emsp;[Out]  
 &nbsp;
+### ![Image279](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/279.jpg)&emsp;MEAN-VAR
+-279-&emsp;&emsp;
+*Compute mean and variance using Disk kernel.*  
+  
+&emsp;__Parameters (3):__
+* Radius Mean&emsp;(Integer)&emsp;Default 5
+* Radius Variance&emsp;(Integer)&emsp;Default 5
+* Var. Map to 0-1&emsp;(ON/OFF)&emsp;Default ON
+
+
+Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
+Outputs: **2**&emsp;[mean]&emsp;[Variance]  
+&nbsp;
+### ![Image282](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/282.jpg)&emsp;MEANSHIFT
+-282-&emsp;&emsp;
+*MeanShift. Edge Preserve Smoothing. Use this instead of ThrBlur.*  
+Since 3/2022 is better to use this instead of ThrBlur. Very much faster.  
+  
+&emsp;__Parameters (3):__
+* Radius&emsp;(Integer)&emsp;Default 12
+* Threshold&emsp;(From 1 to 500)&emsp;Default 100
+* Extra Iterations&emsp;(Integer)&emsp;Default 0
+
+
+Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
+Outputs: **1**&emsp;[Out]  
+&nbsp;
+### ![Image281](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/281.jpg)&emsp;MEANSHIFT3
+-281-&emsp;&emsp;
+*MeanShift. Edge Preserve Smoothing. Use this instead of ThrBlur3.*  
+Since 3/2022 is better to use this instead of ThrBlur3. Very much faster.  
+  
+&emsp;__Parameters (3):__
+* Radius&emsp;(Integer)&emsp;Default 12
+* Threshold&emsp;(From 1 to 500)&emsp;Default 100
+* Extra Iterations&emsp;(Integer)&emsp;Default 0
+
+
+Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
+Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
+&nbsp;
 ### ![Image047](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/047.jpg)&emsp;MEDIAN
 -047-&emsp;&emsp;
 *Median Filter.*  
@@ -1491,7 +1541,7 @@ Outputs: **1**&emsp;[Out]
 * Precision:&emsp;Default [Standard (255)]
   * Fast (128)
   * Standard (255)
-  * Slow (320)
+  * Slow (512)
 
 
 Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
@@ -1510,7 +1560,7 @@ Outputs: **1**&emsp;[Out]
 * Precision:&emsp;Default [Standard (255)]
   * Fast (128)
   * Standard (255)
-  * Slow (320)
+  * Slow (512)
 
 
 Inputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]&emsp;&emsp;&emsp;
@@ -1661,6 +1711,7 @@ Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]
 ### ![Image107](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/107.jpg)&emsp;THRBLUR
 -107-&emsp;&emsp;
 *Threshold Gaussian Blur.*  
+* Since 3/2022 is better to use MeanShift module. It's very much faster.  
   
 &emsp;__Parameters (5):__
 * Radius&emsp;(Integer)&emsp;Default 2
@@ -1683,6 +1734,7 @@ Outputs: **1**&emsp;[Output]
 ### ![Image108](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/108.jpg)&emsp;THRBLUR3
 -108-&emsp;&emsp;
 *Threshold Gaussian Blur, 3 channels.*  
+* Since 3/2022 is better to use MeanShift3 module. It's very much faster.  
   
 &emsp;__Parameters (5):__
 * Radius&emsp;(Integer)&emsp;Default 2
@@ -1713,8 +1765,9 @@ Classic Fake Miniature - ToyEffect .
 * Saturation&emsp;(From 0 to 100)&emsp;Default 25
 * Shape    :&emsp;Default [Horizontal]
   * Horizontal
-  * Circle
+  * Circle (Gaussian)
   * Ellipse
+  * Circle (Flat)
 
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
@@ -2060,6 +2113,8 @@ Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]
 -202-&emsp;&emsp;
 *Experimental Neural network reconstruction  (SLOW!).*  
   
+&emsp;__Parameters (1):__
+* View Progress&emsp;(ON/OFF)&emsp;Default OFF
 
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
@@ -2740,6 +2795,17 @@ Outputs: **1**&emsp;[Output]
 &emsp;__Parameters (2):__
 * Radius&emsp;(Integer)&emsp;Default 5
 * Preserve Edges&emsp;(From 1 to 100)&emsp;Default 50
+
+
+Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
+Outputs: **1**&emsp;[Out]  
+&nbsp;
+### ![Image280](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/280.jpg)&emsp;NEWNODETEST2
+-280-&emsp;&emsp;
+*Testing... Do no use  WIP.*  
+  
+&emsp;__Parameters (1):__
+* Radius&emsp;(Integer)&emsp;Default 5
 
 
 Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
@@ -3478,12 +3544,15 @@ Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]
 &nbsp;
 ### ![Image005](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/005.jpg)&emsp;MUL
 -005-&emsp;&emsp;
-*multiply by a Value (base 0.5 means an X shift by -0.5).*  
+*multiply by a Value.*  
 This simply multiply the input by a given value. The Value is expressed in % , so 200 means multiply by 2.  
   
 &emsp;__Parameters (2):__
 * Value/100 &emsp;(Integer)&emsp;Default 100
-* Based 0.5&emsp;(ON/OFF)&emsp;Default OFF
+* Origin shift by BASE;  Y = (X-BASE) * MUL + BASE    :&emsp;Default [0 Based (default)]
+  * 0 Based (default)
+  * 0.5 Based
+  * Mean Based
 
 
 Inputs: **1**&emsp;[X]&emsp;&emsp;&emsp;
@@ -3491,14 +3560,17 @@ Outputs: **1**&emsp;[Y]
 &nbsp;
 ### ![Image145](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/145.jpg)&emsp;MUL3
 -145-&emsp;&emsp;
-*multiply 3 channels by a Value (base 0.5 means an X shift by -0.5).*  
+*multiply 3 channels by a Value.*  
 This simply multiply the 3 input by 3 given values. The Values are expressed in % , so 200 means multiply by 2.  
   
 &emsp;__Parameters (4):__
 * Ch1 Mul by XXX% &emsp;(Integer)&emsp;Default 100
 * Ch2 Mul by XXX% &emsp;(Integer)&emsp;Default 100
 * Ch3 Mul by XXX% &emsp;(Integer)&emsp;Default 100
-* Based 0.5&emsp;(ON/OFF)&emsp;Default OFF
+* Origin shift by BASE;  Y = (X-BASE) * MUL + BASE    :&emsp;Default [0 Based (default)]
+  * 0 Based (default)
+  * 0.5 Based
+  * Mean Based
 
 
 Inputs: **3**&emsp;[X1]&emsp;[X2]&emsp;[X3]&emsp;&emsp;&emsp;
