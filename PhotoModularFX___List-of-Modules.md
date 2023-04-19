@@ -1,5 +1,5 @@
-# List of Modules&emsp;v 0.3.3844 
-22/06/2022 19:52:53  
+# List of Modules&emsp;v 0.3.3961  
+19/04/2023 21:32:16  
 ### For any kind of question feel free to write in the [FORUM](https://github.com/miorsoft/Site/discussions)  
 
 
@@ -198,6 +198,7 @@
 | [XSCRIBBLE](#XSCRIBBLE) | 'Messy curves draw effect'. |
 | [XSKETCH](#XSKETCH) | Sketch style Abstraction on RGB channels. |
 | [XSTROKES](#XSTROKES) | Experimental Art-Draw Strokes. |
+| [XTRIANG](#XTRIANG) | TESTING. |
 | [ZDEFORM](#ZDEFORM) | Experimental deformation. |
 | [ZMOTION](#ZMOTION) | Experimental Motion. |
 
@@ -317,8 +318,9 @@
 | [K-MEAN2D](#K-MEAN2D) | Set N of Clusters. |
 | [K-MEAN3D](#K-MEAN3D) | Set N of Clusters. |
 | [OTSU](#OTSU) | Nobuyuki Otsu Multi-level Thresholding. |
-| [QUANTGNG3](#QUANTGNG3) | Growning Neural Gas Quantization. |
+| [QUANTGNG3](#QUANTGNG3) | Growning Neural Gas Quantization (Also available in Quantize3 Module). |
 | [QUANTIZE](#QUANTIZE) | Simple quantization. |
+| [QUANTIZE3](#QUANTIZE3) | Quantization of 3 channels. |
 
 
 
@@ -1298,7 +1300,7 @@ Outputs: **1**&emsp;[Output]
 *Gaussian/Box Blur.*  
 Gaussian Blur. The Main parameter is the Radius. The gaussian shape is choosen in a manner so that pixels that have a distance of half radius from center will have half weight.  
   
-&emsp;__Parameters (4):__
+&emsp;__Parameters (5):__
 * Radius&emsp;(Integer)&emsp;Default 3
 * R Cents&emsp;(From 0 to 99)&emsp;Default 0
 * Algorithm:&emsp;Default [Fast (IIR)]
@@ -1307,6 +1309,7 @@ Gaussian Blur. The Main parameter is the Radius. The gaussian shape is choosen i
   * Fast (IIR)
   * moving-average
 * Scaled Radius &emsp;(ON/OFF)&emsp;Default OFF
+* Gamma correction &emsp;(ON/OFF)&emsp;Default OFF
 
 
 Inputs: **1**&emsp;[Input]&emsp;&emsp;&emsp;
@@ -1317,7 +1320,7 @@ Outputs: **1**&emsp;[Output]
 *3 Channels Gaussian/Box Blur.*  
 Gaussian Blur. The Main parameter is the Radius. The gaussian shape is choosen in a manner so that pixels that have a distance of half radius from center will have half weight.  
   
-&emsp;__Parameters (4):__
+&emsp;__Parameters (5):__
 * Radius&emsp;(Integer)&emsp;Default 4
 * R Cents&emsp;(From 0 to 99)&emsp;Default 0
 * Algorithm:&emsp;Default [Fast (IIR)]
@@ -1326,6 +1329,7 @@ Gaussian Blur. The Main parameter is the Radius. The gaussian shape is choosen i
   * Fast (IIR)
   * moving-average
 * Scaled Radius &emsp;(ON/OFF)&emsp;Default OFF
+* Gamma correction &emsp;(ON/OFF)&emsp;Default OFF
 
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
@@ -1346,6 +1350,7 @@ Works better with some 'Extra iterations'.  Available on (standard) 'Bilateral' 
   * Linear
   * Squared
   * Gaussian(24)
+  * SmoothStep
 
 
 Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
@@ -1366,6 +1371,7 @@ Works better with some 'Extra iterations'. .
   * Linear
   * Squared
   * Gaussian(24)
+  * SmoothStep
 
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
@@ -1505,10 +1511,11 @@ Outputs: **2**&emsp;[mean]&emsp;[Variance]
 *MeanShift. Edge Preserve Smoothing. Use this instead of ThrBlur.*  
 Since 3/2022 is better to use this instead of ThrBlur. Very much faster.  
   
-&emsp;__Parameters (3):__
+&emsp;__Parameters (4):__
 * Radius&emsp;(Integer)&emsp;Default 12
 * Threshold&emsp;(From 1 to 500)&emsp;Default 100
 * Extra Iterations&emsp;(Integer)&emsp;Default 0
+* Scaled Radius &emsp;(ON/OFF)&emsp;Default OFF
 
 
 Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
@@ -1519,10 +1526,11 @@ Outputs: **1**&emsp;[Out]
 *MeanShift. Edge Preserve Smoothing. Use this instead of ThrBlur3.*  
 Since 3/2022 is better to use this instead of ThrBlur3. Very much faster.  
   
-&emsp;__Parameters (3):__
+&emsp;__Parameters (4):__
 * Radius&emsp;(Integer)&emsp;Default 12
 * Threshold&emsp;(From 1 to 500)&emsp;Default 100
 * Extra Iterations&emsp;(Integer)&emsp;Default 0
+* Scaled Radius &emsp;(ON/OFF)&emsp;Default OFF
 
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
@@ -2562,6 +2570,25 @@ Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]
 Inputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]&emsp;&emsp;&emsp;
 Outputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]  
 &nbsp;
+### ![Image284](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/284.jpg)&emsp;XTRIANG
+-284-&emsp;&emsp;
+*TESTING.*  
+TESTING.  
+  
+&emsp;__Parameters (5):__
+* Output :&emsp;Default [SIMPLIFIED]
+  * FULL
+  * SIMPLIFIED
+  * JUST CANNY
+* Blur &emsp;(From 0 to 1000)&emsp;Default 450
+* LOW Threshold&emsp;(From 0 to 1000)&emsp;Default 50
+* high Threshold&emsp;(From 0 to 1000)&emsp;Default 100
+* Polygon Simplify&emsp;(From 5 to 100)&emsp;Default 20
+
+
+Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
+Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
+&nbsp;
 ### ![Image212](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/212.jpg)&emsp;ZDEFORM
 -212-&emsp;&emsp;
 *Experimental deformation.*  
@@ -2991,11 +3018,12 @@ Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]
 *Local Map range using Input Min and Max range values mapped to New Min and New Max Values.   [0 - 100] = NORMALIZE     (Output not Clamped).*  
 Useful to 'Stretch': NewMin=0 NewMax=100, to raw Contrast: NewMin=-20 NewMax=120, to Invert: NewMin=100 NewMax=0  or other things... .  
   
-&emsp;__Parameters (4):__
+&emsp;__Parameters (5):__
 * Window Radius&emsp;(Integer)&emsp;Default 5
 * New MIN&emsp;(From -100 to 200)&emsp;Default 0
 * New MAX&emsp;(From -100 to 200)&emsp;Default 100
-* Max Contrast&emsp;(From 10 to 200)&emsp;Default 20
+* Max Contrast&emsp;(From 10 to 500)&emsp;Default 20
+* Source Presence&emsp;(From 0 to 100)&emsp;Default 0
 
 
 Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
@@ -3085,7 +3113,7 @@ Make input vector to have a length of 1 (with same direction).  .
 * Origin :&emsp;Default [Origin 0 0 0]
   * Origin 0 0 0
   * Origin 0.5 0.5 0.5
-* Low values Desatur.&emsp;(From 0 to 100)&emsp;Default 0
+* Low values Desatur.&emsp;(From 0 to 100)&emsp;Default 5
 
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
@@ -3962,10 +3990,10 @@ Outputs: **1**&emsp;[out]
 &nbsp;
 ### ![Image190](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/190.jpg)&emsp;QUANTGNG3
 -190-&emsp;&emsp;
-*Growning Neural Gas Quantization.*  
+*Growning Neural Gas Quantization (Also available in Quantize3 Module).*  
   
 &emsp;__Parameters (1):__
-* Levels&emsp;(Integer)&emsp;Default 2
+* Levels&emsp;(Integer)&emsp;Default 8
 
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
@@ -3986,10 +4014,28 @@ Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]
   * U Soft Stair 4
   * GNG
   * U GNG
+  * NeuQuant
+  * OCTREE
 
 
 Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
 Outputs: **1**&emsp;[Out]  
+&nbsp;
+### ![Image283](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/283.jpg)&emsp;QUANTIZE3
+-283-&emsp;&emsp;
+*Quantization of 3 channels.*  
+NeuQuant,GNG and KMean quantization algorithms.  
+  
+&emsp;__Parameters (2):__
+* N of segments (min=2)&emsp;(Integer)&emsp;Default 8
+* Algorithm  :&emsp;Default [NeuQuant]
+  * NeuQuant
+  * GNG
+  * KMean
+
+
+Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
+Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
 ***
 # UNCATEGORIZED
 &nbsp;
@@ -4299,11 +4345,13 @@ Outputs: **1**&emsp;[out]
 *EXPERIMENTAL fft Not Ready!.*  
   
 &emsp;__Parameters (1):__
-* Rad 2^...   &emsp;(From 1 to 8)&emsp;Default 1
+* Direction :&emsp;Default [Forward]
+  * Forward
+  * Inverse
 
 
 Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
+Outputs: **1**&emsp;[Real Out]  
 &nbsp;
 ### ![Image275](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/275.jpg)&emsp;FLATSPACE
 -275-&emsp;&emsp;
