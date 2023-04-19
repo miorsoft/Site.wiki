@@ -1,9 +1,31 @@
 <details>
+<summary> Update 0.3.3960 (19-apr-2023)</summary>
+  
+
+[Modules]
+  - NEW: QUANTIZE3: 3 Channels quantization; NeuQuant; GNG.
+  - FASTEPS; FASTEPS3: Added new Range Difference: Smoothstep.
+  - MeanShift; MeanShift3: Added new option: Scaled Radius.
+  - QUANTIZE: Added New mode: NeuQuant.
+
+[Other]
+  - Increased overall speed performance.
+  - MeanShift; MeanShift3: Types change and smaller NBins. (Fix error on large Radius. Now limited to 100 pixels)
+  - BLUR3; Bug fix on radius cents.
+  - LocalMap; Improved algorithm.
+  - ProgressBar: Avoid useless refreshes.
+  - vbRichClient: Newest Version 6.0.0.12 (RC6)
+  
+</details>
+  
+
+
+<details>
 <summary> Update 0.3.3844 (22-Jun-2022)</summary>
   
 
 [Modules]
-  - NEW: ShiftMean; ShiftMean3: Edge preserve smothing. Similar to ThrBlur but a lot faster.
+  - NEW: MeanShift; MeanShift3: Edge preserve smothing. Similar to ThrBlur but a lot faster.
   - FlowPaint; FlowPaint3: Better quality and algorithm performance.
   - SoftThr;SoftThr3: Added 'Integral SmoothStep' Algo.
   - RGB>HSL; HSL>RGB: Added HSI colorspace.
