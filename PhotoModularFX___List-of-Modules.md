@@ -1,5 +1,5 @@
-# List of Modules&emsp;v 0.3.3960 
-20/04/2023   
+# List of Modules&emsp;v 0.3.4350  
+03/07/2023 11:04:38  
 ### For any kind of question feel free to write in the [FORUM](https://github.com/miorsoft/Site/discussions)  
 
 
@@ -182,7 +182,7 @@
 | [Q-BERTIFY](#Q-BERTIFY) | Q-Bert effect. |
 | [SANDART](#SANDART) | Experimental SandArt. Find Edges and fill. VERY VERY SLOW! (WIP). |
 | [STIPPLE2](#STIPPLE2) | Stipple effect. WIP. To use only with video frames. |
-| [STIPPLING](#STIPPLING) | Stippling (static) based on Poisson disc distribution. |
+| [STIPPLING](#STIPPLING) | Stippling (static) based on Poisson disc distribution. Module 'Stipple2' gives better output. |
 | [STIPPLING2](#STIPPLING2) | Stippling (voronoi based). Very good !. |
 | [VORONOI](#VORONOI) | Experimental Voronoi Tassellation. |
 | [XBIRO](#XBIRO) | Aristic Biro. |
@@ -388,7 +388,7 @@
 | [SPLIT](#SPLIT) | Vertical/Horizontal Half Split (Useful for Stereo Images). |
 | [SPLIT3](#SPLIT3) | Vertical/Horizontal Half Split (Useful for Stereo Images). |
 | [STEREO](#STEREO) | Stereo Anaglyph. |
-| [STIPPLE](#STIPPLE) | Stipple effect. Most for Videos. For static Stippling use 'Stippling' module. |
+| [STIPPLE](#STIPPLE) | Stipple effect. Most for Videos. For static Stippling use 'STIPPLE2' module. |
 | [TEMPER](#TEMPER) | Temperature and tint. |
 | [THINNING](#THINNING) | Zhang Suen Thinning (Usually it't better to apply Otsu thresholding before) [Similar to Skeleton-Module]. |
 | [TILEFY](#TILEFY) | Create a texture repetition  DO NOT USE !!! (WRONG). |
@@ -2277,7 +2277,7 @@ Outputs: **1**&emsp;[Out ]
 &nbsp;
 ### ![Image210](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/210.jpg)&emsp;STIPPLING
 -210-&emsp;&emsp;
-*Stippling (static) based on Poisson disc distribution.*  
+*Stippling (static) based on Poisson disc distribution. Module 'Stipple2' gives better output.*  
   
 &emsp;__Parameters (6):__
 * Dot Size&emsp;(From 25 to 100)&emsp;Default 25
@@ -2294,11 +2294,26 @@ Outputs: **1**&emsp;[Out ]
 ### ![Image245](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/245.jpg)&emsp;STIPPLING2
 -245-&emsp;&emsp;
 *Stippling (voronoi based). Very good !.*  
-Basically this algorithm adds and removes points according to their density (Darkness) of area. Movement of the points is done by iterating the computation of the Voronoi diagram.  
+Basically this algorithm adds and removes points according to their density (Darkness) of area. Movement of the points is done by iterating the computation of the Voronoi diagram.
+ You can adjust gamma connecting module 'Gamma' 'Pow' or other mapping ones before this module.".  
   
-&emsp;__Parameters (2):__
+&emsp;__Parameters (8):__
 * Dot Size&emsp;(From 25 to 100)&emsp;Default 30
 * Previous State&emsp;(ON/OFF)&emsp;Default OFF
+* dot type :&emsp;Default [Variable Radii]
+  * Variable Radii
+  * Fixed Radii
+* Quality :&emsp;Default [Medium]
+  * Basic (Faster)
+  * Medium
+  * High
+* Density Adjust&emsp;(From 50 to 200)&emsp;Default 100
+* Gamma Correction&emsp;(From 50 to 200)&emsp;Default 100
+* Export as:&emsp;Default [No Export]
+  * No Export
+  * SVG
+  * TXT
+* Show Steps&emsp;(ON/OFF)&emsp;Default OFF
 
 
 Inputs: **1**&emsp;[In ]&emsp;&emsp;&emsp;
@@ -3172,7 +3187,7 @@ LDR Tonemapping. This reduces the global contrast and increases the local contra
   * Standard
   * Threshold(0.5)
   * NoHalo(FastEPS)
-* pre stretch&emsp;(ON/OFF)&emsp;Default ON
+* pre stretch&emsp;(ON/OFF)&emsp;Default OFF
 
 
 Inputs: **1**&emsp;[Inp]&emsp;&emsp;&emsp;
@@ -3191,7 +3206,7 @@ LDR Tonemapping. This reduces the global contrast and increases the local contra
   * Threshold(0.5)
   * NoHalo(FastEPS)
 * Desaturation&emsp;(From 0 to 100)&emsp;Default 0
-* pre stretch&emsp;(ON/OFF)&emsp;Default ON
+* pre stretch&emsp;(ON/OFF)&emsp;Default OFF
 
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
@@ -4993,7 +5008,7 @@ Outputs: **3**&emsp;[Red]&emsp;[Green]&emsp;[Blue]
 &nbsp;
 ### ![Image051](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/051.jpg)&emsp;STIPPLE
 -051-&emsp;&emsp;
-*Stipple effect. Most for Videos. For static Stippling use 'Stippling' module.*  
+*Stipple effect. Most for Videos. For static Stippling use 'STIPPLE2' module.*  
   
 &emsp;__Parameters (3):__
 * Dot Size &emsp;(From 40 to 100)&emsp;Default 60
