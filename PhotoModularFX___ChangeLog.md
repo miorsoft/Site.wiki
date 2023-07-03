@@ -1,4 +1,23 @@
 <details>
+<summary> Update 0.3.4350 (03-Jul-2023)</summary>
+  
+
+[Modules]
+  - STIPPLING2: Reviewed algorithm. + Option to use dots of fixed radii. + SVG and TXT export.
+  - Kuwahara: Minor algorithm tweak.
+  - MeanShift3: Bug fix Extra iterations.
+  - Vignette; Vignette3: Bug fix white mode.
+
+[Other]
+  - Sobel Kernels adjustment.
+  - vbRichClient: Newest Version 6.0.0.14 (RC6)
+  
+</details>
+  
+
+
+
+<details>
 <summary> Update 0.3.3960 (20-Apr-2023)</summary>
   
 
