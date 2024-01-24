@@ -1,4 +1,23 @@
 <details>
+<summary> Update 0.3.4686 (24-Jan-2024)</summary>
+  
+
+[Modules]
+  - NEW: xPainter3: 3rd version of painter effect.
+  - RGB>XYZ; XYZ>RGB: Added RyB Colorspace.
+  - RGB>YUV; YUV>RGB: Added YCoCg Colorspace.
+  - RGB>Lab; Lab>RGB: Added Bjorn Ottosson "OKLab" Colorspace.(WIP)
+
+[Other]
+  - Nodes progressbar left to right.
+  - Basis for Unicode Aware Folders/Files.
+  - Show Project File Save Date when project Loaded.
+  
+</details>
+  
+
+
+<details>
 <summary> Update 0.3.4350 (03-Jul-2023)</summary>
   
 
@@ -14,7 +33,6 @@
   
 </details>
   
-
 
 
 <details>
