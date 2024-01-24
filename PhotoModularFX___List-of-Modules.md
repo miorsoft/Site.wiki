@@ -1,6 +1,7 @@
-# List of Modules&emsp;v 0.3.4350  
-03/07/2023 11:04:38  
+# List of Modules&emsp;v 0.3.4686  
+24/01/2024 21:17:29  
 ### For any kind of question feel free to write in the [FORUM](https://github.com/miorsoft/Site/discussions)  
+
 
 ## Categories
 [IO](#io)&emsp;&emsp;&emsp;
@@ -48,12 +49,12 @@
 | [RGB2HSLUV](#rgb2hsluv) | WIP Do not Use!  Convert RGB colorspace to HSLuv. |
 | [RGB2LAB](#rgb2lab) | Convert RGB colorspace to Lab Color space. |
 | [RGB2LCH](#rgb2lch) | Convert RGB colorspace to Cie Lch Color space. |
-| [RGB2XYZ](#rgb2xyz) | Convert RGB colorspace to XYZ. |
-| [RGB2YUV](#rgb2yuv) | Convert RGB colorspace to Y'UV  Y(Luma)UV (PAL), YCbCr or YIQ (NTSC). |
+| [RGB2XYZ](#rgb2xyz) | Convert RGB colorspace to XYZ and ryb. |
+| [RGB2YUV](#rgb2yuv) | Convert RGB colorspace to Y'UV  Y(Luma)UV (PAL), YCbCr , YIQ (NTSC) or YCoCg. |
 | [RGB2YXY](#rgb2yxy) | Convert RGB colorspace to Yxy. |
 | [TECHNICOLOR](#technicolor) | Simulate old 2-strip and 3-strip technicolor films. |
-| [XYZ2RGB](#xyz2rgb) | Convert XYZ colorspace to RGB. |
-| [YUV2RGB](#yuv2rgb) | Convert Y'UV (PAL) , YCbCr or YIQ (NTSC) Colorspace to RGB. |
+| [XYZ2RGB](#xyz2rgb) | Convert XYZ and ryb colorspaces to RGB. |
+| [YUV2RGB](#yuv2rgb) | Convert Y'UV (PAL) , YCbCr , YIQ (NTSC) or YCoCg to Colorspace to RGB. |
 | [YXY2RGB](#yxy2rgb) | Convert Yxy colorspace to RGB. |
 
 
@@ -191,6 +192,7 @@
 | [XMESH](#xmesh) | Creates a Mesh by selecting the most relevant points and drawing them according to proximity. |
 | [XPAINTER](#xpainter) | Painter Effect. |
 | [XPAINTER2](#xpainter2) | Painter Effect (2nd). |
+| [XPAINTER3](#xpainter3) | Painter Effect (3rd). |
 | [XPENCIL](#xpencil) | Experimental Pencil. |
 | [XPENCIL2](#xpencil2) | Artistic Pencil effect. |
 | [XPOIS](#xpois) | Experimental Pois Art. |
@@ -542,8 +544,12 @@ Outputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]
 ### ![Image003](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/003.jpg)&emsp;LAB2RGB
 -003-&emsp;&emsp;
 *Convert Lab colorspace to RGB Color space.*  
-This apply to standard (CIE)Lab colorspace the RGB Colorspace conversion.  
+This apply to standard (CIE)Lab / OKLab colorspace the RGB Colorspace conversion.  
   
+&emsp;__Parameters (1):__
+* ColorSpace    :&emsp;Default [CIE Lab]
+  * CIE Lab
+  * OK Lab
 
 
 Inputs: **3**&emsp;[L]&emsp;[a]&emsp;[b]&emsp;&emsp;&emsp;
@@ -606,8 +612,12 @@ Outputs: **3**&emsp;[H]&emsp;[S]&emsp;[L]
 ### ![Image002](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/002.jpg)&emsp;RGB2LAB
 -002-&emsp;&emsp;
 *Convert RGB colorspace to Lab Color space.*  
-This apply to RGB colorspace the standard CieLab Colorspace conversion.  
+This apply to RGB colorspace the standard CieLab / OKLab Colorspace conversion.  
   
+&emsp;__Parameters (1):__
+* ColorSpace    :&emsp;Default [CIE Lab]
+  * CIE Lab
+  * OK Lab
 
 
 Inputs: **3**&emsp;[red ]&emsp;[green ]&emsp;[blue ]&emsp;&emsp;&emsp;
@@ -624,30 +634,36 @@ Outputs: **3**&emsp;[L ]&emsp;[c ]&emsp;[H ]
 &nbsp;
 ### ![Image090](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/090.jpg)&emsp;RGB2XYZ
 -090-&emsp;&emsp;
-*Convert RGB colorspace to XYZ.*  
+*Convert RGB colorspace to XYZ and ryb.*  
   
+&emsp;__Parameters (1):__
+* Colorspace    :&emsp;Default [RGB>XYZ]
+  * RGB>XYZ
+  * RGB>ryb
 
 
 Inputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[X]&emsp;[Y]&emsp;[Z]  
+Outputs: **3**&emsp;[X,r]&emsp;[Y,y]&emsp;[Z,b]  
 &nbsp;
 ### ![Image094](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/094.jpg)&emsp;RGB2YUV
 -094-&emsp;&emsp;
-*Convert RGB colorspace to Y'UV  Y(Luma)UV (PAL), YCbCr or YIQ (NTSC).*  
-Convert RGB to YCbCr,  YUV and YIQ colorspaces. 
+*Convert RGB colorspace to Y'UV  Y(Luma)UV (PAL), YCbCr , YIQ (NTSC) or YCoCg.*  
+Convert RGB to YCbCr,  YUV , YIQ and YCoCg colorspaces. 
 YCbCr - Very similar to YUV. See Wikipedia.
 YUV - Is the PAL/European Standard for color television broadcasting. See Wikipedia.
-YIQ - Is the NTSC Standard for color television broadcasting. I -> Blu/Red. Q -> Green/Magenta.  
+YIQ - Is the NTSC Standard for color television broadcasting. I -> Blu/Red. Q -> Green/Magenta.
+YCoCg -  Luminance , chrominance Orange and Green (normalized 0-1).  
   
 &emsp;__Parameters (1):__
 * ColorSpace     :&emsp;Default [YUV]
   * YCbCr
   * YUV
   * YIQ
+  * YCoCg
 
 
 Inputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[Y,Y,Y]&emsp;[Cb,U,I]&emsp;[Cr,V,Q]  
+Outputs: **3**&emsp;[Y,Y,Y]&emsp;[Cb,U,I,Co]&emsp;[Cr,V,Q,Cg]  
 &nbsp;
 ### ![Image152](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/152.jpg)&emsp;RGB2YXY
 -152-&emsp;&emsp;
@@ -677,29 +693,35 @@ Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]
 &nbsp;
 ### ![Image091](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/091.jpg)&emsp;XYZ2RGB
 -091-&emsp;&emsp;
-*Convert XYZ colorspace to RGB.*  
+*Convert XYZ and ryb colorspaces to RGB.*  
   
+&emsp;__Parameters (1):__
+* Colorspace    :&emsp;Default [XYZ>RGB]
+  * XYZ>RGB
+  * ryb>RGB
 
 
-Inputs: **3**&emsp;[X]&emsp;[Y]&emsp;[Z]&emsp;&emsp;&emsp;
+Inputs: **3**&emsp;[X,r]&emsp;[Y,y]&emsp;[Z,b]&emsp;&emsp;&emsp;
 Outputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]  
 &nbsp;
 ### ![Image095](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/095.jpg)&emsp;YUV2RGB
 -095-&emsp;&emsp;
-*Convert Y'UV (PAL) , YCbCr or YIQ (NTSC) Colorspace to RGB.*  
-Convert RGB to YCbCr,  YUV and YIQ colorspaces. 
+*Convert Y'UV (PAL) , YCbCr , YIQ (NTSC) or YCoCg to Colorspace to RGB.*  
+Convert from YCbCr,  YUV , YIQ  and YCoCg colorspaces to RGB. 
 YCbCr - Very similar to YUV. See Wikipedia.
 YUV - Is the PAL/European Standard for color television broadcasting. See Wikipedia.
-YIQ - Is the NTSC Standard for color television broadcasting. I -> Blu/Red. Q -> Green/Magenta.  
+YIQ - Is the NTSC Standard for color television broadcasting. I -> Blu/Red. Q -> Green/Magenta.
+YCoCg -  Luminance , chrominance Orange and Green (normalized 0-1).  
   
 &emsp;__Parameters (1):__
 * ColorSpace     :&emsp;Default [YUV]
   * YCbCr
   * YUV
   * YIQ
+  * YCoCg
 
 
-Inputs: **3**&emsp;[Y,Y,Y]&emsp;[Cb,U,I]&emsp;[Cr,V,Q]&emsp;&emsp;&emsp;
+Inputs: **3**&emsp;[Y,Y,Y]&emsp;[Cb,U,I,Co]&emsp;[Cr,V,Q,Cg]&emsp;&emsp;&emsp;
 Outputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]  
 &nbsp;
 ### ![Image153](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/153.jpg)&emsp;YXY2RGB
@@ -2484,6 +2506,60 @@ Here you can see some images created using __xPAINTER2 00__ project.
 
   
 &nbsp;
+### ![Image285](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/285.jpg)&emsp;XPAINTER3
+-285-&emsp;&emsp;
+*Painter Effect (3rd).*  
+Painter Art.  
+  
+&emsp;__Parameters (8):__
+* Brush Type & Strokes start position  :&emsp;Default [BRISTLY DoG]
+  * SOLID    variance
+  * SOLID    DoG
+  * BRISTLY variance
+  * BRISTLY DoG
+* ColorSpace  :&emsp;Default [RYB [1] (interp)]
+  * RGB
+  * CMY
+  * RYB (Equations)
+  * RYB basic (interp)
+  * RYB lighten (interp)
+  * RYB [1] (interp)
+* Strokes 'Density'&emsp;(From 50 to 200)&emsp;Default 100
+* Strokes Opacity&emsp;(From 20 to 100)&emsp;Default 70
+* Strokes Border Opacity&emsp;(From 20 to 100)&emsp;Default 50
+* Max Curvature&emsp;(From 5 to 40)&emsp;Default 15
+* Color Randomness&emsp;(From 0 to 50)&emsp;Default 10
+* Emboss&emsp;(From 0 to 200)&emsp;Default 100
+
+
+Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
+Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
+
+
+This is the third version of the painter effect.
+It is more advanced than the others and has many settings available.
+Let's take a look at them.
+The first option is to select the type of brush which can be "solid" or "bristly", in addition you can choose the technique of the starting point of the strokes which can be based on Variance or "Difference of Gaussian blur" (DoG)[Difference of Gaussian].
+
+The second option allows us to choose the color space to operate with.
+If the normal RGB color space allows us to obtain hues equal to those in the source image, the RYB (red, yellow,blue) color space gives more interesting results in the gradients between brushstrokes.
+For example, if there is a border defined by yellow and blue in the source image, using the RYB color space will cause the brushstrokes to fade and some green will be visible between these two colors.  As actually happens by blending yellow and blue.
+The RYB color space currently has no unique conversion, so various types of conversion have been implemented. Most are based on Trilinear Interpolation while one (formula) is based on some equations.
+Choose the one you like best based on your taste.
+
+Then we have Stroke Density which basically defines the number of strokes.
+Then we work in the opacity setting with Strokes Opacity and Strokes Border Opacity.
+The first option determines the opacity of the strokes whether they are SOLID or BRISTLY.
+The second works only if the brush is "SOLID" and determines the opacity of the outer part of the strokes.
+
+Succeeding in the options we have "Max curvature," which determines how much a single brushstroke can curve, and "Color Randomness," which randomly "shifts" the starting colors of the brushstrokes.
+
+Finally we have the "Emboss" option that adds an amount of relief to the final result (as if the brush strokes had a thickness highlighted by light).
+
+This effect gives very pleasing results.
+A certain (perhaps unique?) way by which to get better results would be to implement a full simulation where the color is simulated as a Fluid.
+If you have suggestions please write to: r e e x r e @ g m a i l . c o m  
+&nbsp;
 ### ![Image104](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/104.jpg)&emsp;XPENCIL
 -104-&emsp;&emsp;
 *Experimental Pencil.*  
@@ -2845,8 +2921,9 @@ Outputs: **1**&emsp;[Out]
 -280-&emsp;&emsp;
 *Testing... Do no use  WIP.*  
   
-&emsp;__Parameters (1):__
-* Radius&emsp;(Integer)&emsp;Default 5
+&emsp;__Parameters (2):__
+* Strength&emsp;(From 25 to 200)&emsp;Default 65
+* Iterations&emsp;(From 4 to 8)&emsp;Default 4
 
 
 Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
@@ -3181,7 +3258,7 @@ LDR Tonemapping. This reduces the global contrast and increases the local contra
   
 &emsp;__Parameters (4):__
 * Blur&emsp;(From 1 to 100)&emsp;Default 20
-* Power&emsp;(From 1 to 100)&emsp;Default 30
+* Weight&emsp;(From 1 to 100)&emsp;Default 30
 * Blur Mode     :&emsp;Default [NoHalo(FastEPS)]
   * Standard
   * Threshold(0.5)
@@ -3199,7 +3276,7 @@ LDR Tonemapping. This reduces the global contrast and increases the local contra
   
 &emsp;__Parameters (5):__
 * Blur&emsp;(From 1 to 100)&emsp;Default 20
-* Power&emsp;(From 1 to 100)&emsp;Default 30
+* Weight&emsp;(From 1 to 100)&emsp;Default 30
 * Blur Mode     :&emsp;Default [NoHalo(FastEPS)]
   * Standard
   * Threshold(0.5)
