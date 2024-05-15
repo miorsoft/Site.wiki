@@ -1,5 +1,21 @@
 <details>
-<summary> Update 0.3.4686 (24-Jan-2024)</summary>
+<summary> Update 0.3.4867 (14-May-2024)</summary>
+  
+
+[Modules]
+  - xPAINTER3: Changed algorithm for Colorspace RYB(Equations) + 2 New: RYB Trained1 and RYB Trained2.
+Options to display work in progress.
+  - STIPPLING2: Various Algorithm improvements. (Dots start positions and other things)
+  - Voronoi: Bug Fix. +"Triangulate" option.
+
+[Other]
+  
+</details>
+  
+
+
+<details>
+<summary> Update 0.3.4686 (24-jan-2024)</summary>
   
 
 [Modules]
