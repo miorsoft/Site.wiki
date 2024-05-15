@@ -1,5 +1,5 @@
-# List of Modules&emsp;v 0.3.4686  
-24/01/2024 21:17:29  
+# List of Modules&emsp;v 0.3.4867
+15/05/2024 11:02:53  
 ### For any kind of question feel free to write in the [FORUM](https://github.com/miorsoft/Site/discussions)  
 
 
@@ -2319,15 +2319,15 @@ Basically this algorithm adds and removes points according to their density (Dar
  You can adjust gamma connecting module 'Gamma' 'Pow' or other mapping ones before this module.".  
   
 &emsp;__Parameters (8):__
-* Dot Size&emsp;(From 25 to 100)&emsp;Default 30
+* Dot Size&emsp;(From 30 to 100)&emsp;Default 30
 * Previous State&emsp;(ON/OFF)&emsp;Default OFF
-* dot type :&emsp;Default [Variable Radii]
+* dot type :&emsp;Default [Fixed Radii]
   * Variable Radii
   * Fixed Radii
-* Quality :&emsp;Default [Medium]
-  * Basic (Faster)
-  * Medium
-  * High
+* Quality :&emsp;Default [[1.5] Medium]
+  * [1.0] Basic (Faster)
+  * [1.5] Medium
+  * [2.0] High
 * Density Adjust&emsp;(From 50 to 200)&emsp;Default 100
 * Gamma Correction&emsp;(From 50 to 200)&emsp;Default 100
 * Export as:&emsp;Default [No Export]
@@ -2361,8 +2361,9 @@ Here you can see an example of the Effect.
 -175-&emsp;&emsp;
 *Experimental Voronoi Tassellation.*  
   
-&emsp;__Parameters (1):__
+&emsp;__Parameters (2):__
 * Density &emsp;(From 25 to 1000)&emsp;Default 100
+* Triangulate&emsp;(ON/OFF)&emsp;Default OFF
 
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
@@ -2511,25 +2512,31 @@ Here you can see some images created using __xPAINTER2 00__ project.
 *Painter Effect (3rd).*  
 Painter Art.  
   
-&emsp;__Parameters (8):__
+&emsp;__Parameters (9):__
 * Brush Type & Strokes start position  :&emsp;Default [BRISTLY DoG]
   * SOLID    variance
   * SOLID    DoG
   * BRISTLY variance
   * BRISTLY DoG
-* ColorSpace  :&emsp;Default [RYB [1] (interp)]
+* ColorSpace  :&emsp;Default [RYB OK]
   * RGB
   * CMY
   * RYB (Equations)
-  * RYB basic (interp)
-  * RYB lighten (interp)
-  * RYB [1] (interp)
+  * RYB basic
+  * RYB lighten
+  * RYB OK
+  * RYB Trained1
+  * RYB Trained2
 * Strokes 'Density'&emsp;(From 50 to 200)&emsp;Default 100
 * Strokes Opacity&emsp;(From 20 to 100)&emsp;Default 70
 * Strokes Border Opacity&emsp;(From 20 to 100)&emsp;Default 50
 * Max Curvature&emsp;(From 5 to 40)&emsp;Default 15
 * Color Randomness&emsp;(From 0 to 50)&emsp;Default 10
 * Emboss&emsp;(From 0 to 200)&emsp;Default 100
+* Display/Preview :&emsp;Default [Nothing]
+  * Nothing
+  * Levels
+  * Strokes (Slow)
 
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
@@ -2558,7 +2565,9 @@ Finally we have the "Emboss" option that adds an amount of relief to the final r
 
 This effect gives very pleasing results.
 A certain (perhaps unique?) way by which to get better results would be to implement a full simulation where the color is simulated as a Fluid.
-If you have suggestions please write to: r e e x r e @ g m a i l . c o m  
+If you have suggestions please write to: r e e x r e @ g m a i l . c o m
+
+Some Examples here:https://www.vbforums.com/showthread.php?792225-Program-Testers&p=5628092&viewfull=1#post5628092  
 &nbsp;
 ### ![Image104](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/104.jpg)&emsp;XPENCIL
 -104-&emsp;&emsp;
