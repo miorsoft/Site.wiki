@@ -1,5 +1,19 @@
 <details>
-<summary> Update 0.3.4867 (14-May-2024)</summary>
+<summary> Update 0.3.4943 (18-Nov-2024)</summary>
+  
+
+[Modules]
+  - NEW: xDrops: Expermiental Drops Art Effect (WIP)
+
+[Other]
+  - WebPage(Index.html); added Windows11Downloads.com
+  
+</details>
+  
+
+
+<details>
+<summary> Update 0.3.4867 (15-May-2024)</summary>
   
 
 [Modules]
