@@ -1,5 +1,5 @@
-# List of Modules&emsp;v 0.3.4867
-15/05/2024 11:02:53  
+# List of Modules&emsp;v 0.3.4943  
+18/11/2024 18:23:07  
 ### For any kind of question feel free to write in the [FORUM](https://github.com/miorsoft/Site/discussions)  
 
 
@@ -188,6 +188,7 @@
 | [XBIRO](#xbiro) | Aristic Biro. |
 | [XCHORD](#xchord) | 'Chord Effect'. |
 | [XCHORDEX](#xchordex) | WIP (Do Not use) 'Color Chord Effect'. |
+| [XDROPS](#xdrops) | Fluid Drops Marbling Effect Art. |
 | [XFRACT](#xfract) | Do NOT Use WIP!!!. |
 | [XMESH](#xmesh) | Creates a Mesh by selecting the most relevant points and drawing them according to proximity. |
 | [XPAINTER](#xpainter) | Painter Effect. |
@@ -2443,6 +2444,24 @@ Color Petros Vrellis Chord Effect   .
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
 Outputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]  
+&nbsp;
+### ![Image286](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/286.jpg)&emsp;XDROPS
+-286-&emsp;&emsp;
+*Fluid Drops Marbling Effect Art.*  
+This effect is still Work In Progress (It Could be modified in succesive Verion) .  
+  
+&emsp;__Parameters (2):__
+* Mode  :&emsp;Default [2nd]
+  * 1st
+  * 2nd
+  * Experimental (1)
+* Aspect  :&emsp;Default [Flat]
+  * Flat
+  * 3D
+
+
+Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
+Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
 &nbsp;
 ### ![Image237](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/237.jpg)&emsp;XFRACT
 -237-&emsp;&emsp;
