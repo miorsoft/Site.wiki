@@ -3,7 +3,7 @@
   
 
 [Modules]
-  - XCHORD2; Improved algorithm plus serveral new experimental Nails Configurations.
+  - XCHORD; Improved algorithm plus serveral new experimental Nails Configurations.
   - STIPPLING2; Fix initial number of dots according to density parameter.
   - VRACE; VRCLAHE; VRLCN: Algorithms speedup.
   - VRLC; VRLC3: Bug fix when Gaussian-kernel-mode is selected.
