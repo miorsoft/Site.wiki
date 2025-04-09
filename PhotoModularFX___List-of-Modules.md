@@ -1,5 +1,5 @@
-# List of Modules&emsp;v 0.3.4943  
-18/11/2024 18:23:07  
+# List of Modules&emsp;v 0.3.5000  
+09/04/2025 09:56:26  
 ### For any kind of question feel free to write in the [FORUM](https://github.com/miorsoft/Site/discussions)  
 
 
@@ -392,7 +392,7 @@
 | [STEREO](#stereo) | Stereo Anaglyph. |
 | [STIPPLE](#stipple) | Stipple effect. Most for Videos. For static Stippling use 'STIPPLE2' module. |
 | [TEMPER](#temper) | Temperature and tint. |
-| [THINNING](#thinning) | Zhang Suen Thinning (Usually it't better to apply Otsu thresholding before) [Similar to Skeleton-Module]. |
+| [THINNING](#thinning) | Zhang Suen Thinning (Usually it's better to apply Otsu thresholding before) [Similar to Skeleton-Module]. |
 | [TILEFY](#tilefy) | Create a texture repetition  DO NOT USE !!! (WRONG). |
 | [TRACE](#trace) | Trace WIP - Still developing!. |
 | [USM](#usm) | Unsharp Mask. |
@@ -2386,7 +2386,7 @@ Petros Vrellis Chord Effect   .
   
 &emsp;__Parameters (7):__
 * Passes Density&emsp;(From 50 to 150)&emsp;Default 120
-* N of Nails&emsp;(From 180 to 540)&emsp;Default 360
+* N of Nails&emsp;(From 50 to 720)&emsp;Default 360
 * Precision     :&emsp;Default [Medium]
   * Fast
   * Medium
@@ -2394,7 +2394,7 @@ Petros Vrellis Chord Effect   .
 * Shape     :&emsp;Default [Circle]
   * Circle
   * Ellipse
-  * Rect
+  * Rectangle
   * (4)Square
   * 5 Side
   * 6 Side
@@ -2404,6 +2404,11 @@ Petros Vrellis Chord Effect   .
   * 10 Side
   * 11 Side
   * 12 Side
+  * X 2circles
+  * X Grid
+  * X Random
+  * X Spiral
+  * X Edges
 * Contrast&emsp;(From 20 to 180)&emsp;Default 100
 * String Thickness&emsp;(From 10 to 150)&emsp;Default 12
 * Output TXT&emsp;(ON/OFF)&emsp;Default OFF
@@ -2556,6 +2561,7 @@ Painter Art.
   * Nothing
   * Levels
   * Strokes (Slow)
+  * Stokes JPG (Slow)
 
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
@@ -2967,7 +2973,7 @@ Variable Radius Adaptive Contrast Enhancement (Very similar to VRLCN: Variable R
 * MIN Gain %&emsp;(From 0 to 200)&emsp;Default 100
 * MAX Gain %&emsp;(From 100 to 1000)&emsp;Default 250
 * Local Gain&emsp;(From 0 to 500)&emsp;Default 200
-* Source%&emsp;(From 0 to 100)&emsp;Default 100
+* Source%&emsp;(From 0 to 100)&emsp;Default 50
 * Radius Sensitivity&emsp;(From -100 to 100)&emsp;Default 0
 
 
@@ -5137,7 +5143,7 @@ Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]
 &nbsp;
 ### ![Image141](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/141.jpg)&emsp;THINNING
 -141-&emsp;&emsp;
-*Zhang Suen Thinning (Usually it't better to apply Otsu thresholding before) [Similar to Skeleton-Module].*  
+*Zhang Suen Thinning (Usually it's better to apply Otsu thresholding before) [Similar to Skeleton-Module].*  
       .  
   
 &emsp;__Parameters (1):__
