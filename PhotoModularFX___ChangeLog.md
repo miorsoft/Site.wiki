@@ -1,4 +1,22 @@
 <details>
+<summary> Update 0.3.5000 (09-APR-2025)</summary>
+  
+
+[Modules]
+  - XCHORD2; Improved algorithm plus serveral new experimental Nails Configurations.
+  - STIPPLING2; Fix initial number of dots according to density parameter.
+  - VRACE; VRCLAHE; VRLCN: Algorithms speedup.
+  - VRLC; VRLC3: Bug fix when Gaussian-kernel-mode is selected.
+  - CANNY; Small algo tweak to detect around picture edges too.
+
+[Other]
+  - Fix potential bugs on all modules that internally use BLUR (due to recent [unknown Date] new blur option: Gamma Correction)
+  
+</details>
+  
+
+
+<details>
 <summary> Update 0.3.4943 (18-Nov-2024)</summary>
   
 
