@@ -1,4 +1,20 @@
 <details>
+<summary> Update 0.3.5015 (24-Apr-2025)</summary>
+  
+
+[Modules]
+
+[Other]
+  - Bug fix: Startup Crash.
+  - Bug fix: Fix modules xChord and Stippling2 crashes due to a wrong regfree code for instantiation of classes StringBuilder.
+  - UI: Simplified  mode to Filter the Projects-List by selected module. (Added a DropDownList)
+  - UI: Added toggle sort "icon" (above Projects List)
+  
+</details>
+  
+
+
+<details>
 <summary> Update 0.3.5000 (09-APR-2025)</summary>
   
 
