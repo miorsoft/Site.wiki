@@ -1,5 +1,5 @@
 # List of Modules&emsp;v 0.3.5015  
-24/04/2025 09:56:26  
+24/04/2025 10:03:22  
 ### For any kind of question feel free to write in the [FORUM](https://github.com/miorsoft/Site/discussions)  
 
 
@@ -2561,7 +2561,6 @@ Painter Art.
   * Nothing
   * Levels
   * Strokes (Slow)
-  * Stokes JPG (Slow)
 
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
