@@ -1,5 +1,5 @@
-# List of Modules&emsp;v 0.3.5015  
-24/04/2025 10:03:22  
+# List of Modules&emsp;v 0.3.5055  
+24/06/2025 15:37:47  
 ### For any kind of question feel free to write in the [FORUM](https://github.com/miorsoft/Site/discussions)  
 
 
@@ -88,6 +88,7 @@
 | [SIZE2X_3](#size2x_3) | Resize Width and Height by 2X (3 Channels). |
 | [SIZEHALF](#sizehalf) | Resize Width and Height by Half. |
 | [SIZEHALF3](#sizehalf3) | Resize Width and Height by Half (3 Channels). |
+| [ZOOMPANROT](#zoompanrot) | ZOOM, Pan and Rotate the input. |
 
 
 
@@ -154,7 +155,6 @@
 | [LENS](#lens) | Camera Distorsion. |
 | [MAGNIFIER](#magnifier) | Magnifier Glass. |
 | [PLASTICWRAP](#plasticwrap) | Plastic Wrap Effect. |
-| [ROTATE](#rotate) | Basic Rotate and Zoom. |
 | [SKIN](#skin) | Skin tone adjust  (WIP). |
 | [SPHERE](#sphere) | From flat picture to sphere (WIP). |
 | [STRAIGHTEN](#straighten) | Auto Straighten ( Rotate along horizon ) WIP... |
@@ -998,7 +998,7 @@ Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]
 *Crop Image (Use Carefully, watch out 2D connections sizes).*  
 Use carefully, remember that the 2D size of connections must the same for Input/Output of Modules.  
   
-&emsp;__Parameters (5):__
+&emsp;__Parameters (6):__
 * Choose Unit: ThousandthPart or Pixels unit      :&emsp;Default [ThousandthPart]
   * ThousandthPart
   * Pixels
@@ -1006,6 +1006,7 @@ Use carefully, remember that the 2D size of connections must the same for Input/
 * BOTTOM&emsp;(Integer)&emsp;Default 0
 * LEFT&emsp;(Integer)&emsp;Default 0
 * RIGHT&emsp;(Integer)&emsp;Default 0
+* Auto SQUARE&emsp;(ON/OFF)&emsp;Default OFF
 
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
@@ -1145,6 +1146,22 @@ Halfs width and height.
 
 Inputs: **3**&emsp;[In]&emsp;[]&emsp;[]&emsp;&emsp;&emsp;
 Outputs: **3**&emsp;[Out]&emsp;[]&emsp;[]  
+&nbsp;
+### ![Image262](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/262.jpg)&emsp;ZOOMPANROT
+-262-&emsp;&emsp;
+*ZOOM, Pan and Rotate the input.*  
+Simple ZOOM, Pan and rotate for 3 channels
+After Version 0.3.5015 (24-Apr-2025) incompatible with previous versions.  
+  
+&emsp;__Parameters (4):__
+* Pan X %&emsp;(From -200 to 200)&emsp;Default 0
+* Pan Y %&emsp;(From -200 to 200)&emsp;Default 0
+* ZOOM %&emsp;(From 25 to 200)&emsp;Default 100
+* Rotate&emsp;(From -180 to 180)&emsp;Default 0
+
+
+Inputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]&emsp;&emsp;&emsp;
+Outputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]  
 ***
 # THRESHOLD
 &nbsp;
@@ -1967,20 +1984,6 @@ Outputs: **3**&emsp;[R ]&emsp;[G ]&emsp;[B ]
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
 Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
 &nbsp;
-### ![Image262](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/262.jpg)&emsp;ROTATE
--262-&emsp;&emsp;
-*Basic Rotate and Zoom.*  
-  
-&emsp;__Parameters (4):__
-* X Center &emsp;(From -100 to 100)&emsp;Default 0
-* Y Center &emsp;(From -100 to 100)&emsp;Default 0
-* Rotation&emsp;(From -180 to 180)&emsp;Default 45
-* Zoom&emsp;(From 100 to 5000)&emsp;Default 1000
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
-&nbsp;
 ### ![Image239](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/239.jpg)&emsp;SKIN
 -239-&emsp;&emsp;
 *Skin tone adjust  (WIP).*  
@@ -2385,7 +2388,7 @@ Outputs: **1**&emsp;[Out]
 Petros Vrellis Chord Effect   .  
   
 &emsp;__Parameters (7):__
-* Passes Density&emsp;(From 50 to 150)&emsp;Default 120
+* Passes Density&emsp;(From 50 to 250)&emsp;Default 100
 * N of Nails&emsp;(From 50 to 720)&emsp;Default 360
 * Precision     :&emsp;Default [Medium]
   * Fast
@@ -2410,7 +2413,7 @@ Petros Vrellis Chord Effect   .
   * X Spiral
   * X Edges
 * Contrast&emsp;(From 20 to 180)&emsp;Default 100
-* String Thickness&emsp;(From 10 to 150)&emsp;Default 12
+* String Thickness&emsp;(From 5 to 150)&emsp;Default 12
 * Output TXT&emsp;(ON/OFF)&emsp;Default OFF
 
 
