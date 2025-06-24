@@ -1,4 +1,21 @@
 <details>
+<summary> Update 0.3.5055 (24-Jun-2025)</summary>
+  
+
+[Modules]
+  - xChord; Incresed max num. of passes and decreased min string thickness. Changed 'X Grid' configuration.
+  - Rotate; Renamed ZOOMPanRot: Zoom Pan and Rotate inputs. (incompatible with pervious versions)
+  - CROP; Added 'Auto Square' option (Automatic Crop to max Square)
+  - FlowEx; zDefrom: bug fix.
+
+[Other]
+  - Added ZIP-File HASH values on WebPage.
+  
+</details>
+  
+
+
+<details>
 <summary> Update 0.3.5015 (24-Apr-2025)</summary>
   
 
