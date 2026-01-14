@@ -1,5 +1,5 @@
-# List of Modules&emsp;v 0.3.5055  
-24/06/2025 15:37:47  
+# List of Modules&emsp;v 0.3.5147  
+14/01/2026 17:27:32  
 ### For any kind of question feel free to write in the [FORUM](https://github.com/miorsoft/Site/discussions)  
 
 
@@ -154,6 +154,7 @@
 | [HUE-HARM](#hue-harm) | HUE Harmonizer (Input 1 = HUE, Input 2 = Saturation). |
 | [LENS](#lens) | Camera Distorsion. |
 | [MAGNIFIER](#magnifier) | Magnifier Glass. |
+| [NEWNODETEST3](#newnodetest3) | www. |
 | [PLASTICWRAP](#plasticwrap) | Plastic Wrap Effect. |
 | [SKIN](#skin) | Skin tone adjust  (WIP). |
 | [SPHERE](#sphere) | From flat picture to sphere (WIP). |
@@ -186,8 +187,6 @@
 | [STIPPLING2](#stippling2) | Stippling (voronoi based). Very good !. |
 | [VORONOI](#voronoi) | Experimental Voronoi Tassellation. |
 | [XBIRO](#xbiro) | Aristic Biro. |
-| [XCHORD](#xchord) | 'Chord Effect'. |
-| [XCHORDEX](#xchordex) | WIP (Do Not use) 'Color Chord Effect'. |
 | [XDROPS](#xdrops) | Fluid Drops Marbling Effect Art. |
 | [XFRACT](#xfract) | Do NOT Use WIP!!!. |
 | [XMESH](#xmesh) | Creates a Mesh by selecting the most relevant points and drawing them according to proximity. |
@@ -199,6 +198,8 @@
 | [XPOIS](#xpois) | Experimental Pois Art. |
 | [XSCRIBBLE](#xscribble) | 'Messy curves draw effect'. |
 | [XSKETCH](#xsketch) | Sketch style Abstraction on RGB channels. |
+| [XSTRINGART](#xstringart) | 'StringArt Effect'. |
+| [XSTRINGARTEX](#xstringartex) | WIP (Do Not use) 'Color StringArt Effect'. |
 | [XSTROKES](#xstrokes) | Experimental Art-Draw Strokes. |
 | [XTRIANG](#xtriang) | TESTING. |
 | [ZDEFORM](#zdeform) | Experimental deformation. |
@@ -231,7 +232,7 @@
 | [FAKEHDR2](#fakehdr2) | Fake HDR: Adaptive Tone Mapping Algorithm.      Make a low dynamic range(LDR) image looks high dynamic range(HDR). |
 | [LCN](#lcn) | (Local) Contrast Normalization  - Set Radius to 0 to do a Global Contrast Normalization. |
 | [LCONTRAST](#lcontrast) | Set Radius. |
-| [NEWNODETEST](#newnodetest) | New Node testEPS2 test WIP. |
+| [NEWNODETEST](#newnodetest) | NEW Sobel 2026. |
 | [NEWNODETEST2](#newnodetest2) | Testing... Do no use  WIP. |
 | [VRACE](#vrace) | Variable Radius Adaptive Contrast Enhancement. |
 | [VRCLAHE](#vrclahe) | Variable Radius CLAHE (a sort of Fake HDR) - Very slow, since for each pixel is done a Contrast Limited Histogram Equalization using its pixel neighbour window. |
@@ -245,6 +246,7 @@
 ## Mapping
 | Module | Description |
 | --- | --- |
+| [BACKLIGHTREPAIR](#backlightrepair) | Corrects extremely low or non-uniform lighting. |
 | [CUBICBEZIER](#cubicbezier) | CubicBezier through 2 given points. |
 | [CURVE](#curve) | Simple 5Points Spline Curve transformation (X at every 1/4). |
 | [CURVE9](#curve9) | Simple 9Points Spline Curve transformation (X at every 1/8). |
@@ -1278,7 +1280,7 @@ Outputs: **1**&emsp;[out]
 The same as BilaOA but on 3 Channels. The orientation is based on the computed Gray.     This is quite slow. You can use FlowPaint3 instead. (A bit different but Faster).  
   
 &emsp;__Parameters (6):__
-* Radius&emsp;(Integer)&emsp;Default 4
+* Length &emsp;(Integer)&emsp;Default 4
 * Resistence&emsp;(From 1 to 250)&emsp;Default 1
 * Extra Iterations&emsp;(Integer)&emsp;Default 1
 * Tang Radius %&emsp;(From 0 to 100)&emsp;Default 0
@@ -1422,14 +1424,14 @@ Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]
 Similar to BilaOA (Orientation-Aligned Bilateral Filter) but Faster.  
   
 &emsp;__Parameters (6):__
-* Radius&emsp;(Integer)&emsp;Default 6
+* Lengh &emsp;(Integer)&emsp;Default 6
 * Flow Smooth&emsp;(From 1 to 10)&emsp;Default 4
 * Extra Iterations&emsp;(Integer)&emsp;Default 1
 * Recompute Flow&emsp;(ON/OFF)&emsp;Default ON
 * Algorithm    :&emsp;Default [Default:Smoothed]
   * Default:Smoothed
   * ' Spiky '
-* Kernel Mode (for Default Algorithm)    :&emsp;Default [Gaussian]
+* Line Kernel Mode (for Default Algorithm)    :&emsp;Default [Gaussian]
   * Gaussian
   * DOT
   * Gaussian * DOT
@@ -1444,14 +1446,14 @@ Outputs: **1**&emsp;[out]
 Similar to BilaOA3 (Orientation-Aligned Bilateral Filter) but Faster.  
   
 &emsp;__Parameters (6):__
-* Radius&emsp;(Integer)&emsp;Default 6
+* Length&emsp;(Integer)&emsp;Default 6
 * Flow Smooth&emsp;(From 1 to 10)&emsp;Default 4
 * Extra Iterations&emsp;(Integer)&emsp;Default 1
 * Recompute Flow&emsp;(ON/OFF)&emsp;Default ON
 * Algorithm    :&emsp;Default [Default:Smoothed]
   * Default:Smoothed
   * ' Spiky '
-* Kernel Mode (for Default Algorithm)    :&emsp;Default [Gaussian]
+* Line Kernel Mode (for Default Algorithm)    :&emsp;Default [Gaussian]
   * Gaussian
   * DOT
   * Gaussian * DOT
@@ -1969,6 +1971,18 @@ Outputs: **3**&emsp;[R ]&emsp;[G ]&emsp;[B ]
 Inputs: **3**&emsp;[R ]&emsp;[G ]&emsp;[B ]&emsp;&emsp;&emsp;
 Outputs: **3**&emsp;[R ]&emsp;[G ]&emsp;[B ]  
 &nbsp;
+### ![Image288](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/288.jpg)&emsp;NEWNODETEST3
+-288-&emsp;&emsp;
+*www.*  
+  
+&emsp;__Parameters (2):__
+* Radius &emsp;(From 5 to 120)&emsp;Default 20
+* Ierarions &emsp;(From 5 to 1000)&emsp;Default 200
+
+
+Inputs: **3**&emsp;[In]&emsp;[]&emsp;[]&emsp;&emsp;&emsp;
+Outputs: **3**&emsp;[Out]&emsp;[]&emsp;[]  
+&nbsp;
 ### ![Image197](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/197.jpg)&emsp;PLASTICWRAP
 -197-&emsp;&emsp;
 *Plastic Wrap Effect.*  
@@ -2382,77 +2396,6 @@ Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]
 Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
 Outputs: **1**&emsp;[Out]  
 &nbsp;
-### ![Image191](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/191.jpg)&emsp;XCHORD
--191-&emsp;&emsp;
-*'Chord Effect'.*  
-Petros Vrellis Chord Effect   .  
-  
-&emsp;__Parameters (7):__
-* Passes Density&emsp;(From 50 to 250)&emsp;Default 100
-* N of Nails&emsp;(From 50 to 720)&emsp;Default 360
-* Precision     :&emsp;Default [Medium]
-  * Fast
-  * Medium
-  * Exact (Slow)
-* Shape     :&emsp;Default [Circle]
-  * Circle
-  * Ellipse
-  * Rectangle
-  * (4)Square
-  * 5 Side
-  * 6 Side
-  * 7 Side
-  * 8 Side
-  * 9 Side
-  * 10 Side
-  * 11 Side
-  * 12 Side
-  * X 2circles
-  * X Grid
-  * X Random
-  * X Spiral
-  * X Edges
-* Contrast&emsp;(From 20 to 180)&emsp;Default 100
-* String Thickness&emsp;(From 5 to 150)&emsp;Default 12
-* Output TXT&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **1**&emsp;[out]  
-&nbsp;
-### ![Image260](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/260.jpg)&emsp;XCHORDEX
--260-&emsp;&emsp;
-*WIP (Do Not use) 'Color Chord Effect'.*  
-Color Petros Vrellis Chord Effect   .  
-  
-&emsp;__Parameters (7):__
-* Passes Density&emsp;(From 50 to 150)&emsp;Default 120
-* N of Nails&emsp;(From 180 to 540)&emsp;Default 360
-* Precision     :&emsp;Default [Medium]
-  * Fast
-  * Medium
-  * Exact (Slow)
-* Shape     :&emsp;Default [Circle]
-  * Circle
-  * Ellipse
-  * Rect
-  * (4)Square
-  * 5 Side
-  * 6 Side
-  * 7 Side
-  * 8 Side
-  * 9 Side
-  * 10 Side
-  * 11 Side
-  * 12 Side
-* Contrast&emsp;(From 20 to 180)&emsp;Default 100
-* String Thickness&emsp;(From 10 to 150)&emsp;Default 12
-* Output TXT&emsp;(ON/OFF)&emsp;Default OFF
-
-
-Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
-Outputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]  
-&nbsp;
 ### ![Image286](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/286.jpg)&emsp;XDROPS
 -286-&emsp;&emsp;
 *Fluid Drops Marbling Effect Art.*  
@@ -2678,6 +2621,77 @@ Outputs: **1**&emsp;[out]
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
 Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
+&nbsp;
+### ![Image191](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/191.jpg)&emsp;XSTRINGART
+-191-&emsp;&emsp;
+*'StringArt Effect'.*  
+Petros Vrellis StringArt Effect   .  
+  
+&emsp;__Parameters (7):__
+* Passes Density&emsp;(From 50 to 250)&emsp;Default 100
+* N of Nails&emsp;(From 50 to 720)&emsp;Default 360
+* Precision     :&emsp;Default [Medium]
+  * Fast
+  * Medium
+  * Exact (Slow)
+* Shape     :&emsp;Default [Circle]
+  * Circle
+  * Ellipse
+  * Rectangle
+  * (4)Square
+  * 5 Side
+  * 6 Side
+  * 7 Side
+  * 8 Side
+  * 9 Side
+  * 10 Side
+  * 11 Side
+  * 12 Side
+  * X 2circles
+  * X Grid
+  * X Random
+  * X Spiral
+  * X Edges
+* Contrast&emsp;(From 20 to 180)&emsp;Default 100
+* String Thickness&emsp;(From 5 to 150)&emsp;Default 12
+* Output TXT&emsp;(ON/OFF)&emsp;Default OFF
+
+
+Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
+Outputs: **1**&emsp;[out]  
+&nbsp;
+### ![Image260](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/260.jpg)&emsp;XSTRINGARTEX
+-260-&emsp;&emsp;
+*WIP (Do Not use) 'Color StringArt Effect'.*  
+Color Petros Vrellis StringArt Effect   .  
+  
+&emsp;__Parameters (7):__
+* Passes Density&emsp;(From 50 to 150)&emsp;Default 120
+* N of Nails&emsp;(From 180 to 540)&emsp;Default 360
+* Precision     :&emsp;Default [Medium]
+  * Fast
+  * Medium
+  * Exact (Slow)
+* Shape     :&emsp;Default [Circle]
+  * Circle
+  * Ellipse
+  * Rect
+  * (4)Square
+  * 5 Side
+  * 6 Side
+  * 7 Side
+  * 8 Side
+  * 9 Side
+  * 10 Side
+  * 11 Side
+  * 12 Side
+* Contrast&emsp;(From 20 to 180)&emsp;Default 100
+* String Thickness&emsp;(From 10 to 150)&emsp;Default 12
+* Output TXT&emsp;(ON/OFF)&emsp;Default OFF
+
+
+Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
+Outputs: **3**&emsp;[1]&emsp;[2]&emsp;[3]  
 &nbsp;
 ### ![Image101](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/101.jpg)&emsp;XSTROKES
 -101-&emsp;&emsp;
@@ -2943,11 +2957,11 @@ Outputs: **1**&emsp;[Output]
 &nbsp;
 ### ![Image268](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/268.jpg)&emsp;NEWNODETEST
 -268-&emsp;&emsp;
-*New Node testEPS2 test WIP.*  
+*NEW Sobel 2026.*  
   
 &emsp;__Parameters (2):__
 * Radius&emsp;(Integer)&emsp;Default 5
-* Preserve Edges&emsp;(From 1 to 100)&emsp;Default 50
+* Smooth iter&emsp;(From 0 to 100)&emsp;Default 0
 
 
 Inputs: **1**&emsp;[In]&emsp;&emsp;&emsp;
@@ -3054,6 +3068,19 @@ Inputs: **1**&emsp;[in]&emsp;&emsp;&emsp;
 Outputs: **1**&emsp;[out]  
 ***
 # MAPPING
+&nbsp;
+### ![Image287](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/287.jpg)&emsp;BACKLIGHTREPAIR
+-287-&emsp;&emsp;
+*Corrects extremely low or non-uniform lighting.*  
+Adaptive and integrated neighborhood-dependent approach for nonlinear enhancement of color images   .  
+  
+&emsp;__Parameters (2):__
+* Low Level&emsp;(From 0 to 256)&emsp;Default 20
+* High Level&emsp;(From 0 to 256)&emsp;Default 75
+
+
+Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
+Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]  
 &nbsp;
 ### ![Image183](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/183.jpg)&emsp;CUBICBEZIER
 -183-&emsp;&emsp;
@@ -3719,9 +3746,9 @@ Outputs: **1**&emsp;[Y]
 This simply multiply the 3 input by 3 given values. The Values are expressed in % , so 200 means multiply by 2.  
   
 &emsp;__Parameters (4):__
-* Ch1 Mul by XXX% &emsp;(Integer)&emsp;Default 100
-* Ch2 Mul by XXX% &emsp;(Integer)&emsp;Default 100
-* Ch3 Mul by XXX% &emsp;(Integer)&emsp;Default 100
+* Ch1 Mul by % &emsp;(Integer)&emsp;Default 100
+* Ch2 Mul by % &emsp;(Integer)&emsp;Default 100
+* Ch3 Mul by % &emsp;(Integer)&emsp;Default 100
 * Origin shift by BASE;  Y = (X-BASE) * MUL + BASE    :&emsp;Default [0 Based (default)]
   * 0 Based (default)
   * 0.5 Based
@@ -4153,12 +4180,15 @@ Outputs: **1**&emsp;[Out]
 *Quantization of 3 channels.*  
 NeuQuant,GNG and KMean quantization algorithms.  
   
-&emsp;__Parameters (2):__
+&emsp;__Parameters (3):__
 * N of segments (min=2)&emsp;(Integer)&emsp;Default 8
 * Algorithm  :&emsp;Default [NeuQuant]
   * NeuQuant
   * GNG
   * KMean
+* Blend Palette     :&emsp;Default [-]
+  * -
+  * Blend
 
 
 Inputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]&emsp;&emsp;&emsp;
