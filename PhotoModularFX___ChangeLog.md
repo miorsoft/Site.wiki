@@ -1,10 +1,29 @@
 <details>
+<summary> Update 0.3.5146 (14-Jan-2025)</summary>
+  
+
+[Modules]
+  - NEW: BackLightRepair: Corrects extremely low or non-uniform lighting.
+  - FlowPaint; FlowPaint3: Reviewed Algo.(V4)
+  - RGB>Lab; Lab>RGB: Bug Fix at Bjorn Ottosson "OKLab" Colorspace.
+  - FastEPS; FastEPS; BilaOA3; BilaOA3; TiltShift; ToneMap; Diffusion: some speed improvements. (Exp)
+  - xChord; Renamed to xStringArt.
+  - QUANTIZE3; New Option: Blend.
+
+[Other]
+  - Updater.exe; Run as Administrator.
+  
+</details>
+  
+
+
+<details>
 <summary> Update 0.3.5055 (24-Jun-2025)</summary>
   
 
 [Modules]
   - xChord; Incresed max num. of passes and decreased min string thickness. Changed 'X Grid' configuration.
-  - Rotate; Renamed ZOOMPanRot: Zoom Pan and Rotate inputs. (incompatible with pervious versions)
+  - Rotate; Renamed ZOOMPanRot: Zoom  Pan and Rotate inputs. (incompatible with pervious versions)
   - CROP; Added 'Auto Square' option (Automatic Crop to max Square)
   - FlowEx; zDefrom: bug fix.
 
