@@ -1,5 +1,5 @@
-# List of Modules&emsp;v 0.3.5146  
-14/01/2026 17:27:32  
+# List of Modules&emsp;v 0.3.5203  
+10/02/2026 00:35:40  
 ### For any kind of question feel free to write in the [FORUM](https://github.com/miorsoft/Site/discussions)  
 
 
@@ -394,7 +394,7 @@
 | [STEREO](#stereo) | Stereo Anaglyph. |
 | [STIPPLE](#stipple) | Stipple effect. Most for Videos. For static Stippling use 'STIPPLE2' module. |
 | [TEMPER](#temper) | Temperature and tint. |
-| [THINNING](#thinning) | Zhang Suen Thinning (Usually it's better to apply Otsu thresholding before) [Similar to Skeleton-Module]. |
+| [THINNING](#thinning) | Zhang Suen Thinning (Usually it'S better to apply Otsu thresholding before) [Similar to Skeleton-Module]. |
 | [TILEFY](#tilefy) | Create a texture repetition  DO NOT USE !!! (WRONG). |
 | [TRACE](#trace) | Trace WIP - Still developing!. |
 | [USM](#usm) | Unsharp Mask. |
@@ -523,13 +523,14 @@ Outputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]
 *Convert HSL (Hue, Saturation, Luminance) to RGB colorspace with Standard HSL, quasimondo.com ,  'Darel Rex Finley HSP' algorithm HSV, HCL or HSI.*  
   
 &emsp;__Parameters (1):__
-* Algorithm    :&emsp;Default [Standard(HSL)]
-  * Quasimondo
-  * Standard(HSL)
+* Algorithm    :&emsp;Default [HSL Standard]
+  * HSL Quasimondo
+  * HSL Standard
   * HSP
   * HSV
   * HCL
   * HSI
+  * HSL miorsoft
 
 
 Inputs: **3**&emsp;[Hue]&emsp;[Saturation]&emsp;[Luma]&emsp;&emsp;&emsp;
@@ -591,13 +592,14 @@ Outputs: **3**&emsp;[Hue]&emsp;[Chroma/Saturation]&emsp;[Y Luma]
 *Convert RGB colorspace to HSL (Hue, Saturation, Luminance) with Standard HSL, quasimondo.com , 'Darel Rex Finley HSP' algorithm HSV, HCL or HSI.*  
   
 &emsp;__Parameters (1):__
-* Algorithm    :&emsp;Default [Standard(HSL)]
-  * Quasimondo
-  * Standard(HSL)
+* Algorithm    :&emsp;Default [HSL Standard]
+  * HSL Quasimondo
+  * HSL Standard
   * HSP
   * HSV
   * HCL
   * HSI
+  * HSL miorsoft
 
 
 Inputs: **3**&emsp;[red]&emsp;[green]&emsp;[blue]&emsp;&emsp;&emsp;
@@ -1313,7 +1315,7 @@ Outputs: **1**&emsp;[out]
 -013-&emsp;&emsp;
 *Edge preserving smoothing filter.*  
 This apply the know edge preserving smoothing filter; Bilateral filter.
-A lot of experimental optimizations. Try IIR (Recursize) it's the Faster. (It uses only Range and Extra iteration parameters). Availale also as standalone module as 'FastEPS'.  
+A lot of experimental optimizations. Try IIR (Recursize) it'S the Faster. (It uses only Range and Extra iteration parameters). Availale also as standalone module as 'FastEPS'.  
   
 &emsp;__Parameters (4):__
 * Radius&emsp;(Integer)&emsp;Default 4
@@ -1760,7 +1762,7 @@ Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]
 ### ![Image107](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/107.jpg)&emsp;THRBLUR
 -107-&emsp;&emsp;
 *Threshold Gaussian Blur.*  
-* Since 3/2022 is better to use MeanShift module. It's very much faster.  
+* Since 3/2022 is better to use MeanShift module. It'S very much faster.  
   
 &emsp;__Parameters (5):__
 * Radius&emsp;(Integer)&emsp;Default 2
@@ -1783,7 +1785,7 @@ Outputs: **1**&emsp;[Output]
 ### ![Image108](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/108.jpg)&emsp;THRBLUR3
 -108-&emsp;&emsp;
 *Threshold Gaussian Blur, 3 channels.*  
-* Since 3/2022 is better to use MeanShift3 module. It's very much faster.  
+* Since 3/2022 is better to use MeanShift3 module. It'S very much faster.  
   
 &emsp;__Parameters (5):__
 * Radius&emsp;(Integer)&emsp;Default 2
@@ -2488,15 +2490,17 @@ Painter Art.
   * SOLID    DoG
   * BRISTLY variance
   * BRISTLY DoG
-* ColorSpace  :&emsp;Default [RYB OK]
+* ColorSpace  :&emsp;Default [0 RYB(miorsoft)]
   * RGB
   * CMY
-  * RYB (Equations)
-  * RYB basic
-  * RYB lighten
-  * RYB OK
-  * RYB Trained1
-  * RYB Trained2
+  * 0 RYB(miorsoft)
+  * 1 RYB basic
+  * 2 RYB lighten
+  * 3 RYB OK
+  * 4 RYB Trained1
+  * 5 RYB Trained2
+  * 6 RYB (Equations)
+  * 7 RYB NN run
 * Strokes 'Density'&emsp;(From 50 to 200)&emsp;Default 100
 * Strokes Opacity&emsp;(From 20 to 100)&emsp;Default 70
 * Strokes Border Opacity&emsp;(From 20 to 100)&emsp;Default 50
@@ -3577,7 +3581,7 @@ Outputs: **3**&emsp;[Out [R]]&emsp;[Out [G]]&emsp;[Out [B]]
 -227-&emsp;&emsp;
 *Inigo Quilez Gain.*  
 Similar to PowEX.  Remapping the unit interval into the unit interval by expanding the sides and compressing the center.
- This was a common function in RSL tutorials (the Renderman Shading Language). k=1 is the identity curve, k<1 produces the classic gain() shape, and k>1 produces "s" shaped curces. The curves are symmetric (and inverse) for k=a and k=1/a.  
+ This was a common function in RSL tutorials (the Renderman Shading Language). k=1 is the identity curve, k<1 produces the classic gain() shape, and k>1 produces "S" shaped curces. The curves are symmetric (and inverse) for k=a and k=1/a.  
   
 &emsp;__Parameters (3):__
 * Power&emsp;(Integer)&emsp;Default 100
@@ -3606,7 +3610,7 @@ You can play with the graph of this function here: https://www.desmos.com/calcul
 -228-&emsp;&emsp;
 *Inigo Quilez Gain (3 Channels).*  
 Remapping the unit interval into the unit interval by expanding the sides and compressing the center.
- This was a common function in RSL tutorials (the Renderman Shading Language). k=1 is the identity curve, k<1 produces the classic gain() shape, and k>1 produces "s" shaped curces. The curves are symmetric (and inverse) for k=a and k=1/a.  
+ This was a common function in RSL tutorials (the Renderman Shading Language). k=1 is the identity curve, k<1 produces the classic gain() shape, and k>1 produces "S" shaped curces. The curves are symmetric (and inverse) for k=a and k=1/a.  
   
 &emsp;__Parameters (3):__
 * Power&emsp;(Integer)&emsp;Default 100
@@ -5175,7 +5179,7 @@ Outputs: **3**&emsp;[R]&emsp;[G]&emsp;[B]
 &nbsp;
 ### ![Image141](https://raw.githubusercontent.com/miorsoft/Site/master/Projects/PhotoModularFX/HTML/Images/141.jpg)&emsp;THINNING
 -141-&emsp;&emsp;
-*Zhang Suen Thinning (Usually it's better to apply Otsu thresholding before) [Similar to Skeleton-Module].*  
+*Zhang Suen Thinning (Usually it'S better to apply Otsu thresholding before) [Similar to Skeleton-Module].*  
       .  
   
 &emsp;__Parameters (1):__
