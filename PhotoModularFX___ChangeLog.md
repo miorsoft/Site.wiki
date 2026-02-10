@@ -1,4 +1,20 @@
 <details>
+<summary> Update 0.3.5202 (10-Feb-2026)</summary>
+  
+
+[Modules]
+  - xPainter3; Minor algorithm tweaks
+new miorsoft RYB colorspace conversion (0) and new RYB colorspace conversion (7) by feeding a NN.
+  - RGB2XYZ; New implementation of RYB colorspace conversion. (miorsoft)
+  - RGB2HSL; HSL2RGB; Implementation of Vector based conversion. (mirosoft)
+
+[Other]
+  
+</details>
+  
+
+
+<details>
 <summary> Update 0.3.5146 (14-Jan-2026)</summary>
   
 
